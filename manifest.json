@@ -1,0 +1,32 @@
+{
+  "name": "Служебник — Бигорски манастир",
+  "short_name": "Служебник",
+  "description": "односно прв дел од книгата Молитвослов, кој ги содржи  молитвите на вечерната, утрената и бдението, трите свети и божествени Литургии на Источната Христова Црква, како и други корисни прилози",
+  "lang": "mk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbf9f4",
+  "theme_color": "#fbf9f4",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "meta": {
+    "exporter_version": "2.3",
+    "source_file": "0. Насловна и содржина.indd",
+    "exported_at": "Thu Dec 17 2026 00:06:35 GMT+0100",
+    "detected_body_pt": 14,
+    "rubric_colors": {
+      "cinnabar": "#e44134",
+      "cerulean": "#017ba8"
+    },
+    "stats": {
+      "pages": 7,
+      "blocks": 41,
+      "rubricsCinnabar": 13,
+      "rubricsCerulean": 0,
+      "trisagia": 0,
+      "hemistichAsterisks": 0,
+      "repeatCues": 0,
+      "sourceRefs": 0,
+      "canonStichoi": 0,
+      "prosomoia": 0,
+      "typikonSigns": 0,
+      "marginOptions": 0,
+      "marginNotes": 1,
+      "footnotes": 0
+    }
+  },
+  "blocks": [
+    {
+      "type": "subheading",
+      "page": "2",
+      "text": "Со благослов на Неговото Преосвештенство",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "2",
+      "text": "Епископот Антаниски г. Партениј",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "2",
+      "text": "Игумен на Бигорскиот манастир",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "chapter_title",
+      "page": "3",
+      "text": "Служебник",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "односно прв дел од книгата",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "молитвослОв",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "кој ги содржи",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "молитвите на вечерната, утрената и бдението,",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "трите свети и божествени Литургии",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "на Источната Христова Црква,",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "како и други корисни прилози",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "Бигорски",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "2026",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Поредок на свештеноѓаконството · 9",
+      "margin_notes": [
+        {
+          "text": "Содржина",
+          "line_hint": "Поредок на свештеноѓаконството · 9",
+          "color": "cinnabar"
+        }
+      ],
+      "runs": [
+        {
+          "t": "Поредок на свештеноѓаконството"
+        },
+        {
+          "t": " · ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "9"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Молитви и ѓаконства на вечерната · 26 Молитви на литијата · 43",
+      "runs": [
+        {
+          "t": "Молитви и ѓаконства на вечерната "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "26 Молитви на литијата "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "43"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Ектенија на полуноќницата · 48",
+      "runs": [
+        {
+          "t": "Ектенија на полуноќницата "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "48"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Молитви и ѓаконства на утрената · 50",
+      "runs": [
+        {
+          "t": "Молитви и ѓаконства на утрената "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "50"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Утрени воскресни евангелија · 73",
+      "runs": [
+        {
+          "t": "Утрени воскресни евангелија "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "73"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Поредок на Божествената Литургија · 92",
+      "runs": [
+        {
+          "t": "Поредок на Божествената Литургија"
+        },
+        {
+          "t": " · ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "92"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Златоустова света Литургија · 121",
+      "runs": [
+        {
+          "t": "Златоустова света Литургија"
+        },
+        {
+          "t": " · ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "121"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Молитва за колива на светии · 154",
+      "runs": [
+        {
+          "t": "Молитва за колива на светии "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "154"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Василиева света Литургија · 157",
+      "runs": [
+        {
+          "t": "Василиева света Литургија "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "157"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Толкување на Предосветената · 192",
+      "runs": [
+        {
+          "t": "Толкување на Предосветената "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "192"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Предосветена Литургија · 197",
+      "runs": [
+        {
+          "t": "Предосветена Литургија "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "197"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Седмични апостоли и евангелија · 223",
+      "runs": [
+        {
+          "t": "Седмични апостоли и евангелија "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "223"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Општи апостоли и евангелија · 248",
+      "runs": [
+        {
+          "t": "Општи апостоли и евангелија "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "248"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Задамвони молитви на празниците · 263",
+      "runs": [
+        {
+          "t": "Задамвони молитви на празниците "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "263"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "5",
+      "text": "Отпусти на празниците · 293",
+      "runs": [
+        {
+          "t": "Отпусти на празниците "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "293"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Чин на литанија · 300",
+      "runs": [
+        {
+          "t": "Чин на литанија "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "300"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Ектенија на свечен пречек · 305",
+      "runs": [
+        {
+          "t": "Ектенија на свечен пречек "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "305"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Сугуба ектенија за празници · 307",
+      "runs": [
+        {
+          "t": "Сугуба ектенија за празници "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "307"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Последование за покојните · 309",
+      "runs": [
+        {
+          "t": "Последование за покојните "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "309"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Последование на малиот водосвет · 314",
+      "runs": [
+        {
+          "t": "Последование на малиот водосвет "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "314"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Молитва на Цветници · 327",
+      "runs": [
+        {
+          "t": "Молитва на Цветници "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "327"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Стихови, возгласи и отпуст на Пасха · 329",
+      "runs": [
+        {
+          "t": "Стихови, возгласи и отпуст на Пасха "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "329"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Огласително слово на Пасха · 333",
+      "runs": [
+        {
+          "t": "Огласително слово на Пасха "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "333"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Молитви на вечерната на Светиот Дух · 337",
+      "runs": [
+        {
+          "t": "Молитви на вечерната на Светиот Дух "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "337"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Молитва на Преображение · 362",
+      "runs": [
+        {
+          "t": "Молитва на Преображение "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "362"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Молитви по светата причест · 364",
+      "runs": [
+        {
+          "t": "Молитви по светата причест "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "364"
+        }
+      ]
+    },
+    {
+      "type": "prayer",
+      "page": "6",
+      "text": "Месецослов · 374",
+      "runs": [
+        {
+          "t": "Месецослов "
+        },
+        {
+          "t": "· ",
+          "rubric": true,
+          "color": "cinnabar"
+        },
+        {
+          "t": "374"
+        }
+      ]
+    }
+  ]
+}

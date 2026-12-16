@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="mk" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf9f4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Служебник" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>Служебник — Македонска Православна Црква</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Literata (fallback for Garamond Premier) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,500;1,7..72,600&display=swap" rel="stylesheet" />
+
+  <!-- Adobe Fonts: Garamond Premier Pro (Caption & Display) -->
+  <link rel="stylesheet" href="https://use.typekit.net/zsm2ziz.css" />
+
+  <style>
+    /* ========================================================================
+       Custom Monastery Title Font (Bigorski / MonasteryTitle)
+       Uses local system font or ./fonts/Bigorski.{woff2,otf,ttf} if present.
+       ======================================================================== */
+    #appHeader {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    @font-face {
+      font-family: 'MonasteryTitle';
+      src:
+        local('Bigorski'),
+        local('Bigorski Regular'),
+        local('Bigorski-Regular'),
+        url('./fonts/Bigorski.woff2') format('woff2'),
+        url('./fonts/Bigorski.otf') format('opentype'),
+        url('./fonts/Bigorski.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ========================================================================
+       Design Tokens & Uniform Liturgical Typography System (1:1 Reference)
+       1. Bigorski (MonasteryTitle) -> Top-of-page Titles & Drop Caps only
+       2. Garamond Premier Pro      -> Caption (Body), Display (Rubrics/Headings), Regular (UI)
+       ======================================================================== */
+    :root {
+      --font-title: 'MonasteryTitle', 'Bigorski', 'Garamond Premier Pro Display', 'garamond-premier-pro-display', 'Literata', Georgia, serif;
+      --font-body: 'Garamond Premier Pro Caption', 'garamond-premier-pro-caption', 'Garamond Premier Pro', 'garamond-premier-pro', 'Literata', Georgia, serif;
+      --font-rubric: 'Garamond Premier Pro Display', 'garamond-premier-pro-display', 'Garamond Premier Pro', 'garamond-premier-pro', 'Literata', Georgia, serif;
+      --font-ui: 'Garamond Premier Pro', 'garamond-premier-pro', 'Garamond Premier Pro Caption', 'garamond-premier-pro-caption', 'Literata', Georgia, serif;
+
+      --bg-page: #fbf9f4;
+      --bg-surface: #fdfcf9;
+      --bg-elevated: #f5f2eb;
+      --bg-hover: #eeebe2;
+      --bg-active-pill: #eeebe2;
+      --ink-primary: #1c1917;
+      --ink-secondary: #57514a;
+      --ink-muted: #7d756b;
+      --border-subtle: #e8e3d8;
+      --rubric: #e44134;
+      --rubric-soft: rgba(228, 65, 52, 0.06);
+      --rubric-border: rgba(228, 65, 52, 0.22);
+      --cerulean: #017ba8;
+      --cerulean-soft: rgba(1, 123, 168, 0.045);
+      --reader-font-size: 24px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #171614;
+      --bg-surface: #1e1c19;
+      --bg-elevated: #25221e;
+      --bg-hover: #2c2823;
+      --bg-active-pill: #2c2823;
+      --ink-primary: #eae5dc;
+      --ink-secondary: #b8b0a4;
+      --ink-muted: #9e968b;
+      --border-subtle: #2e2a25;
+      --rubric-soft: rgba(228, 65, 52, 0.12);
+      --rubric-border: rgba(228, 65, 52, 0.30);
+      --cerulean: #2ca4d4;
+      --cerulean-soft: rgba(44, 164, 212, 0.10);
+    }
+
+    /* ========================================================================
+       Base Typography & Layout
+       ======================================================================== */
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Compact sticky header when scrolled */
+    #appHeader.is-scrolled #headerInner {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+    }
+    #appHeader.is-scrolled #activeBookTitle {
+      font-size: 1.2rem;
+    }
+    #appHeader.is-scrolled #activeBookSubtitle {
+      display: none;
+    }
+
+    /* Mobile drawer respects iPhone safe-area-inset-top */
+    #sidebar {
+      top: calc(3rem + env(safe-area-inset-top));
+      height: calc(100vh - 3rem - env(safe-area-inset-top));
+    }
+    @media (min-width: 1024px) {
+      #sidebar {
+        top: auto;
+        height: auto;
+      }
+    }
+
+    .font-sans, button, input, select, textarea {
+      font-family: var(--font-ui) !important;
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
+    }
+
+    .sidebar-pill { border-radius: 14px; transition: background-color 0.15s ease; }
+    .sidebar-pill:hover { background-color: var(--bg-hover); }
+    .sidebar-pill.is-active { background-color: var(--bg-active-pill); }
+
+    .choice-card {
+      border-color: var(--border-subtle);
+      background-color: transparent;
+    }
+    .choice-card.is-selected {
+      border-color: var(--rubric);
+      background-color: var(--rubric-soft);
+    }
+
+    /* Enlarge UI text scale to compensate for Garamond's smaller x-height */
+    header .text-xs, aside .text-xs, main nav .text-xs, #settingsModal .text-xs, #footnoteModal .text-xs { font-size: 1rem; line-height: 1.32; }
+    header .text-sm, aside .text-sm, main nav .text-sm, #settingsModal .text-sm, #footnoteModal .text-sm { font-size: 1.1rem; line-height: 1.35; }
+    header .text-\[11px\], aside .text-\[11px\], #settingsModal .text-\[11px\], #footnoteModal .text-\[11px\], #contextOverline { font-size: 0.94rem; line-height: 1.3; }
+    aside .text-\[13px\], #settingsModal .text-\[13px\] { font-size: 1.08rem; line-height: 1.3; }
+    header .text-\[10px\], aside .text-\[10px\], #settingsModal .text-\[10px\] { font-size: 0.86rem; line-height: 1.25; }
+    aside .text-\[9px\] { font-size: 0.8rem; line-height: 1.2; }
+
+    #activeBookTitle { font-size: 1.45rem; line-height: 1.15; display: inline-block; transform: scaleX(1.02); transform-origin: left center; margin-right: 0.06em; }
+    @media (min-width: 640px) { #activeBookTitle { font-size: 1.65rem; } }
+    #contextSubtitle { font-size: 1.02rem; }
+    #contextTitle { display: inline-block; transform: scaleX(1.02); transform-origin: center; }
+
+    /* Convert all UI All Caps (.uppercase) into true Garamond Small Caps */
+    .uppercase {
+      text-transform: none !important;
+      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-feature-settings: "smcp" 1, "onum" 1, "liga" 1, "kern" 1;
+      letter-spacing: 0.055em !important;
+    }
+    header .uppercase.text-\[10px\], aside .uppercase.text-\[10px\], #settingsModal .uppercase.text-\[10px\] { font-size: 0.98rem; }
+    header .uppercase.text-\[11px\], aside .uppercase.text-\[11px\], #settingsModal .uppercase.text-\[11px\], #footnoteModal .uppercase.text-\[11px\], #contextOverline { font-size: 1.06rem; }
+    header .uppercase.text-xs, aside .uppercase.text-xs, #settingsModal .uppercase.text-xs, #footnoteModal .uppercase.text-xs { font-size: 1.12rem; }
+
+    .font-title-liturgical {
+      font-family: var(--font-title) !important;
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
+      letter-spacing: 0.04em !important;
+      word-spacing: 0.04em;
+      font-weight: 400;
+    }
+
+    .font-serif-liturgical {
+      font-family: var(--font-body);
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
+    }
+
+    /* Macedonian Cyrillic Italics in Garamond Premier Pro:
+       SRB locl for г, д, п, т; .mk-italic-b isolates lowercase б (locl off). */
+    em, i, .mk-italic, .horo-h2, .horo-minor-title {
+      font-family: var(--font-rubric);
+      font-style: italic;
+      font-variant-numeric: oldstyle-nums;
+      font-language-override: "SRB";
+      font-feature-settings: "locl" 1, "onum" 1, "liga" 1, "kern" 1;
+    }
+
+    .mk-italic-b {
+      font-language-override: "dflt";
+      font-feature-settings: "locl" 0, "onum" 1;
+    }
+
+    .text-rubric {
+      font-family: var(--font-rubric);
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
+      color: var(--rubric);
+    }
+
+    /* Red/cerulean initial letters inside body text use Garamond Premier Caption */
+    .horo-prayer-block .text-rubric:not(.horo-inline-rubric):not(.horo-trisagion-trigger),
+    .horo-prayer-block .horo-cerulean-ink:not(.horo-inline-rubric):not(.horo-trisagion-trigger),
+    #footnoteBody .text-rubric:not(.horo-inline-rubric) {
+      font-family: var(--font-body);
+      font-weight: 400;
+    }
+
+    /* Classic Two-Line Rubric Drop Cap (Bigorski) */
+    .liturgical-dropcap {
+      float: left;
+      font-family: var(--font-title);
+      font-size: 2.88em;
+      line-height: 0.72;
+      font-weight: 400;
+      color: var(--rubric);
+      padding-top: 0.10em;
+      padding-right: 0.13em;
+      margin-bottom: -0.06em;
+      margin-left: -0.02em;
+      display: block;
+    }
+    .liturgical-dropcap.is-cerulean {
+      color: var(--cerulean);
+    }
+
+    .horo-prayer-block::after { content: ""; display: table; clear: both; }
+
+    .hemistich-dot {
+      color: var(--rubric);
+      font-weight: 700;
+      margin: 0 0.30em;
+      user-select: none;
+    }
+
+    .footnote-trigger { cursor: pointer; border-bottom: 1px dotted var(--rubric); transition: background-color 0.15s ease; }
+    .footnote-trigger:hover { background-color: var(--rubric-soft); }
+    .footnote-sup { font-family: var(--font-rubric); font-size: 0.68em; font-weight: 600; color: var(--rubric); margin-left: 0.1em; }
+
+    /* Styled Pill Toggle Switches */
+    .toggle-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; flex-shrink: 0; }
+    .toggle-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .toggle-track { width: 44px; height: 24px; border-radius: 9999px; background-color: var(--border-subtle); position: relative; transition: background-color 0.2s ease; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .toggle-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 9999px; background-color: #ffffff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22); transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .toggle-switch input:checked + .toggle-track { background-color: var(--rubric); }
+    .toggle-switch input:checked + .toggle-track .toggle-knob { transform: translateX(20px); }
+    .toggle-switch input:focus-visible + .toggle-track { outline: 2px solid var(--rubric); outline-offset: 2px; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 9999px; }
+
+    /* ========================================================================
+       Hieratikon Content Blocks — Uniform 3-Tier Heading + Rubric Hierarchy
+       ======================================================================== */
+    .horo-content {
+      font-family: var(--font-body);
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
+      font-size: var(--reader-font-size);
+      line-height: 1.24;
+    }
+
+    .horo-h1, .horo-section-title {
+      font-family: var(--font-rubric);
+      font-size: 1.04em;
+      font-weight: 400;
+      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-variant-numeric: oldstyle-nums;
+      font-feature-settings: "smcp" 1, "onum" 1, "liga" 1, "kern" 1;
+      color: var(--rubric);
+      text-align: center;
+      margin: 1.3rem 0 0.4rem 0;
+      line-height: 1.18;
+      letter-spacing: 0.05em;
+    }
+
+    .horo-h2, .horo-minor-title {
+      font-family: var(--font-rubric);
+      font-size: 1.04em;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--rubric);
+      text-align: center;
+      margin: 0.92rem 0 0.34rem 0;
+      line-height: 1.20;
+    }
+    .horo-h2.is-upright, .horo-minor-title.is-upright { font-style: normal; }
+
+    .horo-h3, .horo-cue {
+      font-family: var(--font-rubric);
+      font-size: 1em;
+      font-weight: 400;
+      font-style: normal;
+      color: var(--rubric);
+      text-align: center;
+      margin: 0.68rem 0 0.22rem 0;
+      line-height: 1.20;
+      letter-spacing: 0.01em;
+    }
+
+    .horo-rubric-block {
+      font-family: var(--font-rubric);
+      font-size: 1em;
+      font-weight: 400;
+      color: var(--rubric);
+      line-height: 1.20;
+      margin: 0.65rem 0 0.42rem 0;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+
+    .horo-inline-rubric { font-family: var(--font-rubric); font-size: 1em; font-weight: 400; }
+
+    .horo-h1.is-cerulean, .horo-h2.is-cerulean, .horo-h3.is-cerulean,
+    .horo-section-title.is-cerulean, .horo-minor-title.is-cerulean, .horo-cue.is-cerulean,
+    .horo-cerulean-ink, .horo-divider.is-cerulean {
+      color: var(--cerulean);
+    }
+
+    .horo-cinnabar-ink { color: #e44134; }
+
+    .horo-rubric-block.is-cerulean {
+      color: var(--cerulean);
+      padding: 0.48rem 0.85rem;
+      border-left: 2px solid var(--cerulean);
+      background-color: var(--cerulean-soft);
+      border-radius: 0 0.65rem 0.65rem 0;
+    }
+    html[data-theme="dark"] .horo-rubric-block.is-cerulean { color: #4cc0ee; }
+
+    .horo-prayer-block {
+      font-family: var(--font-body);
+      font-size: 1em;
+      font-weight: 400;
+      margin: 0 0 0.56rem 0;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+
+    .horo-small-caps, .horo-trisagion-trigger {
+      font-size: 1.06em;
+      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-feature-settings: "smcp" 1, "onum" 1, "liga" 1, "kern" 1;
+      letter-spacing: 0.055em;
+    }
+    .horo-trisagion-trigger { cursor: pointer; border-bottom: 1.5px dotted currentColor; padding-bottom: 0.04em; transition: opacity 0.15s ease, background-color 0.15s ease; }
+    .horo-trisagion-trigger:hover { background-color: var(--rubric-soft); }
+
+    .horo-divider { text-align: center; color: var(--rubric); font-size: 0.95em; letter-spacing: 0.35em; margin: 1.05rem 0; user-select: none; }
+
+    .horo-prosomoion-note {
+      font-family: var(--font-rubric);
+      font-size: 0.9em;
+      font-style: italic;
+      color: var(--rubric);
+      background-color: var(--rubric-soft);
+      border: 1px solid var(--rubric-border);
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.1rem 0.7rem;
+      margin-bottom: 0.35rem;
+      font-weight: 400;
+    }
+
+    .horo-inline-meta { font-family: var(--font-rubric); font-size: 0.85em; color: var(--ink-muted); margin-left: 0.4rem; display: inline-block; }
+
+    .typikon-svg { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
+    .typikon-legend-btn { display: flex; align-items: center; gap: 0.45rem; text-align: left; padding: 0.35rem 0.5rem; border-radius: 0.65rem; border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease; cursor: pointer; }
+    .typikon-legend-btn:hover { background-color: var(--bg-hover); border-color: var(--border-subtle); }
+    .typikon-sign-trigger { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.35rem; padding: 1px; cursor: pointer; transition: background-color 0.15s ease; }
+    .typikon-sign-trigger:hover { background-color: var(--rubric-soft); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       Top Header Bar (Sticky, Compacts on Scroll, iPhone Safe Area)
+       ======================================================================== -->
+  <header id="appHeader" class="sticky top-0 border-b backdrop-blur-md transition-all duration-200"
+          style="z-index: 45; background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent); border-color: var(--border-subtle);">
+    <div id="headerInner" class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 transition-all duration-200">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <button id="sidebarToggleBtn" type="button" aria-label="Отвори содржина"
+                class="lg:hidden p-2 rounded-xl transition-colors hover:bg-[var(--bg-hover)] shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div class="min-w-0 flex-1 overflow-hidden leading-tight">
+          <h1 id="activeBookTitle" class="font-title-liturgical font-bold text-lg sm:text-xl tracking-tight truncate">Служебник</h1>
+          <p id="activeBookSubtitle" class="hidden sm:block font-serif-liturgical text-[11px] sm:text-xs truncate" style="color: var(--ink-muted);">
+            Божествени Литургии и свештенички чинови
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="openSettingsBtn" type="button" aria-label="Подесувања" title="Подесувања"
+                class="p-2 rounded-xl transition-colors hover:bg-[var(--bg-hover)] shrink-0">
+          <svg class="w-5 h-5" style="color: var(--ink-secondary);" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Main Shell: Sidebar + Reading Canvas
+       ======================================================================== -->
+  <div class="flex-1 flex relative max-w-7xl w-full mx-auto">
+    <div id="mobileBackdrop" class="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px] hidden lg:hidden"></div>
+
+    <aside id="sidebar"
+           class="fixed lg:static left-0 z-40 lg:z-20 lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
+           style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="flex-1 overflow-y-auto lg:overflow-visible p-3.5 space-y-4">
+
+        <!-- Compact Liturgical Day Card (Menologion + Octoechos Mode) -->
+        <section class="space-y-2">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <h2 class="text-[11px] font-semibold uppercase tracking-wider text-rubric">Денес</h2>
+            <span id="toneBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                  style="background-color: var(--rubric-soft); color: var(--rubric);">Глас 1</span>
+          </div>
+
+          <div class="p-2.5 rounded-xl border space-y-2" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="formattedDateLabel" class="text-xs font-semibold truncate">Денес</div>
+                <div id="altDateSub" class="text-[10px] truncate" style="color: var(--ink-muted);"></div>
+              </div>
+              <input id="datePicker" type="date" aria-label="Избери датум"
+                     class="text-[11px] px-2 py-1 rounded-lg border bg-transparent shrink-0"
+                     style="border-color: var(--border-subtle); color: var(--ink-primary);" />
+            </div>
+            <div id="dailyMenologionContainer" class="pt-1 border-t" style="border-color: var(--border-subtle);"></div>
+          </div>
+        </section>
+
+        <hr style="border-color: var(--border-subtle);" />
+
+        <!-- Chapter Groups (1.–26. + Info item 0.) -->
+        <div id="chaptersNavRoot" class="space-y-4 pb-4"></div>
+
+      </div>
+    </aside>
+
+    <!-- Main Reading Canvas -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-12 py-6 sm:py-10">
+      <div class="max-w-[700px] mx-auto">
+
+        <div class="text-center mb-7 pb-5 border-b" style="border-color: var(--border-subtle);">
+          <div id="contextOverline" class="text-[11px] font-semibold uppercase tracking-widest text-rubric mb-1.5">Служебник</div>
+          <h2 id="contextTitle" class="font-title-liturgical text-2xl sm:text-3xl font-bold leading-tight">Златоустова Литургија</h2>
+          <p id="contextSubtitle" class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);"></p>
+        </div>
+
+        <div id="readerContainer"></div>
+
+        <nav class="mt-10 pt-5 border-t flex items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+          <button id="prevSectionBtn" type="button"
+                  class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors hover:bg-[var(--bg-hover)] disabled:opacity-35 disabled:pointer-events-none min-w-0 max-w-[48%]"
+                  style="border-color: var(--border-subtle);">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span id="prevSectionLabel" class="truncate">Претходно</span>
+          </button>
+
+          <button id="nextSectionBtn" type="button"
+                  class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors hover:bg-[var(--bg-hover)] disabled:opacity-35 disabled:pointer-events-none min-w-0 max-w-[48%]"
+                  style="border-color: var(--border-subtle);">
+            <span id="nextSectionLabel" class="truncate">Следно</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       Settings Modal (Подесувања)
+       ======================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl p-5 space-y-5"
+         style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+
+      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
+        <h3 class="font-serif-liturgical text-lg font-bold">Подесувања</h3>
+        <button id="closeSettingsBtn" type="button" aria-label="Затвори" class="p-1.5 rounded-lg hover:bg-[var(--bg-hover)]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Font Size -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="fontSizeRange" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-secondary);">Големина на букви</label>
+          <span id="fontSizeValue" class="text-xs font-semibold text-rubric">24px</span>
+        </div>
+        <input id="fontSizeRange" type="range" min="16" max="30" step="1" value="24" class="w-full accent-[var(--rubric)]" />
+      </div>
+
+      <!-- Light / Dark Mode -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <div>
+          <div class="text-sm font-medium">Темен режим</div>
+          <div class="text-xs" style="color: var(--ink-muted);">Удобно читање навечер</div>
+        </div>
+        <label class="toggle-switch" aria-label="Темен режим">
+          <input id="darkModeToggle" type="checkbox" />
+          <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </label>
+      </div>
+
+      <!-- Calendar Style for Menologion -->
+      <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+        <label class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-secondary);">Календар за Месецословот</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" data-choose-calendar="julian" class="choice-card w-full text-left p-3 rounded-xl border-2 transition-all">
+            <div class="text-sm font-semibold">Јулијански</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted);">Стар стил</div>
+          </button>
+          <button type="button" data-choose-calendar="revised" class="choice-card w-full text-left p-3 rounded-xl border-2 transition-all">
+            <div class="text-sm font-semibold">Новојулијански</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--ink-muted);">Нов стил</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Offline Cache & Refresh -->
+      <div class="space-y-2 pt-3 border-t" style="border-color: var(--border-subtle);">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-medium">Локална кеш-копија</div>
+            <div id="syncStatusMsg" class="text-[11px]" style="color: var(--ink-muted);">Офлајн поддршка активна</div>
+          </div>
+          <button id="refreshAppBtn" type="button"
+                  class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white shrink-0 transition-opacity hover:opacity-90"
+                  style="background-color: var(--rubric);">Освежи</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Footnote / Trisagion / Typikon Modal
+       ======================================================================== -->
+  <div id="footnoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/45">
+    <div class="w-full max-w-md max-h-[84vh] overflow-y-auto rounded-2xl border shadow-xl p-5 space-y-3"
+         style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div class="flex items-center justify-between">
+        <div id="footnoteTitle" class="text-xs font-bold uppercase tracking-wider text-rubric">Белешка</div>
+        <button id="closeFootnoteBtn" type="button" aria-label="Затвори" class="p-1 rounded-lg hover:bg-[var(--bg-hover)]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="footnoteBody" class="font-serif-liturgical text-sm leading-relaxed space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Application Script
+       ======================================================================== -->
+  <script>
+    'use strict';
+
+    /* ========================================================================
+       1. Storage Keys, SafeLS & IndexedDB (BigCache)
+       ======================================================================== */
+    const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+    const STORAGE_KEYS = {
+      PREFS: 'sluzebnik_prefs_v1',
+      LAST_CHAPTER: 'sluzebnik_last_chapter_v1',
+      CHAPTER_PREFIX: 'sluzebnik_ch_v1_'
+    };
+
+    const SafeLS = {
+      get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
+      set(key, val) { try { localStorage.setItem(key, val); } catch (_) {} },
+      remove(key) { try { localStorage.removeItem(key); } catch (_) {} }
+    };
+
+    const BigCache = (() => {
+      let dbPromise = null;
+      function openDb() {
+        if (dbPromise) return dbPromise;
+        if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+        dbPromise = new Promise(resolve => {
+          try {
+            const req = indexedDB.open('BigorskiSluzebnikCache', 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_) { resolve(null); }
+        });
+        return dbPromise;
+      }
+
+      async function get(key) {
+        const db = await openDb();
+        if (db) {
+          try {
+            const val = await new Promise(resolve => {
+              const tx = db.transaction('kv', 'readonly');
+              const req = tx.objectStore('kv').get(key);
+              req.onsuccess = () => resolve(req.result ?? null);
+              req.onerror = () => resolve(null);
+            });
+            if (val !== null) return val;
+          } catch (_) {}
+        }
+        const lsRaw = SafeLS.get(key);
+        if (!lsRaw) return null;
+        try { return JSON.parse(lsRaw); } catch (_) { return null; }
+      }
+
+      async function set(key, value) {
+        const db = await openDb();
+        if (db) {
+          try {
+            await new Promise(resolve => {
+              const tx = db.transaction('kv', 'readwrite');
+              tx.objectStore('kv').put(value, key);
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            });
+            return;
+          } catch (_) {}
+        }
+        try { SafeLS.set(key, JSON.stringify(value)); } catch (_) {}
+      }
+
+      async function removeByPrefix(prefix) {
+        const db = await openDb();
+        if (db) {
+          try {
+            await new Promise(resolve => {
+              const tx = db.transaction('kv', 'readwrite');
+              const store = tx.objectStore('kv');
+              const req = store.openCursor();
+              req.onsuccess = () => {
+                const cursor = req.result;
+                if (!cursor) return;
+                if (typeof cursor.key === 'string' && cursor.key.startsWith(prefix)) cursor.delete();
+                cursor.continue();
+              };
+              tx.oncomplete = () => resolve();
+              tx.onerror = () => resolve();
+            });
+          } catch (_) {}
+        }
+        try {
+          for (let k = localStorage.length - 1; k >= 0; k--) {
+            const key = localStorage.key(k);
+            if (key && key.startsWith(prefix)) localStorage.removeItem(key);
+          }
+        } catch (_) {}
+      }
+
+      return { get, set, removeByPrefix };
+    })();
+
+    /* ========================================================================
+       2. Chapter Catalogue (Liturgical Organization 1.–26. + Info 0.)
+       ======================================================================== */
+    const CHAPTER_GROUPS = [
+      {
+        id: 'daily',
+        title: 'Дневен круг',
+        collapsible: false,
+        items: [
+          { id: 'ch-1',  num: 1,  title: 'Поредок на свештеноѓаконството', file: '1. Поредок на свештеноѓаконството_export.json' },
+          { id: 'ch-2',  num: 2,  title: 'Молитви и ѓаконства на вечерната', file: '2. Молитви и ѓаконства на вечерната_export.json' },
+          { id: 'ch-3',  num: 3,  title: 'Молитви на литијата', file: '3. Молитви на литијата_export.json' },
+          { id: 'ch-4',  num: 4,  title: 'Ектенија на полуноќницата', file: '4. Ектенија на полуноќницата_export.json' },
+          { id: 'ch-5',  num: 5,  title: 'Молитви и ѓаконства на утрената', file: '5. Молитви и ѓаконства на утрената_export.json' },
+          { id: 'ch-6',  num: 6,  title: 'Утрени воскресни евангелија', file: '6. Утрени воскресни евангелија_export.json' }
+        ]
+      },
+      {
+        id: 'liturgies',
+        title: 'Божествени Литургии',
+        collapsible: false,
+        items: [
+          { id: 'ch-7',  num: 7,  title: 'Поредок на Божествената Литургија', file: '7. Поредок на Божествената Литургија_export.json' },
+          { id: 'ch-8',  num: 8,  title: 'Златоустова Литургија', file: '8. Златоустова Литургија_export.json' },
+          { id: 'ch-9',  num: 9,  title: 'Василиева Литургија', file: '9. Василиева Литургија_export.json' },
+          { id: 'ch-10', num: 10, title: 'Толкување на Божествената Литургија на Предосветените', file: '10. Толкување на Божествената Литургија на Предосветените_export.json' },
+          { id: 'ch-11', num: 11, title: 'Предосветена Литургија', file: '11. Предосветена Литургија_export.json' }
+        ]
+      },
+      {
+        id: 'readings',
+        title: 'Читања, молитви и отпусти',
+        collapsible: true,
+        items: [
+          { id: 'ch-12', num: 12, title: 'Апостоли и евангелија општи', file: '12. Апостоли и евангелија општи_export.json' },
+          { id: 'ch-13', num: 13, title: 'Задамвони молитви', file: '13. Задамвони молитви_export.json' },
+          { id: 'ch-14', num: 14, title: 'Отпусти на празниците', file: '14. Отпусти на празниците_export.json' },
+          { id: 'ch-25', num: 25, title: 'Молитви после причест', file: '25. Молитви после причест_export.json' }
+        ]
+      },
+      {
+        id: 'rites',
+        title: 'Чинови и празнични молитви',
+        collapsible: true,
+        items: [
+          { id: 'ch-15', num: 15, title: 'Чин на литанија', file: '15. Чин на литанија_export.json' },
+          { id: 'ch-16', num: 16, title: 'Ектенија на пречек', file: '16. Ектенија на пречек_export.json' },
+          { id: 'ch-17', num: 17, title: 'Ектенија за празници', file: '17. Ектенија за празници_export.json' },
+          { id: 'ch-18', num: 18, title: 'Трисагија', file: '18. Трисагија_export.json' },
+          { id: 'ch-19', num: 19, title: 'Мал водосвет', file: '19. Мал водосвет_export.json' },
+          { id: 'ch-20', num: 20, title: 'Молитва на Цветници', file: '20. Молитва на Цветници_export.json' },
+          { id: 'ch-21', num: 21, title: 'Возгласи на утрената на Пасха', file: '21. Возгласи на утрената на Пасха_export.json' },
+          { id: 'ch-22', num: 22, title: 'Огласително слово на Пасха', file: '22. Огласително слово на Пасха_export.json' },
+          { id: 'ch-23', num: 23, title: 'Молитви на Педесетница', file: '23. Молитви на Педесетница_export.json' },
+          { id: 'ch-24', num: 24, title: 'Молитва на Преображение', file: '24. Молитва на Преображение_export.json' }
+        ]
+      },
+      {
+        id: 'calendar',
+        title: 'Календар',
+        collapsible: false,
+        items: [
+          { id: 'ch-26', num: 26, title: 'Месецослов', file: '26. Месецослов_export.json' }
+        ]
+      }
+    ];
+
+    const INFO_CHAPTER = {
+      id: 'ch-0',
+      num: 0,
+      groupTitle: 'За изданието',
+      title: 'Насловна и содржина',
+      file: '0. Насловна и содржина_export.json'
+    };
+
+    const ALL_MAIN_CHAPTERS = CHAPTER_GROUPS.flatMap(g =>
+      g.items.map(it => Object.assign({}, it, { groupId: g.id, groupTitle: g.title }))
+    );
+
+    const CHAPTER_MAP = new Map([
+      ...ALL_MAIN_CHAPTERS.map(c => [c.id, c]),
+      [INFO_CHAPTER.id, INFO_CHAPTER]
+    ]);
+
+    const FEAST_LABELS = {
+      great_feast: 'Голем празник',
+      vigil: 'Бдение',
+      polyeleos: 'Полиелеј',
+      doxology: 'Вход',
+      six_stichera: 'Шестеричен',
+      doxology_or_six: 'Вход / Шестеричен',
+      alleluia: 'Алилуја',
+      simple: 'Обичен ден'
+    };
+
+    const FEAST_DIATAXEIS = {
+      great_feast: { title: 'Голем празник', html: 'Голем Господов или Богородичен празник (дванаесетни и големи празници) со Сеноќно бдение, полиелеј, величание и празничен отпуст.' },
+      vigil: { title: 'Бдение', html: 'Празник со Сеноќно бдение: Велика вечерна со литија и петолебие, утрена со полиелеј и Велико славословие.' },
+      polyeleos: { title: 'Полиелеј', html: 'Празник со полиелеј на утрената (Псалми 134 и 135), празнично евангелие и Велико славословие.' },
+      doxology: { title: 'Велико славословие (Вход)', html: 'Служба со Велико славословие на утрената (без бдение и полиелеј).' },
+      six_stichera: { title: 'Шестеричен', html: 'Служба со шест стихири на „Господи, повикав“ и секојдневно славословие.' },
+      alleluia: { title: 'Алилуја', html: 'Посна или алилујна служба (со „Алилуја“ наместо „Бог е Господ“).' },
+      simple: { title: 'Обичен ден', html: 'Редовна секојдневна служба без посебен празничен знак.' }
+    };
+
+    const INITIAL_PRAYERS_HTML = `
+      <p class="m-0"><span class="text-rubric">С</span>вети Боже, Свети Крепки, Свети Бесмртни, помилуј нè. <span class="text-rubric">(трипати)</span></p>
+      <p class="m-0"><span class="text-rubric">Слава и сега.</span></p>
+      <p class="m-0"><span class="text-rubric">П</span>ресвета Троице, помилуј нè; Господи, очисти ги гревовите наши; Владико, прости ги беззаконијата наши; Свети, посети ги и исцели ги немоќите наши, заради името Твое.</p>
+      <p class="m-0"><span class="text-rubric">Г</span>осподи, помилуј. <span class="text-rubric">(трипати) Слава и сега.</span></p>
+      <p class="m-0"><span class="text-rubric">О</span>че наш, Кој си на небесата, да се свети името Твое; да дојде царството Твое; да биде волјата Твоја, како на небото, така и на земјата; лебот наш насушен дај ни го денес; и прости ни ги долговите наши, како и ние што им проштеваме на нашите должници; и не воведувај нè во искушение, но избави нè од лукавиот.</p>
+      <p class="m-0"><span class="text-rubric">Свештеникот:</span> Зашто Твое е царството, и силата, и славата, на Отецот, и Синот, и Светиот Дух, сега и секогаш, и во веки веков. <span class="text-rubric">Амин.</span></p>
+    `;
+
+    /* ========================================================================
+       3. State & DOM References
+       ======================================================================== */
+    const todayMidnight = new Date();
+    todayMidnight.setHours(0, 0, 0, 0);
+
+    const state = {
+      theme: 'light',
+      fontSize: 24,
+      calendar: 'julian',
+      selectedDate: new Date(todayMidnight),
+      currentChapterId: 'ch-8',
+      openGroups: new Set(['daily', 'liturgies', 'calendar']),
+      chaptersCache: {},
+      menologionMap: null,
+      menologionLoading: false
+    };
+
+    const pendingFetches = new Map();
+
+    const $ = id => document.getElementById(id);
+    const el = {
+      appHeader: $('appHeader'),
+      sidebar: $('sidebar'),
+      mobileBackdrop: $('mobileBackdrop'),
+      sidebarToggleBtn: $('sidebarToggleBtn'),
+      openSettingsBtn: $('openSettingsBtn'),
+      closeSettingsBtn: $('closeSettingsBtn'),
+      settingsModal: $('settingsModal'),
+      footnoteModal: $('footnoteModal'),
+      closeFootnoteBtn: $('closeFootnoteBtn'),
+      footnoteTitle: $('footnoteTitle'),
+      footnoteBody: $('footnoteBody'),
+      toneBadge: $('toneBadge'),
+      formattedDateLabel: $('formattedDateLabel'),
+      altDateSub: $('altDateSub'),
+      datePicker: $('datePicker'),
+      dailyMenologionContainer: $('dailyMenologionContainer'),
+      chaptersNavRoot: $('chaptersNavRoot'),
+      contextOverline: $('contextOverline'),
+      contextTitle: $('contextTitle'),
+      contextSubtitle: $('contextSubtitle'),
+      readerContainer: $('readerContainer'),
+      prevSectionBtn: $('prevSectionBtn'),
+      nextSectionBtn: $('nextSectionBtn'),
+      prevSectionLabel: $('prevSectionLabel'),
+      nextSectionLabel: $('nextSectionLabel'),
+      fontSizeRange: $('fontSizeRange'),
+      fontSizeValue: $('fontSizeValue'),
+      darkModeToggle: $('darkModeToggle'),
+      refreshAppBtn: $('refreshAppBtn'),
+      syncStatusMsg: $('syncStatusMsg')
+    };
+
+    /* ========================================================================
+       4. Typography & Macedonian Cyrillic Italic Helpers
+       ======================================================================== */
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function escapeMkItalic(str) {
+      return escapeHtml(str).replace(/б/g, '<span class="mk-italic-b" lang="ru">б</span>');
+    }
+
+    function applyMkItalicBToNode(root) {
+      if (!root) return;
+      const targets = root.querySelectorAll('em, i, .mk-italic, .horo-h2, .horo-minor-title');
+      targets.forEach(nodeEl => {
+        if (nodeEl.classList.contains('mk-italic-b')) return;
+        nodeEl.setAttribute('lang', 'sr');
+        const walker = document.createTreeWalker(nodeEl, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.parentElement && node.parentElement.classList.contains('mk-italic-b')) continue;
+          if (node.nodeValue && node.nodeValue.includes('б')) textNodes.push(node);
+        }
+        textNodes.forEach(tn => {
+          const frag = document.createDocumentFragment();
+          const parts = tn.nodeValue.split('б');
+          parts.forEach((part, idx) => {
+            if (part) frag.appendChild(document.createTextNode(part));
+            if (idx < parts.length - 1) {
+              const sp = document.createElement('span');
+              sp.className = 'mk-italic-b';
+              sp.setAttribute('lang', 'ru');
+              sp.textContent = 'б';
+              frag.appendChild(sp);
+            }
+          });
+          if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+        });
+      });
+    }
+
+    function applyDropCapToHtml(htmlStr, isCerulean = false) {
+      const str = String(htmlStr || '');
+      let i = 0;
+      while (i < str.length) {
+        if (str[i] === '<') {
+          const close = str.indexOf('>', i);
+          if (close === -1) break;
+          i = close + 1;
+          continue;
+        }
+        if (/[\s\-–—„“"']/.test(str[i])) { i++; continue; }
+        return `${str.slice(0, i)}<span class="liturgical-dropcap${isCerulean ? ' is-cerulean' : ''}">${str[i]}</span>${str.slice(i + 1)}`;
+      }
+      return str;
+    }
+
+    function formatDateInputValue(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    /* ========================================================================
+       5. Orthodox Calendar, Pascha & Octoechos Tone Engine (Exact Reference)
+       ======================================================================== */
+    function getOrthodoxPascha(year) {
+      const a = year % 4, b = year % 7, c = year % 19;
+      const d = (19 * c + 15) % 30;
+      const e = (2 * a + 4 * b - d + 34) % 7;
+      const month = Math.floor((d + e + 114) / 31);
+      const day = ((d + e + 114) % 31) + 1;
+      const dt = new Date(year, month - 1, day);
+      dt.setDate(dt.getDate() + 13);
+      dt.setHours(0, 0, 0, 0);
+      return dt;
+    }
+
+    function diffDays(a, b) {
+      return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000);
+    }
+
+    function getJulianDate(dateObj) {
+      const jd = new Date(dateObj);
+      jd.setDate(jd.getDate() - 13);
+      return jd;
+    }
+
+    function getActiveLiturgicalCalendarDate(dateObj) {
+      return state.calendar === 'julian' ? getJulianDate(dateObj) : dateObj;
+    }
+
+    function getOctoechosToneForDate(dateObj) {
+      const y = dateObj.getFullYear();
+      let pascha = getOrthodoxPascha(y);
+      if (dateObj < pascha) pascha = getOrthodoxPascha(y - 1);
+      const weeks = Math.floor(diffDays(dateObj, pascha) / 7);
+      return weeks <= 0 ? 1 : ((weeks - 1) % 8) + 1;
+    }
+
+    /* ========================================================================
+       6. Typikon Signs SVG & Modal Helpers
+       ======================================================================== */
+    function renderTypikonSignSvg(feastClass, colorHint) {
+      const cinn = '#e44134', ceru = '#017ba8', dark = 'currentColor';
+      const buddedCross = fill => `<path fill="${fill}" d="M11.1 6.7 H12.9 V17.3 H11.1 Z M6.7 11.1 H17.3 V12.9 H6.7 Z M12 3.1 C12.9 4.3 13.7 5.2 14.5 6.4 L13.1 7.0 H10.9 L9.5 6.4 C10.3 5.2 11.1 4.3 12 3.1 Z M12 20.9 C11.1 19.7 10.3 18.8 9.5 17.6 L10.9 17.0 H13.1 L14.5 17.6 C13.7 18.8 12.9 19.7 12 20.9 Z M3.1 12 C4.3 11.1 5.2 10.3 6.4 9.5 L7.0 10.9 V13.1 L6.4 14.5 C5.2 13.7 4.3 12.9 3.1 12 Z M20.9 12 C19.7 12.9 18.8 13.7 17.6 14.5 L17.0 13.1 V10.9 L17.6 9.5 C18.8 10.3 19.7 11.1 20.9 12 Z"/>`;
+      if (feastClass === 'great_feast') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Голем празник"><circle cx="12" cy="12" r="9.7" fill="none" stroke="${cinn}" stroke-width="1.6"/><g transform="translate(12 12) scale(0.75) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
+      if (feastClass === 'vigil') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Бдение"><path d="M3.1 11.9 A8.9 8.9 0 0 0 20.9 11.9" fill="none" stroke="${cinn}" stroke-width="1.65" stroke-linecap="round"/><g transform="translate(12 11.2) scale(0.77) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
+      if (feastClass === 'polyeleos') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Полиелеј">${buddedCross(cinn)}</svg>`;
+      if (feastClass === 'doxology' || feastClass === 'six_stichera' || feastClass === 'doxology_or_six') {
+        const col = (feastClass === 'six_stichera' || colorHint === 'black') ? dark : cinn;
+        const lbl = feastClass === 'six_stichera' ? 'Шестеричен' : 'Вход';
+        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="${lbl}"><path d="M18.3 5.5 C18.1 6.8 17.2 7.2 15.8 7.1 C13.2 6.8 9.6 6.8 7.4 8.4 C5.4 9.8 4.9 11.9 5.4 14.0 C5.9 16.3 8.1 17.4 11.8 17.4 C14.7 17.4 16.5 17.0 17.8 17.5 C18.4 17.8 18.8 18.3 19.1 18.9" fill="none" stroke="${col}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.8" cy="10.0" r="1.25" fill="${col}"/><circle cx="10.8" cy="14.2" r="1.25" fill="${col}"/><circle cx="14.7" cy="12.1" r="1.25" fill="${col}"/></svg>`;
+      }
+      if (feastClass === 'alleluia') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Алилуја"><rect x="10.35" y="4.9" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="10.35" y="15.8" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="4.9" y="10.35" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="15.8" y="10.35" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/></svg>`;
+      return '';
+    }
+
+    function setModalOpen(modalEl, open) {
+      if (!modalEl) return;
+      modalEl.classList.toggle('hidden', !open);
+      modalEl.classList.toggle('flex', open);
+    }
+
+    function openTypikonDiataxisModal(feastClass, colorHint) {
+      const key = (feastClass === 'doxology_or_six' && colorHint === 'black') ? 'six_stichera' : (feastClass || 'simple');
+      const info = FEAST_DIATAXEIS[key] || FEAST_DIATAXEIS.simple;
+      if (el.footnoteTitle) el.footnoteTitle.innerHTML = `<span class="inline-flex items-center gap-2">${renderTypikonSignSvg(key, colorHint)}<span>Знамение · ${escapeHtml(info.title)}</span></span>`;
+      if (el.footnoteBody) {
+        el.footnoteBody.innerHTML = `<p class="m-0 leading-relaxed">${info.html}</p>`;
+        applyMkItalicBToNode(el.footnoteBody);
+      }
+      setModalOpen(el.footnoteModal, true);
+    }
+
+    function openInitialPrayersModal() {
+      if (el.footnoteTitle) el.footnoteTitle.textContent = 'Трисвето и воведни молитви';
+      if (el.footnoteBody) el.footnoteBody.innerHTML = INITIAL_PRAYERS_HTML;
+      setModalOpen(el.footnoteModal, true);
+    }
+
+    function openFootnote(chapterTitle, pageLabel, anchor, text) {
+      if (el.footnoteTitle) {
+        el.footnoteTitle.textContent = `${chapterTitle || 'Служебник'}${pageLabel ? ` · ${pageLabel}` : ''}${anchor ? ` — ${anchor}` : ''}`;
+      }
+      if (el.footnoteBody) {
+        el.footnoteBody.textContent = text;
+        applyMkItalicBToNode(el.footnoteBody);
+      }
+      setModalOpen(el.footnoteModal, true);
+    }
+
+    /* ========================================================================
+       7. Chapter Fetching (GitHub Pages ./chapters/ + NFC/NFD fallback + BigCache)
+       ======================================================================== */
+    async function fetchChapterJson(chapterId, forceRefresh = false) {
+      const meta = CHAPTER_MAP.get(chapterId);
+      if (!meta) throw new Error('Непознато поглавје.');
+      if (!forceRefresh && state.chaptersCache[chapterId]) return state.chaptersCache[chapterId];
+      if (!forceRefresh && pendingFetches.has(chapterId)) return pendingFetches.get(chapterId);
+
+      const cacheKey = STORAGE_KEYS.CHAPTER_PREFIX + chapterId;
+      const reqPromise = (async () => {
+        if (!forceRefresh) {
+          const cached = await BigCache.get(cacheKey);
+          if (cached?.data && cached.fetchedAt && (Date.now() - cached.fetchedAt) < CACHE_TTL_MS) {
+            state.chaptersCache[chapterId] = cached.data;
+            return cached.data;
+          }
+        }
+
+        // Try both NFC and NFD encoded filenames (handles macOS-exported Cyrillic diacritics such as ѓ/ќ)
+        const candidates = [...new Set([meta.file.normalize('NFC'), meta.file.normalize('NFD')])];
+        let data = null;
+        let lastStatus = '';
+        for (const name of candidates) {
+          const url = `./chapters/${encodeURIComponent(name)}${forceRefresh ? `?t=${Date.now()}` : ''}`;
+          try {
+            const res = await fetch(url, { cache: forceRefresh ? 'no-cache' : 'default' });
+            if (res.ok) {
+              data = await res.json();
+              break;
+            }
+            lastStatus = `HTTP ${res.status}`;
+          } catch (err) {
+            lastStatus = String(err?.message || err);
+          }
+        }
+
+        if (!data) {
+          // Offline fallback to stale IndexedDB entry if network fails
+          const stale = await BigCache.get(cacheKey);
+          if (stale?.data) {
+            state.chaptersCache[chapterId] = stale.data;
+            return stale.data;
+          }
+          throw new Error(`Датотеката „${meta.file}“ не можеше да се вчита (${lastStatus || 'нема мрежа'}).`);
+        }
+
+        state.chaptersCache[chapterId] = data;
+        BigCache.set(cacheKey, { fetchedAt: Date.now(), data });
+        return data;
+      })();
+
+      pendingFetches.set(chapterId, reqPromise);
+      try { return await reqPromise; } finally { pendingFetches.delete(chapterId); }
+    }
+
+    /* ========================================================================
+       8. Menologion Parser (26. Месецослов_export.json)
+       ======================================================================== */
+    const MONTH_NAME_TO_NUM = {
+      'јануари': 1, 'февруари': 2, 'март': 3, 'април': 4, 'мај': 5, 'јуни': 6,
+      'јули': 7, 'август': 8, 'септември': 9, 'октомври': 10, 'ноември': 11, 'декември': 12
+    };
+
+    function extractTypikonSignInfo(block) {
+      const ts = block?.typikon_sign;
+      if (!ts) return { feast_class: 'simple', sign_color: '' };
+      if (typeof ts === 'string') {
+        const s = ts.toLowerCase();
+        if (s.includes('great')) return { feast_class: 'great_feast', sign_color: 'cinnabar' };
+        if (s.includes('vigil') || s.includes('бдение')) return { feast_class: 'vigil', sign_color: 'cinnabar' };
+        if (s.includes('poly') || s.includes('полиелеј')) return { feast_class: 'polyeleos', sign_color: 'cinnabar' };
+        if (s.includes('six') || s.includes('шест')) return { feast_class: 'six_stichera', sign_color: 'black' };
+        if (s.includes('dox') || s.includes('вход')) return { feast_class: 'doxology', sign_color: 'cinnabar' };
+        if (s.includes('allel') || s.includes('алилуја')) return { feast_class: 'alleluia', sign_color: 'cerulean' };
+        return { feast_class: ts, sign_color: '' };
+      }
+      const rawClass = ts.feast_class || ts.class || ts.type || ts.sign || 'simple';
+      const rawColor = ts.sign_color || ts.color || '';
+      return { feast_class: rawClass, sign_color: rawColor };
+    }
+
+    function parseMenologionBlocks(jsonData) {
+      const blocks = Array.isArray(jsonData?.blocks) ? jsonData.blocks : (Array.isArray(jsonData?.data?.blocks) ? jsonData.data.blocks : []);
+      const days = {};
+      let currentMonth = null;
+      let lastKey = null;
+
+      for (const b of blocks) {
+        const txt = String(b?.text || '').replace(/\s+/g, ' ').trim();
+        if (!txt) continue;
+
+        // Detect month heading (e.g. "Септември", "Месец септември", "СЕПТЕМВРИ (30 дена)")
+        const lower = txt.toLowerCase();
+        if (txt.length < 48) {
+          let matchedMonth = null;
+          for (const [mName, mNum] of Object.entries(MONTH_NAME_TO_NUM)) {
+            if (new RegExp(`(?:^|\\s)${mName}(?:$|\\s|\\(|\\.|,)`, 'i').test(lower) && !/^\d{1,2}\./.test(txt)) {
+              matchedMonth = mNum;
+              break;
+            }
+          }
+          if (matchedMonth) {
+            currentMonth = matchedMonth;
+            lastKey = null;
+            continue;
+          }
+        }
+
+        if (!currentMonth) continue;
+
+        // Detect day entry starting with "1." / "1 " .. "31."
+        const dayMatch = txt.match(/^(\d{1,2})\.?\s+(.+)$/);
+        if (dayMatch) {
+          const dayNum = parseInt(dayMatch[1], 10);
+          if (dayNum >= 1 && dayNum <= 31) {
+            const key = `${String(currentMonth).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+            const { feast_class, sign_color } = extractTypikonSignInfo(b);
+            const cleanText = dayMatch[2].trim();
+            if (!days[key]) {
+              days[key] = { key, month: currentMonth, day: dayNum, text: cleanText, feast_class, sign_color };
+            } else {
+              days[key].text += ` · ${cleanText}`;
+              if (days[key].feast_class === 'simple' && feast_class !== 'simple') {
+                days[key].feast_class = feast_class;
+                days[key].sign_color = sign_color;
+              }
+            }
+            lastKey = key;
+            continue;
+          }
+        }
+
+        // If a continuation line belongs to the same day and has a typikon sign or short rubric
+        if (lastKey && days[lastKey] && b.typikon_sign && days[lastKey].feast_class === 'simple') {
+          const { feast_class, sign_color } = extractTypikonSignInfo(b);
+          days[lastKey].feast_class = feast_class;
+          days[lastKey].sign_color = sign_color;
+        }
+      }
+
+      return days;
+    }
+
+    async function ensureMenologionLoaded(forceRefresh = false) {
+      if (!forceRefresh && state.menologionMap) return state.menologionMap;
+      if (state.menologionLoading && !forceRefresh) return state.menologionMap;
+      state.menologionLoading = true;
+      renderDailyLiturgicalCard();
+      try {
+        const data = await fetchChapterJson('ch-26', forceRefresh);
+        state.menologionMap = parseMenologionBlocks(data);
+      } catch (_) {
+        state.menologionMap = null;
+      }
+      state.menologionLoading = false;
+      renderDailyLiturgicalCard();
+      return state.menologionMap;
+    }
+
+    function renderDailyLiturgicalCard() {
+      const d = state.selectedDate;
+      const julianDate = getJulianDate(d);
+      const tone = getOctoechosToneForDate(d);
+      const mkDays = ['недела', 'понеделник', 'вторник', 'среда', 'четврток', 'петок', 'сабота'];
+      const mkMonths = ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември'];
+
+      if (el.toneBadge) el.toneBadge.textContent = `Глас ${tone}`;
+      if (state.calendar === 'julian') {
+        if (el.formattedDateLabel) el.formattedDateLabel.textContent = `${mkDays[d.getDay()]}, ${julianDate.getDate()} ${mkMonths[julianDate.getMonth()]}`;
+        if (el.altDateSub) el.altDateSub.textContent = `Новојулијански: ${d.getDate()} ${mkMonths[d.getMonth()]}`;
+      } else {
+        if (el.formattedDateLabel) el.formattedDateLabel.textContent = `${mkDays[d.getDay()]}, ${d.getDate()} ${mkMonths[d.getMonth()]}`;
+        if (el.altDateSub) el.altDateSub.textContent = `Јулијански: ${julianDate.getDate()} ${mkMonths[julianDate.getMonth()]}`;
+      }
+
+      if (!el.dailyMenologionContainer) return;
+      const refD = getActiveLiturgicalCalendarDate(d);
+      const key = `${String(refD.getMonth() + 1).padStart(2, '0')}-${String(refD.getDate()).padStart(2, '0')}`;
+      const feast = state.menologionMap?.[key] || null;
+
+      if (feast) {
+        const signSvg = renderTypikonSignSvg(feast.feast_class, feast.sign_color);
+        const rankLabel = FEAST_LABELS[feast.feast_class] || 'Обичен ден';
+        el.dailyMenologionContainer.innerHTML = `
+          <div class="flex items-start gap-2 pt-0.5">
+            ${signSvg ? `<button type="button" class="typikon-sign-trigger mt-0.5 shrink-0" data-typikon-info="${escapeHtml(feast.feast_class)}" data-typikon-color="${escapeHtml(feast.sign_color || '')}" title="Типиконска диатаксис: ${escapeHtml(rankLabel)}">${signSvg}</button>` : ''}
+            <div class="min-w-0">
+              <div class="text-xs font-serif-liturgical font-semibold leading-snug" style="color: var(--ink-primary);">${escapeHtml(feast.text)}</div>
+              <div class="text-[10px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(rankLabel)} · Глас ${tone}</div>
+            </div>
+          </div>`;
+      } else if (state.menologionLoading) {
+        el.dailyMenologionContainer.innerHTML = `<div class="text-[11px] pt-0.5" style="color: var(--ink-muted);">Се вчитува Месецословот…</div>`;
+      } else {
+        el.dailyMenologionContainer.innerHTML = `<div class="text-[11px] pt-0.5" style="color: var(--ink-muted);">Глас ${tone} · <button type="button" data-action="chapter" data-id="ch-26" class="underline text-rubric">Отвори Месецослов</button></div>`;
+      }
+    }
+
+    /* ========================================================================
+       9. Block & Run Rendering Engine (Preserves Cinnabar + Cerulean Rubrics)
+       ======================================================================== */
+    function classifyBlockRole(block, prevRole) {
+      if (!block) return 'prayer';
+      if (block.type === 'divider') return 'divider';
+      if (block.type === 'chapter_title') return 'h1';
+      const txt = (block.text || '').trim();
+      if (!txt) return 'rubric';
+
+      if (block.type === 'rubric_block') {
+        if (Array.isArray(block.runs) && block.runs.some(r => !r.rubric && /[а-шѓќљњџѕА-ШЃЌЉЊЏЅ]{2,}/.test(r.t || ''))) return 'prayer';
+        if (/^(?:Слава\s+и\s+сега|Слава,\s*И\s+сега|Слава|И\s+сега|Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Певците|Ликот)\s*[:.]?$/i.test(txt)) return 'cue';
+        return 'rubric';
+      }
+      if (block.type !== 'subheading') return 'prayer';
+
+      if (/^(?:Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Певците|Ликот|Потоа|Слава\s+и\s+сега|Слава,\s*И\s+сега|Слава|И\s+сега|Амин)\s*[:.]?$/i.test(txt)) return 'cue';
+      if (block.has_trisagion || txt.length > 64) return 'rubric';
+      if (/^(?:Ако\s+|Потоа[,.\s]|Тогаш[,.\s]|И\s+веднаш|Веднаш\s+|Свештеникот\s+(?:ја|го|ги)\s+|Ѓаконот\s+(?:ја|го|ги)\s+|Читачот\s+(?:го|ја|ги)\s+|Потоа\s+се\s+пее|Да\s+се\s+знае|Забележи)/i.test(txt)) return 'rubric';
+      if (/^(?:Молитва\s+|молитвата\s+|Молитвата\s+|Прв\s+антифон|Втор\s+антифон|Трет\s+антифон|Глас\s+\d|Во\s+(?:понеделник|вторник|среда|четврток|петок|сабота|недела)|Кондак|Икос|Тропар|Прокимен|Алилуијариј|Причесен|Отпуст)/i.test(txt)) return 'h2';
+      if ((prevRole === 'h1' || prevRole === 'rubric') && /^[а-шѓќљњџѕ]/.test(txt)) return 'h2';
+      return 'h1';
+    }
+
+    function renderRunsToHtml(block, chapterTitle, blockRole = 'prayer') {
+      const text = String(block.text || '');
+      const runs = Array.isArray(block.runs) && block.runs.length > 0 ? block.runs : null;
+      if (!runs) {
+        const h = escapeHtml(text);
+        return block.dropcap ? applyDropCapToHtml(h, block.rubric_color === 'cerulean') : h;
+      }
+
+      let out = '';
+      for (let i = 0; i < runs.length; i++) {
+        const r = runs[i];
+        const seg = String(r.t || '');
+
+        if (r.rubric && r.color === 'cinnabar' && /^\s*\*\s*$/.test(seg)) {
+          out += '<span class="hemistich-dot" aria-hidden="true">·</span>';
+          continue;
+        }
+
+        const safe = r.italic ? escapeMkItalic(seg) : escapeHtml(seg);
+
+        if (r.small_caps && /трисвет/i.test(seg)) {
+          out += `<span class="horo-trisagion-trigger ${r.color === 'cerulean' ? 'horo-cerulean-ink' : 'text-rubric'}" data-open-trisagion="1" tabindex="0" role="button" title="Кликни за целосно Трисвето и воведни молитви">${safe}</span>`;
+          continue;
+        }
+
+        if (i === 0 && block.dropcap && seg.trim().length === 1) {
+          out += `<span class="liturgical-dropcap${r.color === 'cerulean' ? ' is-cerulean' : ''}">${safe.trim()}</span>`;
+          continue;
+        }
+
+        if (blockRole === 'prayer' && r.rubric && !r.small_caps && i < runs.length - 1) {
+          const nextRun = runs[i + 1];
+          const splitLead = seg.match(/^([\s\S]*?[:.)]\s+)([А-ЯЃЌЉЊЏЅA-Z])$/);
+          if (splitLead && nextRun && !nextRun.rubric && /^[а-яѓќљњџѕa-z]/.test(nextRun.t || '')) {
+            const colCls = r.color === 'cerulean' ? 'horo-cerulean-ink' : 'text-rubric';
+            out += `<span class="horo-inline-rubric ${colCls}">${escapeHtml(splitLead[1])}</span><span class="${colCls}">${escapeHtml(splitLead[2])}</span>`;
+            continue;
+          }
+        }
+
+        const classes = [];
+        if (r.rubric) {
+          classes.push(r.color === 'cerulean' ? 'horo-cerulean-ink' : 'text-rubric');
+          if (blockRole === 'prayer' && seg.trim().length > 1) classes.push('horo-inline-rubric');
+        }
+        if (r.italic) classes.push('mk-italic');
+        if (r.bold && !r.rubric && blockRole === 'prayer') classes.push('font-semibold');
+        if (r.small_caps) classes.push('horo-small-caps');
+
+        out += classes.length ? `<span class="${classes.join(' ')}"${r.italic ? ' lang="sr"' : ''}>${safe}</span>` : safe;
+      }
+
+      if (Array.isArray(block.footnotes) && block.footnotes.length > 0) {
+        block.footnotes.forEach((fn, fIdx) => {
+          const mkr = fn.marker || '*';
+          const safeMkr = escapeHtml(mkr);
+          const pageLbl = fn.page || block.page ? `стр. ${fn.page || block.page}` : '';
+          const btnHtml = `<span class="footnote-trigger" tabindex="0" role="button" data-note-title="${escapeHtml(chapterTitle)}" data-note-page="${escapeHtml(pageLbl)}" data-note-anchor="Забелешка ${fIdx + 1}" data-note-text="${escapeHtml(fn.text)}"><sup class="footnote-sup">${safeMkr || (fIdx + 1)}</sup></span>`;
+          out = (safeMkr && out.includes(safeMkr)) ? out.replace(safeMkr, btnHtml) : `${out} ${btnHtml}`;
+        });
+      }
+
+      return out;
+    }
+
+    function renderBlocksInto(container, blocks, chapterTitle) {
+      let prevRole = '';
+
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i];
+        const txt = String(b?.text || '').trim();
+        if (!txt && b?.type !== 'divider') continue;
+        if (i <= 1 && b.type === 'chapter_title') continue;
+
+        const role = classifyBlockRole(b, prevRole);
+        const ceruCls = b.rubric_color === 'cerulean' ? ' is-cerulean' : '';
+
+        if (role === 'divider') {
+          container.insertAdjacentHTML('beforeend', `<div class="horo-divider${ceruCls}">* * *</div>`);
+          prevRole = role;
+          continue;
+        }
+
+        if (role === 'h1' || role === 'h2' || role === 'cue') {
+          const tag = role === 'h1' ? 'h3' : (role === 'h2' ? 'h4' : 'p');
+          const cls = role === 'h1'
+            ? `horo-h1${ceruCls}`
+            : (role === 'h2' ? `horo-h2${ceruCls}${b.has_small_caps ? ' is-upright horo-small-caps' : ''}` : `horo-h3${ceruCls}`);
+          container.insertAdjacentHTML('beforeend', `<${tag} class="${cls}">${renderRunsToHtml(b, chapterTitle, role)}</${tag}>`);
+          prevRole = role;
+          continue;
+        }
+
+        if (role === 'rubric') {
+          const rEl = document.createElement('p');
+          rEl.className = `horo-rubric-block${ceruCls}`;
+          rEl.innerHTML = renderRunsToHtml(b, chapterTitle, role);
+          container.appendChild(rEl);
+          prevRole = role;
+          continue;
+        }
+
+        if (Array.isArray(b.prosomoia) && b.prosomoia.length > 0) {
+          container.insertAdjacentHTML('beforeend', `<div class="horo-prosomoion-note">${escapeHtml(b.prosomoia.join(' · '))}</div>`);
+        }
+
+        const pEl = document.createElement('p');
+        pEl.className = 'horo-prayer-block';
+
+        let prefixHtml = '';
+        if (b.typikon_sign) {
+          const { feast_class, sign_color } = extractTypikonSignInfo(b);
+          const svg = renderTypikonSignSvg(feast_class, sign_color);
+          if (svg) {
+            const lbl = FEAST_LABELS[feast_class] || '';
+            prefixHtml = `<button type="button" class="typikon-sign-trigger mr-1.5 align-middle" data-typikon-info="${escapeHtml(feast_class)}" data-typikon-color="${escapeHtml(sign_color)}" title="${escapeHtml(lbl)}">${svg}</button>`;
+          }
+        }
+
+        pEl.innerHTML = prefixHtml + renderRunsToHtml(b, chapterTitle, 'prayer');
+
+        if (Array.isArray(b.margin_options) && b.margin_options.length > 0) {
+          const opts = b.margin_options.map(o => String(o?.text || o || '').trim()).filter(Boolean);
+          if (opts.length) pEl.insertAdjacentHTML('beforeend', `<span class="horo-inline-meta">[${escapeHtml(opts.join(' / '))}]</span>`);
+        }
+        if (Array.isArray(b.margin_notes) && b.margin_notes.length > 0) {
+          const notes = b.margin_notes.map(n => String(n?.text || n || '').trim()).filter(Boolean);
+          if (notes.length) pEl.insertAdjacentHTML('beforeend', `<span class="horo-inline-meta">— ${escapeHtml(notes.join(' · '))}</span>`);
+        }
+
+        container.appendChild(pEl);
+        prevRole = 'prayer';
+      }
+    }
+
+    /* ========================================================================
+       10. Sidebar & Chapter Loading
+       ======================================================================== */
+    function renderSidebarNav() {
+      if (!el.chaptersNavRoot) return;
+      let html = '';
+
+      CHAPTER_GROUPS.forEach((group, gIdx) => {
+        if (gIdx > 0) html += `<hr style="border-color: var(--border-subtle);" />`;
+        const isOpen = !group.collapsible || state.openGroups.has(group.id);
+
+        if (group.collapsible) {
+          html += `
+            <section>
+              <button type="button" data-toggle-group="${group.id}" aria-expanded="${isOpen ? 'true' : 'false'}"
+                      class="w-full flex items-center justify-between px-1.5 py-1 mb-1 rounded-lg transition-colors hover:bg-[var(--bg-hover)]">
+                <h2 class="text-[11px] font-semibold uppercase tracking-wider text-rubric">${escapeHtml(group.title)}</h2>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full"
+                        style="background-color: var(--bg-hover); color: var(--ink-secondary);">${group.items.length}</span>
+                  <svg class="w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}" style="color: var(--ink-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </button>
+              <div class="${isOpen ? '' : 'hidden '}space-y-1 pt-1">
+                ${group.items.map(renderChapterPill).join('')}
+              </div>
+            </section>`;
+        } else {
+          html += `
+            <section class="space-y-1.5">
+              <div class="flex items-center justify-between px-1.5">
+                <h2 class="text-[11px] font-semibold uppercase tracking-wider text-rubric">${escapeHtml(group.title)}</h2>
+                <span class="text-[10px] font-medium px-1.5 py-0.5 rounded-full"
+                      style="background-color: var(--bg-hover); color: var(--ink-secondary);">${group.items.length}</span>
+              </div>
+              <div class="space-y-1">
+                ${group.items.map(renderChapterPill).join('')}
+              </div>
+            </section>`;
+        }
+      });
+
+      // Info item (0. Насловна и содржина)
+      html += `
+        <hr style="border-color: var(--border-subtle);" />
+        <section>
+          <button type="button" data-action="chapter" data-id="${INFO_CHAPTER.id}" data-nav-key="${INFO_CHAPTER.id}"
+                  class="sidebar-pill w-full flex items-center gap-2.5 px-3 py-2 text-left ${state.currentChapterId === INFO_CHAPTER.id ? 'is-active' : ''}">
+            <span class="w-[7px] h-[7px] rounded-full shrink-0" style="background-color: var(--ink-muted); opacity: 0.65;"></span>
+            <span class="text-[13px] font-normal truncate" style="color: var(--ink-secondary);">${escapeHtml(INFO_CHAPTER.title)}</span>
+          </button>
+        </section>`;
+
+      el.chaptersNavRoot.innerHTML = html;
+    }
+
+    function renderChapterPill(item) {
+      const isActive = state.currentChapterId === item.id;
+      return `
+        <button type="button" data-action="chapter" data-id="${item.id}" data-nav-key="${item.id}"
+                class="sidebar-pill w-full flex items-center gap-2.5 px-3 py-2 text-left ${isActive ? 'is-active' : ''}">
+          <span class="w-[7px] h-[7px] rounded-full shrink-0" style="background-color: var(--rubric);"></span>
+          <span class="text-[13px] font-medium truncate" style="color: var(--ink-primary);">${escapeHtml(item.title)}</span>
+        </button>`;
+    }
+
+    function updateActiveNavPill(navKey) {
+      if (!el.sidebar) return;
+      el.sidebar.querySelectorAll('.sidebar-pill.is-active').forEach(n => n.classList.remove('is-active'));
+      const target = el.sidebar.querySelector(`.sidebar-pill[data-nav-key="${CSS.escape(navKey)}"]`);
+      if (target) target.classList.add('is-active');
+    }
+
+    let prevFn = null, nextFn = null;
+
+    function updatePrevNextButtons(chapterId) {
+      const idx = ALL_MAIN_CHAPTERS.findIndex(c => c.id === chapterId);
+      const prevCh = idx > 0 ? ALL_MAIN_CHAPTERS[idx - 1] : null;
+      const nextCh = (idx >= 0 && idx < ALL_MAIN_CHAPTERS.length - 1) ? ALL_MAIN_CHAPTERS[idx + 1] : null;
+
+      prevFn = prevCh ? () => loadChapter(prevCh.id) : null;
+      nextFn = nextCh ? () => loadChapter(nextCh.id) : null;
+
+      if (el.prevSectionBtn && el.prevSectionLabel) {
+        el.prevSectionBtn.disabled = !prevCh;
+        el.prevSectionLabel.textContent = prevCh ? prevCh.title : 'Претходно';
+      }
+      if (el.nextSectionBtn && el.nextSectionLabel) {
+        el.nextSectionBtn.disabled = !nextCh;
+        el.nextSectionLabel.textContent = nextCh ? nextCh.title : 'Следно';
+      }
+    }
+
+    async function loadChapter(chapterId, forceRefresh = false) {
+      const meta = CHAPTER_MAP.get(chapterId) || CHAPTER_MAP.get('ch-8');
+      state.currentChapterId = meta.id;
+      SafeLS.set(STORAGE_KEYS.LAST_CHAPTER, meta.id);
+
+      if (meta.groupId && !state.openGroups.has(meta.groupId)) {
+        state.openGroups.add(meta.groupId);
+        renderSidebarNav();
+      } else {
+        updateActiveNavPill(meta.id);
+      }
+
+      if (el.contextOverline) el.contextOverline.textContent = meta.groupTitle || 'Служебник';
+      if (el.contextTitle) el.contextTitle.textContent = meta.title;
+      if (el.contextSubtitle) el.contextSubtitle.textContent = '';
+
+      updatePrevNextButtons(meta.id);
+
+      if (!el.readerContainer) return;
+      el.readerContainer.innerHTML = `
+        <div class="rounded-2xl border p-8 text-center text-xs" style="border-color: var(--border-subtle); color: var(--ink-muted);">
+          Се вчитува „${escapeHtml(meta.title)}“…
+        </div>`;
+
+      try {
+        const payload = await fetchChapterJson(meta.id, forceRefresh);
+        if (state.currentChapterId !== meta.id) return;
+
+        const blocks = Array.isArray(payload?.blocks) ? payload.blocks : (Array.isArray(payload?.data?.blocks) ? payload.data.blocks : []);
+        el.readerContainer.innerHTML = '';
+
+        if (!blocks.length) {
+          el.readerContainer.innerHTML = `
+            <div class="rounded-2xl border border-dashed p-6 text-center text-sm" style="border-color: var(--border-subtle); color: var(--ink-muted);">
+              Нема содржина за прикажување во ова поглавје.
+            </div>`;
+          return;
+        }
+
+        const wrap = document.createElement('div');
+        wrap.className = 'horo-content';
+        renderBlocksInto(wrap, blocks, meta.title);
+        el.readerContainer.appendChild(wrap);
+        applyMkItalicBToNode(wrap);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        if (state.currentChapterId !== meta.id) return;
+        el.readerContainer.innerHTML = `
+          <div class="rounded-2xl border p-6 text-center text-sm space-y-2" style="border-color: var(--rubric-border); color: var(--rubric);">
+            <div>${escapeHtml(String(err?.message || err))}</div>
+          </div>`;
+      }
+    }
+
+    /* ========================================================================
+       11. Preferences & Event Wiring
+       ======================================================================== */
+    let savePrefsTimer = null;
+    function savePreferences(debounced = false) {
+      const write = () => {
+        SafeLS.set(STORAGE_KEYS.PREFS, JSON.stringify({
+          theme: state.theme,
+          fontSize: state.fontSize,
+          calendar: state.calendar
+        }));
+      };
+      if (!debounced) { write(); return; }
+      clearTimeout(savePrefsTimer);
+      savePrefsTimer = setTimeout(write, 180);
+    }
+
+    function loadPreferences() {
+      try {
+        const raw = SafeLS.get(STORAGE_KEYS.PREFS);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p.theme === 'light' || p.theme === 'dark') state.theme = p.theme;
+          if (typeof p.fontSize === 'number') state.fontSize = Math.min(30, Math.max(16, p.fontSize));
+          if (p.calendar === 'julian' || p.calendar === 'revised') state.calendar = p.calendar;
+        }
+      } catch (_) {}
+      const lastCh = SafeLS.get(STORAGE_KEYS.LAST_CHAPTER);
+      if (lastCh && CHAPTER_MAP.has(lastCh)) state.currentChapterId = lastCh;
+    }
+
+    function applyPreferences(debouncedSave = false) {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.style.setProperty('--reader-font-size', `${state.fontSize}px`);
+
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', state.theme === 'dark' ? '#171614' : '#fbf9f4');
+
+      if (el.fontSizeRange) el.fontSizeRange.value = String(state.fontSize);
+      if (el.fontSizeValue) el.fontSizeValue.textContent = `${state.fontSize}px`;
+      if (el.darkModeToggle) el.darkModeToggle.checked = state.theme === 'dark';
+      if (el.datePicker) el.datePicker.value = formatDateInputValue(state.selectedDate);
+
+      document.querySelectorAll('[data-choose-calendar]').forEach(btn => {
+        btn.classList.toggle('is-selected', btn.dataset.chooseCalendar === state.calendar);
+      });
+
+      savePreferences(debouncedSave);
+    }
+
+    const openMobileSidebar = () => { el.sidebar?.classList.remove('-translate-x-full'); el.mobileBackdrop?.classList.remove('hidden'); };
+    const closeMobileSidebar = () => { el.sidebar?.classList.add('-translate-x-full'); el.mobileBackdrop?.classList.add('hidden'); };
+
+    function handleInteractiveTrigger(target) {
+      const typikon = target.closest('[data-typikon-info]');
+      if (typikon) { openTypikonDiataxisModal(typikon.dataset.typikonInfo, typikon.dataset.typikonColor); return true; }
+      if (target.closest('[data-open-trisagion]')) { openInitialPrayersModal(); return true; }
+      const fn = target.closest('.footnote-trigger');
+      if (fn) { openFootnote(fn.dataset.noteTitle, fn.dataset.notePage, fn.dataset.noteAnchor, fn.dataset.noteText); return true; }
+      return false;
+    }
+
+    el.sidebarToggleBtn?.addEventListener('click', () => (el.sidebar?.classList.contains('-translate-x-full') ? openMobileSidebar() : closeMobileSidebar()));
+    el.mobileBackdrop?.addEventListener('click', closeMobileSidebar);
+    el.openSettingsBtn?.addEventListener('click', () => setModalOpen(el.settingsModal, true));
+    el.closeSettingsBtn?.addEventListener('click', () => setModalOpen(el.settingsModal, false));
+    el.closeFootnoteBtn?.addEventListener('click', () => setModalOpen(el.footnoteModal, false));
+    el.footnoteModal?.addEventListener('click', e => { if (e.target === el.footnoteModal) setModalOpen(el.footnoteModal, false); });
+
+    el.settingsModal?.addEventListener('click', e => {
+      if (e.target === el.settingsModal) { setModalOpen(el.settingsModal, false); return; }
+      const calBtn = e.target.closest('[data-choose-calendar]');
+      if (calBtn) {
+        state.calendar = calBtn.dataset.chooseCalendar === 'revised' ? 'revised' : 'julian';
+        applyPreferences();
+        renderDailyLiturgicalCard();
+      }
+    });
+
+    el.fontSizeRange?.addEventListener('input', e => {
+      state.fontSize = parseInt(e.target.value, 10) || 24;
+      applyPreferences(true);
+    });
+
+    el.darkModeToggle?.addEventListener('change', e => {
+      state.theme = e.target.checked ? 'dark' : 'light';
+      applyPreferences();
+    });
+
+    el.datePicker?.addEventListener('change', e => {
+      const parts = (e.target.value || '').split('-').map(Number);
+      if (parts.length !== 3) return;
+      const picked = new Date(parts[0], parts[1] - 1, parts[2]);
+      picked.setHours(0, 0, 0, 0);
+      state.selectedDate = picked;
+      renderDailyLiturgicalCard();
+    });
+
+    el.refreshAppBtn?.addEventListener('click', async () => {
+      if (el.syncStatusMsg) el.syncStatusMsg.textContent = 'Се освежуваат податоците…';
+      state.chaptersCache = {};
+      state.menologionMap = null;
+      await BigCache.removeByPrefix(STORAGE_KEYS.CHAPTER_PREFIX);
+
+      if ('caches' in window) {
+        try {
+          const names = await caches.keys();
+          await Promise.all(names.map(n => caches.delete(n)));
+        } catch (_) {}
+      }
+      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_CACHE' });
+      }
+
+      await Promise.all([
+        ensureMenologionLoaded(true),
+        loadChapter(state.currentChapterId, true)
+      ]);
+      if (el.syncStatusMsg) el.syncStatusMsg.textContent = 'Податоците се успешно освежени.';
+    });
+
+    el.sidebar?.addEventListener('click', e => {
+      const typikon = e.target.closest('[data-typikon-info]');
+      if (typikon) { openTypikonDiataxisModal(typikon.dataset.typikonInfo, typikon.dataset.typikonColor); return; }
+
+      const toggleGroup = e.target.closest('[data-toggle-group]');
+      if (toggleGroup) {
+        const gid = toggleGroup.dataset.toggleGroup;
+        if (state.openGroups.has(gid)) state.openGroups.delete(gid);
+        else state.openGroups.add(gid);
+        renderSidebarNav();
+        return;
+      }
+
+      const btn = e.target.closest('[data-action="chapter"]');
+      if (btn) {
+        loadChapter(btn.dataset.id);
+        closeMobileSidebar();
+      }
+    });
+
+    el.readerContainer?.addEventListener('click', e => handleInteractiveTrigger(e.target));
+    el.readerContainer?.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && handleInteractiveTrigger(e.target)) e.preventDefault();
+    });
+
+    el.prevSectionBtn?.addEventListener('click', () => prevFn?.());
+    el.nextSectionBtn?.addEventListener('click', () => nextFn?.());
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        setModalOpen(el.settingsModal, false);
+        setModalOpen(el.footnoteModal, false);
+        closeMobileSidebar();
+      }
+    });
+
+    window.addEventListener('scroll', () => {
+      if (el.appHeader) el.appHeader.classList.toggle('is-scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ========================================================================
+       12. Bootstrap & Service Worker Registration
+       ======================================================================== */
+    (function initApp() {
+      loadPreferences();
+      applyPreferences();
+      renderSidebarNav();
+      renderDailyLiturgicalCard();
+      ensureMenologionLoaded(false);
+      loadChapter(state.currentChapterId, false);
+    })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
