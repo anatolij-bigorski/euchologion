@@ -1,89 +1,48 @@
-'use strict';
-
-const SHELL_CACHE = 'molitvoslov-shell-v10';
-const DATA_CACHE = 'molitvoslov-data-v10';
-
-const SHELL_ASSETS = [
+const CACHE_NAME = 'molitvoslov-pwa-v1';
+const APP_SHELL = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then(cache => cache.addAll(SHELL_ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).catch(() => {})
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(k => k !== SHELL_CACHE && k !== DATA_CACHE)
-          .map(k => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    )
   );
-});
-
-self.addEventListener('message', event => {
-  if (event.data?.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  } else if (event.data?.type === 'CLEAR_CACHE') {
-    event.waitUntil(
-      caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k))))
-    );
-  }
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
+  // Only cache same-origin app files (HTML, JSON chapters, local fonts, icons);
+  // let Adobe Fonts, Google Fonts, and Tailwind pass straight through
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const clone = res.clone();
-          caches.open(SHELL_CACHE).then(cache => cache.put('./index.html', clone));
-          return res;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  if (url.origin === self.location.origin && (url.pathname.includes('/chapters/') || url.pathname.includes('/fonts/'))) {
-    event.respondWith(
-      caches.open(DATA_CACHE).then(async cache => {
-        const cached = await cache.match(req, { ignoreSearch: false });
-        const networkPromise = fetch(req)
-          .then(res => {
-            if (res && res.ok) cache.put(req, res.clone());
-            return res;
-          })
-          .catch(() => null);
-        return cached || (await networkPromise) || new Response('', { status: 504 });
-      })
-    );
-    return;
-  }
-
+  // Network-first so GitHub Pages updates appear immediately when online, with offline cache fallback
   event.respondWith(
-    caches.open(SHELL_CACHE).then(async cache => {
-      const cached = await cache.match(req);
-      const networkPromise = fetch(req)
-        .then(res => {
-          if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
-          return res;
-        })
-        .catch(() => null);
-      return cached || (await networkPromise);
-    })
+    fetch(req)
+      .then(res => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });
