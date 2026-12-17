@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Молитвослов" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <title>Молитвослов</title>
+  <title>Молитвослов — Служебник</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +24,7 @@
 
   <style>
     /* ========================================================================
-       Custom Liturgical Fonts (Bigorski Titles + IM FELL English PRO Cross)
+       Safe Areas & Custom Liturgical Fonts (Bigorski + IM FELL Cross)
        ======================================================================== */
     #appHeader {
       padding-top: env(safe-area-inset-top);
@@ -67,7 +67,7 @@
     }
 
     /* ========================================================================
-       Design Tokens & Uniform Liturgical Typography System (1:1 Reference)
+       Design Tokens & Uniform Liturgical Typography System (1:1 Horologion)
        ======================================================================== */
     :root {
       --font-title: 'MonasteryTitle', 'Bigorski', 'Garamond Premier Pro Display', 'garamond-premier-pro-display', 'Literata', Georgia, serif;
@@ -449,7 +449,7 @@
     .horo-inline-meta { font-family: var(--font-rubric); font-size: 0.85em; color: var(--ink-muted); margin-left: 0.4rem; display: inline-block; }
 
     /* ========================================================================
-       Typikon Signs & Menologion View (Horologion 1:1 Layout + Reader Size)
+       Typikon Signs & Menologion View (Horologion 1:1 + Book Reader Size)
        ======================================================================== */
     .typikon-svg { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
     .typikon-legend-btn { display: flex; align-items: center; gap: 0.45rem; text-align: left; padding: 0.35rem 0.5rem; border-radius: 0.65rem; border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease; cursor: pointer; }
@@ -468,14 +468,14 @@
       color: var(--rubric);
     }
     .menologion-legend-hint {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
     }
     .menologion-legend-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.35rem 0.5rem;
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       line-height: 1.3;
     }
     @media (min-width: 640px) {
@@ -537,6 +537,41 @@
       line-height: 1.24;
       color: var(--ink-secondary);
     }
+
+/* Return to top button (bottom-right, safe-area aware) */
+    #backToTopBtn {
+      position: fixed;
+      right: calc(1.15rem + env(safe-area-inset-right));
+      bottom: calc(1.15rem + env(safe-area-inset-bottom));
+      z-index: 25;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+      color: var(--rubric);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    #backToTopBtn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #backToTopBtn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--rubric-border);
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -625,7 +660,7 @@
 
         <hr style="border-color: var(--border-subtle);" />
 
-        <!-- Chapter Groups (1.–25.) + Месецослов (12 months) -->
+        <!-- Chapter Groups (1.–25. + 8a) + Месецослов (12 months) -->
         <div id="chaptersNavRoot" class="space-y-4 pb-4"></div>
 
       </div>
@@ -774,6 +809,13 @@
     </div>
   </div>
 
+  <!-- Return to Top Button -->
+  <button id="backToTopBtn" type="button" aria-label="Назад на почеток" title="Назад на почеток">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
   <!-- ========================================================================
        Application Script
        ======================================================================== -->
@@ -781,13 +823,12 @@
     'use strict';
 
     /* ========================================================================
-       1. Storage Keys, SafeLS & IndexedDB (BigCache)
+       1. Storage Keys, SafeLS & IndexedDB (BigCache — Offline Fallback)
        ======================================================================== */
-    const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
     const STORAGE_KEYS = {
       PREFS: 'molitvoslov_prefs_v1',
       LAST_VIEW: 'molitvoslov_last_view_v1',
-      CHAPTER_PREFIX: 'molitvoslov_ch_v3_'
+      CHAPTER_PREFIX: 'molitvoslov_ch_v4_'
     };
 
     const SafeLS = {
@@ -886,7 +927,7 @@
       {
         id: 'hieratikon',
         title: 'Служебник',
-        subtitle: 'Божествени Литургии и чинови',
+        subtitle: 'Божествени Литургии и свештенички чинови',
         available: true
       }
     ];
@@ -897,7 +938,7 @@
         title: 'Дневен круг',
         collapsible: false,
         items: [
-          { id: 'ch-1',  num: 1,  title: 'Поредок на свештеноѓаконството', file: '1. Поредок на свештеноѓаконството_export.json' },
+          { id: 'ch-1',  num: 1,  title: 'Поредok на свештеноѓаконството', file: '1. Поредok на свештеноѓаконството_export.json' },
           { id: 'ch-2',  num: 2,  title: 'Молитви и ѓаконства на вечерната', file: '2. Молитви и ѓаконства на вечерната_export.json' },
           { id: 'ch-3',  num: 3,  title: 'Молитви на литијата', file: '3. Молитви на литијата_export.json' },
           { id: 'ch-4',  num: 4,  title: 'Ектенија на полуноќницата', file: '4. Ектенија на полуноќницата_export.json' },
@@ -912,7 +953,6 @@
         items: [
           { id: 'ch-7',  num: 7,  title: 'Поредок на Божествената Литургија', file: '7. Поредок на Божествената Литургија_export.json' },
           { id: 'ch-8',  num: 8,  title: 'Златоустова Литургија', file: '8. Златоустова Литургија_export.json' },
-          { id: 'ch-8a', num: '8a', title: 'Молитва за колива на светии', file: '8a. Молитва за колива на светии_export.json' },
           { id: 'ch-9',  num: 9,  title: 'Василиева Литургија', file: '9. Василиева Литургија_export.json' },
           { id: 'ch-10', num: 10, title: 'Толкување на Божествената Литургија на Предосветените', file: '10. Толкување на Божествената Литургија на Предосветените_export.json' },
           { id: 'ch-11', num: 11, title: 'Предосветена Литургија', file: '11. Предосветена Литургија_export.json' }
@@ -943,7 +983,8 @@
           { id: 'ch-21', num: 21, title: 'Возгласи на утрената на Пасха', file: '21. Возгласи на утрената на Пасха_export.json' },
           { id: 'ch-22', num: 22, title: 'Огласително слово на Пасха', file: '22. Огласително слово на Пасха_export.json' },
           { id: 'ch-23', num: 23, title: 'Молитви на Педесетница', file: '23. Молитви на Педесетница_export.json' },
-          { id: 'ch-24', num: 24, title: 'Молитва на Преображение', file: '24. Молитва на Преображение_export.json' }
+          { id: 'ch-24', num: 24, title: 'Молитва на Преображение', file: '24. Молитва на Преображение_export.json' },
+          { id: 'ch-8a', num: 27, title: 'Молитва за колива на светии', file: '8a. Молитва за колива на светии_export.json' }
         ]
       }
     ];
@@ -994,7 +1035,8 @@
       [MENOLOGION_CHAPTER.id, MENOLOGION_CHAPTER]
     ]);
 
-    const FEAST_LABELS = {
+    /* Exact Horologion Feast Labels & Diataxeis (from liturgical_data.json) */
+    const HORO_FEAST_LABELS = {
       great_feast: 'Голем празник',
       vigil: 'Бдение',
       polyeleos: 'Полиелеј',
@@ -1002,27 +1044,53 @@
       six_stichera: 'Шестеричен',
       doxology_or_six: 'Вход / Шестеричен',
       alleluia: 'Алилуја',
-      simple: 'Обичен ден'
+      simple: 'Без знак'
     };
 
-    const FEAST_DIATAXEIS = {
-      great_feast: { title: 'Голем празник', html: 'Голем Господов или Богородичен празник (дванаесетни и големи празници) со Сеноќно бдение, полиелеј, величание и празничен отпуст.' },
-      vigil: { title: 'Бдение', html: 'Празник со Сеноќно бдение: Велика вечерна со литија и петолебие, утрена со полиелеј и Велико славословие.' },
-      polyeleos: { title: 'Полиелеј', html: 'Празник со полиелеј на утрената (Псалми 134 и 135), празнично евангелие и Велико славословие.' },
-      doxology: { title: 'Велико славословие (Вход)', html: 'Служба со Велико славословие на утрената (без бдение и полиелеј).' },
-      six_stichera: { title: 'Шестеричен', html: 'Служба со шест стихири на „Господи, повикав“ и секојдневно славословие.' },
-      doxology_or_six: { title: 'Вход / Шестеричен', html: 'Служба со Велико славословие (црвено знамение) или шестерична служба со шест стихири на „Господи, повикав“ (црно знамение).' },
-      alleluia: { title: 'Алилуја', html: 'Посна или алилујна служба (со „Алилуја“ наместо „Бог е Господ“).' },
-      simple: { title: 'Обичен ден', html: 'Редовна секојдневна служба без посебен празничен знак.' }
+    const HORO_FEAST_DIATAXEIS = {
+      great_feast: {
+        title: 'Голем празник',
+        html: 'Големите празници Христови и Богородични и два Претечеви – Рождество и Усекновение; и на врховните апостоли Петар и Павле, имаат сеноќно бдение со полна служба.'
+      },
+      vigil: {
+        title: 'Бдение',
+        html: 'Средни празници на светиите што имаат бдение и канон на Богородица на утрената.'
+      },
+      polyeleos: {
+        title: 'Полиелеј',
+        html: 'Средни празници на светиите што немаат бдение, но имаат <span class="mk-italic" lang="sr">Блажен е човекот</span>, на <span class="mk-italic" lang="sr">Господи, повикав</span> стихири на 8, три читања и стиховни. На утрената имаат полиелеј, евангелие, канон на 8 и велико славословие.'
+      },
+      doxology: {
+        title: 'Вход',
+        html: 'Мали празници со обична катизма, на <span class="mk-italic" lang="sr">Господи, повикав</span> стихири на 6 и вход. На утрената канон на 6 и велико славословие.'
+      },
+      six_stichera: {
+        title: 'Шестеричен',
+        html: 'Мали празници со стихири на 6, без вход. На утрената канон на 6.'
+      },
+      doxology_or_six: {
+        title: 'Вход / Шестеричен',
+        html: 'Мал празник со стихири на 6 на <span class="mk-italic" lang="sr">Господи, повикав</span> и канон на 6 на утрената (со вход и велико славословие кога знакот е црвен, или без вход кога е црн).'
+      },
+      alleluia: {
+        title: 'Алилуја',
+        html: 'Деновите со син знак немаат <span class="mk-italic" lang="sr">Бог е Господ</span>, туку <span class="mk-italic" lang="sr">Алилуја</span>.'
+      },
+      simple: {
+        title: 'Денови без знак',
+        html: 'Деновите без знак се со стихири на 3. На утрената канон на 4.'
+      }
     };
 
     const INITIAL_PRAYERS_HTML = `
-      <p class="m-0"><span class="text-rubric">С</span>вети Боже, Свети Крепки, Свети Бесмртни, помилуј нè. <span class="text-rubric">(трипати)</span></p>
-      <p class="m-0"><span class="text-rubric">Слава и сега.</span></p>
+      <p class="m-0"><span class="text-rubric">С</span>вети Боже, свети крепки, свети бесмртни, помилуј нè. <span class="horo-inline-rubric text-rubric">(трипати)</span></p>
+      <p class="m-0"><span class="text-rubric">С</span>лава на Отецот и Синот и Светиот Дух и сега и секогаш и во веки веков. Амин.</p>
       <p class="m-0"><span class="text-rubric">П</span>ресвета Троице, помилуј нè; Господи, очисти ги гревовите наши; Владико, прости ги беззаконијата наши; Свети, посети ги и исцели ги немоќите наши, заради името Твое.</p>
-      <p class="m-0"><span class="text-rubric">Г</span>осподи, помилуј. <span class="text-rubric">(трипати) Слава и сега.</span></p>
-      <p class="m-0"><span class="text-rubric">О</span>че наш, Кој си на небесата, да се свети името Твое; да дојде царството Твое; да биде волјата Твоја, како на небото, така и на земјата; лебот наш насушен дај ни го денес; и прости ни ги долговите наши, како и ние што им проштеваме на нашите должници; и не воведувај нè во искушение, но избави нè од лукавиот.</p>
-      <p class="m-0"><span class="text-rubric">Свештеникот:</span> Зашто Твое е царството, и силата, и славата, на Отецот, и Синот, и Светиот Дух, сега и секогаш, и во веки веков. <span class="text-rubric">Амин.</span></p>
+      <p class="m-0"><span class="text-rubric">Г</span>осподи, помилуј. <span class="horo-inline-rubric text-rubric">(трипати)</span></p>
+      <p class="m-0 horo-inline-rubric text-rubric">Слава и сега.</p>
+      <p class="m-0"><span class="text-rubric">О</span>тче наш, Кој си на небесата, да се свети името Твое, да дојде царството Твое, да биде волјата Твоја, како на небото, така и на земјата; лебот наш насуштен, дај ни го денес и прости ни ги долговите наши, како што и ние им ги проштаваме на нашите должници и не воведувај нè во искушение, но избави нè од лукавиот.</p>
+      <p class="m-0"><span class="horo-inline-rubric text-rubric">Свештеникот: </span><span class="text-rubric">З</span>ашто Твое е царството и силата и славата, на Отецот и Синот и Светиот Дух, сега и секогаш и во веки веков.</p>
+      <p class="m-0"><span class="horo-inline-rubric text-rubric">Читачот: </span><span class="text-rubric">А</span>мин.</p>
     `;
 
     /* ========================================================================
@@ -1207,28 +1275,19 @@
        6. Typikon Signs SVG & Modal Helpers (1:1 Horologion)
        ======================================================================== */
     function renderTypikonSignSvg(feastClass, colorHint) {
-      const cinn = 'var(--rubric, #e44134)';
+      const cinn = '#e44134';
       const ceru = 'var(--cerulean, #017ba8)';
       const dark = 'currentColor';
       const buddedCross = fill => `<path fill="${fill}" d="M11.1 6.7 H12.9 V17.3 H11.1 Z M6.7 11.1 H17.3 V12.9 H6.7 Z M12 3.1 C12.9 4.3 13.7 5.2 14.5 6.4 L13.1 7.0 H10.9 L9.5 6.4 C10.3 5.2 11.1 4.3 12 3.1 Z M12 20.9 C11.1 19.7 10.3 18.8 9.5 17.6 L10.9 17.0 H13.1 L14.5 17.6 C13.7 18.8 12.9 19.7 12 20.9 Z M3.1 12 C4.3 11.1 5.2 10.3 6.4 9.5 L7.0 10.9 V13.1 L6.4 14.5 C5.2 13.7 4.3 12.9 3.1 12 Z M20.9 12 C19.7 12.9 18.8 13.7 17.6 14.5 L17.0 13.1 V10.9 L17.6 9.5 C18.8 10.3 19.7 11.1 20.9 12 Z"/>`;
-
-      if (feastClass === 'great_feast') {
-        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Голем празник" role="img"><circle cx="12" cy="12" r="9.7" fill="none" stroke="${cinn}" stroke-width="1.6"/><g transform="translate(12 12) scale(0.75) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
-      }
-      if (feastClass === 'vigil') {
-        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Бдение" role="img"><path d="M3.1 11.9 A8.9 8.9 0 0 0 20.9 11.9" fill="none" stroke="${cinn}" stroke-width="1.65" stroke-linecap="round"/><g transform="translate(12 11.2) scale(0.77) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
-      }
-      if (feastClass === 'polyeleos') {
-        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Полиелеј" role="img">${buddedCross(cinn)}</svg>`;
-      }
+      if (feastClass === 'great_feast') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Голем празник"><circle cx="12" cy="12" r="9.7" fill="none" stroke="${cinn}" stroke-width="1.6"/><g transform="translate(12 12) scale(0.75) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
+      if (feastClass === 'vigil') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Бдение"><path d="M3.1 11.9 A8.9 8.9 0 0 0 20.9 11.9" fill="none" stroke="${cinn}" stroke-width="1.65" stroke-linecap="round"/><g transform="translate(12 11.2) scale(0.77) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
+      if (feastClass === 'polyeleos') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Полиелеј">${buddedCross(cinn)}</svg>`;
       if (feastClass === 'doxology' || feastClass === 'six_stichera' || feastClass === 'doxology_or_six') {
         const col = (feastClass === 'six_stichera' || colorHint === 'black') ? dark : cinn;
-        const lbl = (feastClass === 'six_stichera' || colorHint === 'black') ? 'Шестеричен' : 'Вход';
-        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="${lbl}" role="img"><path d="M18.3 5.5 C18.1 6.8 17.2 7.2 15.8 7.1 C13.2 6.8 9.6 6.8 7.4 8.4 C5.4 9.8 4.9 11.9 5.4 14.0 C5.9 16.3 8.1 17.4 11.8 17.4 C14.7 17.4 16.5 17.0 17.8 17.5 C18.4 17.8 18.8 18.3 19.1 18.9" fill="none" stroke="${col}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.8" cy="10.0" r="1.25" fill="${col}"/><circle cx="10.8" cy="14.2" r="1.25" fill="${col}"/><circle cx="14.7" cy="12.1" r="1.25" fill="${col}"/></svg>`;
+        const lbl = feastClass === 'six_stichera' ? 'Шестеричен' : 'Вход';
+        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="${lbl}"><path d="M18.3 5.5 C18.1 6.8 17.2 7.2 15.8 7.1 C13.2 6.8 9.6 6.8 7.4 8.4 C5.4 9.8 4.9 11.9 5.4 14.0 C5.9 16.3 8.1 17.4 11.8 17.4 C14.7 17.4 16.5 17.0 17.8 17.5 C18.4 17.8 18.8 18.3 19.1 18.9" fill="none" stroke="${col}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.8" cy="10.0" r="1.25" fill="${col}"/><circle cx="10.8" cy="14.2" r="1.25" fill="${col}"/><circle cx="14.7" cy="12.1" r="1.25" fill="${col}"/></svg>`;
       }
-      if (feastClass === 'alleluia') {
-        return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Алилуја" role="img"><rect x="10.35" y="4.9" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="10.35" y="15.8" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="4.9" y="10.35" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="15.8" y="10.35" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/></svg>`;
-      }
+      if (feastClass === 'alleluia') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Алилуја"><rect x="10.35" y="4.9" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="10.35" y="15.8" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="4.9" y="10.35" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/><rect x="15.8" y="10.35" width="3.3" height="3.3" rx="0.85" fill="${ceru}"/></svg>`;
       return '';
     }
 
@@ -1239,12 +1298,8 @@
     }
 
     function openTypikonDiataxisModal(feastClass, colorHint) {
-      let key = feastClass || 'simple';
-      if (key === 'doxology_or_six') {
-        if (colorHint === 'cinnabar') key = 'doxology';
-        else if (colorHint === 'black') key = 'six_stichera';
-      }
-      const info = FEAST_DIATAXEIS[key] || FEAST_DIATAXEIS.simple;
+      const key = (feastClass === 'doxology_or_six' && colorHint === 'black') ? 'six_stichera' : (feastClass || 'simple');
+      const info = HORO_FEAST_DIATAXEIS[key] || HORO_FEAST_DIATAXEIS.simple;
       if (el.footnoteTitle) el.footnoteTitle.innerHTML = `<span class="inline-flex items-center gap-2">${renderTypikonSignSvg(key, colorHint)}<span>Знамение · ${escapeHtml(info.title)}</span></span>`;
       if (el.footnoteBody) {
         el.footnoteBody.innerHTML = `<p class="m-0 leading-relaxed">${info.html}</p>`;
@@ -1271,7 +1326,7 @@
     }
 
     /* ========================================================================
-       7. Chapter Fetching (./chapters/hieratikon/ + NFC/NFD fallback + BigCache)
+       7. Chapter Fetching (Network-First from ./chapters/hieratikon/ + BigCache Offline Fallback)
        ======================================================================== */
     async function fetchChapterJson(chapterId, forceRefresh = false) {
       const meta = CHAPTER_MAP.get(chapterId);
@@ -1281,21 +1336,15 @@
 
       const cacheKey = STORAGE_KEYS.CHAPTER_PREFIX + chapterId;
       const reqPromise = (async () => {
-        if (!forceRefresh) {
-          const cached = await BigCache.get(cacheKey);
-          if (cached?.data && cached.fetchedAt && (Date.now() - cached.fetchedAt) < CACHE_TTL_MS) {
-            state.chaptersCache[chapterId] = cached.data;
-            return cached.data;
-          }
-        }
-
         const candidates = [...new Set([meta.file.normalize('NFC'), meta.file.normalize('NFD')])];
         let data = null;
         let lastStatus = '';
+
+        // Network-first (matches Horologion sw.js): always picks up updated GitHub Pages JSONs immediately
         for (const name of candidates) {
           const url = `./chapters/hieratikon/${encodeURIComponent(name)}${forceRefresh ? `?t=${Date.now()}` : ''}`;
           try {
-            const res = await fetch(url, { cache: forceRefresh ? 'no-cache' : 'default' });
+            const res = await fetch(url, { cache: 'no-cache' });
             if (res.ok) {
               data = await res.json();
               break;
@@ -1306,18 +1355,20 @@
           }
         }
 
-        if (!data) {
-          const stale = await BigCache.get(cacheKey);
-          if (stale?.data) {
-            state.chaptersCache[chapterId] = stale.data;
-            return stale.data;
-          }
-          throw new Error(`Датотеката „${meta.file}“ не можеше да се вчита (${lastStatus || 'нема мрежа'}).`);
+        if (data) {
+          state.chaptersCache[chapterId] = data;
+          BigCache.set(cacheKey, { fetchedAt: Date.now(), data });
+          return data;
         }
 
-        state.chaptersCache[chapterId] = data;
-        BigCache.set(cacheKey, { fetchedAt: Date.now(), data });
-        return data;
+        // Offline fallback to IndexedDB
+        const cached = await BigCache.get(cacheKey);
+        if (cached?.data) {
+          state.chaptersCache[chapterId] = cached.data;
+          return cached.data;
+        }
+
+        throw new Error(`Датотеката „${meta.file}“ не можеше да се вчита (${lastStatus || 'нема мрежа'}).`);
       })();
 
       pendingFetches.set(chapterId, reqPromise);
@@ -1333,35 +1384,6 @@
     /* ========================================================================
        8. Exact Horologion Menologion Parser & View (26. Месецослов_export.json)
        ======================================================================== */
-    const VALID_FEAST_CLASSES = new Set([
-      'great_feast', 'vigil', 'polyeleos', 'doxology', 'six_stichera', 'doxology_or_six', 'alleluia'
-    ]);
-    const TYPIKON_GLYPH_RE = /[\u04F0\u04F1\u04F2\u04F3\u04D6]/;
-
-    function normalizeSignColor_(c) {
-      const s = String(c || '').toLowerCase().trim();
-      if (s === 'red' || s === 'cinnabar') return 'cinnabar';
-      if (s === 'blue' || s === 'cerulean') return 'cerulean';
-      if (s === 'black' || s === 'dark') return 'black';
-      return s;
-    }
-
-    function mapTypikonGlyph_(glyph, colorHint = '') {
-      const m = String(glyph || '').normalize('NFC').match(TYPIKON_GLYPH_RE);
-      if (!m) return null;
-      const g = m[0];
-      const col = normalizeSignColor_(colorHint);
-      if (g === '\u04F1') return { glyph: g, feastClass: 'great_feast', signColor: col || 'cinnabar' };
-      if (g === '\u04F2') return { glyph: g, feastClass: 'vigil', signColor: col || 'cinnabar' };
-      if (g === '\u04F0') return { glyph: g, feastClass: 'polyeleos', signColor: col || 'cinnabar' };
-      if (g === '\u04F3') {
-        const cls = col === 'cinnabar' ? 'doxology' : (col === 'black' ? 'six_stichera' : 'doxology_or_six');
-        return { glyph: g, feastClass: cls, signColor: col || 'unknown' };
-      }
-      if (g === '\u04D6') return { glyph: g, feastClass: 'alleluia', signColor: col || 'cerulean' };
-      return null;
-    }
-
     function parseMesecoslovCalendar_(jsonObj) {
       if (jsonObj?.calendar?.days) return jsonObj.calendar;
       if (jsonObj?.days && typeof jsonObj.days === 'object') {
@@ -1401,25 +1423,15 @@
         const txt = normalizeSpaces_(b.text);
         if (!txt) continue;
 
-        const lower = txt.toLowerCase();
-        const isMonthHeading = (b.type === 'subheading' || b.type === 'chapter_title' || b.type === 'rubric_block') &&
-          Object.prototype.hasOwnProperty.call(MONTHS, lower);
-
         if (!inCalendar) {
-          if (b.type === 'chapter_title' && /^Месецослов\b/i.test(txt)) {
+          if (b.type === 'chapter_title' && /^Месецослов$/i.test(txt)) {
             inCalendar = true;
-            continue;
-          }
-          if (isMonthHeading) {
-            inCalendar = true;
-            currentMonth = MONTHS[lower];
-            currentDay = 0;
-            continue;
           }
           continue;
         }
 
-        if (isMonthHeading) {
+        const lower = txt.toLowerCase();
+        if (b.type === 'subheading' && Object.prototype.hasOwnProperty.call(MONTHS, lower)) {
           currentMonth = MONTHS[lower];
           currentDay = 0;
           continue;
@@ -1449,65 +1461,19 @@
           complineNote = mComp[1].trim();
         }
 
-        // 1. Direct feast_class / typikon_sign fields
-        const rawCandidate = b.feast_class || b.typikon_sign?.feast_class || b.typikon_sign?.class || b.typikon_sign?.type || '';
-        let feastClass = VALID_FEAST_CLASSES.has(rawCandidate) ? rawCandidate : '';
-        let signGlyph = typeof b.typikon_sign === 'string' ? b.typikon_sign : (b.typikon_sign?.glyph || b.typikon_sign?.text || '');
-        let signColor = normalizeSignColor_(b.typikon_sign?.color || b.typikon_sign?.sign_color || b.sign_color || '');
+        let feastClass = b.feast_class || 'simple';
+        let signGlyph = (b.typikon_sign && b.typikon_sign.glyph) ? b.typikon_sign.glyph : '';
+        let signColor = (b.typikon_sign && b.typikon_sign.color) ? b.typikon_sign.color : '';
 
-        if (!feastClass && signGlyph) {
-          const mapped = mapTypikonGlyph_(signGlyph, signColor);
-          if (mapped) {
-            signGlyph = mapped.glyph;
-            feastClass = mapped.feastClass;
-            if (!signColor) signColor = mapped.signColor;
-          }
+        if (!b.feast_class && Array.isArray(b.margin_notes) && b.margin_notes.length > 0) {
+          const g = normalizeSpaces_(b.margin_notes[0].text).normalize('NFC');
+          signGlyph = g;
+          if (g === '\u04F1') { feastClass = 'great_feast'; signColor = 'cinnabar'; }
+          else if (g === '\u04F2') { feastClass = 'vigil'; signColor = 'cinnabar'; }
+          else if (g === '\u04F0') { feastClass = 'polyeleos'; signColor = 'cinnabar'; }
+          else if (g === '\u04F3') { feastClass = 'doxology_or_six'; signColor = 'unknown'; }
+          else if (g === '\u04D6') { feastClass = 'alleluia'; signColor = 'cerulean'; }
         }
-
-        // 2. Scan all margin_notes entries
-        if (!feastClass && Array.isArray(b.margin_notes)) {
-          for (const note of b.margin_notes) {
-            const noteColor = note?.color || (note?.rubric ? 'cinnabar' : '');
-            const mapped = mapTypikonGlyph_(note?.text || note, noteColor);
-            if (mapped) {
-              signGlyph = mapped.glyph;
-              feastClass = mapped.feastClass;
-              signColor = mapped.signColor;
-              break;
-            }
-          }
-        }
-
-        // 3. Scan inline runs / text for typikon glyphs
-        if (!feastClass && Array.isArray(b.runs)) {
-          for (const r of b.runs) {
-            const runColor = r.rubric ? (r.color || 'cinnabar') : 'black';
-            const mapped = mapTypikonGlyph_(r.t, runColor);
-            if (mapped) {
-              signGlyph = mapped.glyph;
-              feastClass = mapped.feastClass;
-              signColor = mapped.signColor;
-              break;
-            }
-          }
-        }
-        if (!feastClass) {
-          const mapped = mapTypikonGlyph_(mainText);
-          if (mapped) {
-            signGlyph = mapped.glyph;
-            feastClass = mapped.feastClass;
-            signColor = mapped.signColor;
-          }
-        }
-
-        // Strip any inline typikon glyph from displayed text
-        mainText = normalizeSpaces_(mainText.normalize('NFC').replace(/[\u04F0\u04F1\u04F2\u04F3\u04D6]/g, ''));
-
-        if (feastClass === 'doxology_or_six') {
-          if (signColor === 'cinnabar') feastClass = 'doxology';
-          else if (signColor === 'black') feastClass = 'six_stichera';
-        }
-        if (!feastClass) feastClass = 'simple';
 
         const entry = {
           text: mainText,
@@ -1530,17 +1496,8 @@
     }
 
     function extractBlockTypikonSign(block) {
-      const rawCandidate = block?.feast_class || block?.typikon_sign?.feast_class || '';
-      const col = normalizeSignColor_(block?.typikon_sign?.color || '');
-      if (VALID_FEAST_CLASSES.has(rawCandidate)) {
-        return { feast_class: rawCandidate, sign_color: col };
-      }
-      if (block?.typikon_sign) {
-        const g = normalizeSpaces_(typeof block.typikon_sign === 'string' ? block.typikon_sign : (block.typikon_sign.glyph || block.typikon_sign.text || ''));
-        const mapped = mapTypikonGlyph_(g, col);
-        if (mapped) {
-          return { feast_class: mapped.feastClass, sign_color: col || mapped.signColor };
-        }
+      if (block?.feast_class) {
+        return { feast_class: block.feast_class, sign_color: block.typikon_sign?.color || '' };
       }
       return { feast_class: 'simple', sign_color: '' };
     }
@@ -1598,7 +1555,7 @@
 
       if (feast) {
         const signSvg = renderTypikonSignSvg(feast.feast_class, feast.sign_color);
-        const rankLabel = FEAST_LABELS[feast.feast_class] || 'Обичен ден';
+        const rankLabel = HORO_FEAST_LABELS[feast.feast_class] || 'Без знак';
         el.dailyMenologionContainer.innerHTML = `
           <div class="flex items-start gap-2">
             ${signSvg
@@ -1642,7 +1599,7 @@
       if (state.currentView.type !== 'month' || state.currentView.navKey !== navKey) return;
 
       if (!cal?.days || Object.keys(cal.days).length === 0) {
-        el.readerContainer.innerHTML = `<div class="rounded-2xl border border-dashed p-6 text-center text-sm" style="border-color: var(--border-subtle); color: var(--ink-muted);">Месецословот сè уште се вчитува или нема податоци за ${escapeHtml(mSpec.name)}.</div>`;
+        el.readerContainer.innerHTML = `<div class="rounded-2xl border border-dashed p-6 text-center text-sm" style="border-color: var(--border-subtle); color: var(--ink-muted);">Месецословот сè уште се вчитува…</div>`;
         return;
       }
 
@@ -1680,7 +1637,7 @@
         rowsHtml += `
           <div class="menologion-row${isToday ? ' is-today' : ''}">
             <span class="menologion-day-num">${day}.</span>
-            <span class="menologion-sign-col">${svg ? `<button type="button" class="typikon-sign-trigger" data-typikon-info="${escapeHtml(entry.feast_class)}" data-typikon-color="${escapeHtml(entry.sign_color || '')}" title="${escapeHtml(FEAST_LABELS[entry.feast_class] || '')}">${svg}</button>` : ''}</span>
+            <span class="menologion-sign-col">${svg ? `<button type="button" class="typikon-sign-trigger" data-typikon-info="${escapeHtml(entry.feast_class)}" data-typikon-color="${escapeHtml(entry.sign_color || '')}" title="${escapeHtml(HORO_FEAST_LABELS[entry.feast_class] || '')}">${svg}</button>` : ''}</span>
             <div class="flex-1 min-w-0">
               <div style="color: ${entry.feast_class === 'great_feast' ? 'var(--rubric)' : 'var(--ink-primary)'}; font-weight: ${entry.feast_class === 'great_feast' ? '600' : '400'};">${escapeHtml(entry.text)}</div>
             </div>
@@ -1753,7 +1710,7 @@
         return headings;
       }
 
-      const chapterTitleNorm = normalizeSpaces_(CHAPTER_MAP.get(chapterId)?.title || '').replace(/[.:]+$/, '').toLowerCase();
+      const chapterTitleNorm = normalizeSpaces_(CHAPTER_MAP.get(chapterId)?.title || '').replace(/[.,:;]+$/, '').toLowerCase();
       let prevRole = '';
 
       for (let i = 0; i < blocks.length; i++) {
@@ -1763,7 +1720,7 @@
         if (b.type === 'chapter_title') { prevRole = 'h1'; continue; }
 
         const role = classifyBlockRole(b, prevRole);
-        const normNoPunct = txt.replace(/[.:]+$/, '').toLowerCase();
+        const normNoPunct = txt.replace(/[.,:;]+$/, '').toLowerCase();
 
         if (normNoPunct === chapterTitleNorm) { prevRole = role; continue; }
         if (chapterId === 'ch-6' && (
@@ -1774,6 +1731,26 @@
           /^задамвони\s+молитви(?:\s+на\s+празниците)?$/i.test(normNoPunct) ||
           (i <= 3 && /^на\s+празниците$/i.test(normNoPunct))
         )) { prevRole = role; continue; }
+
+        // Merge two-line "Друга молитва" headings in ch-13 into single sidebar entries
+        if (chapterId === 'ch-13' && /^друга\s+молитва$/i.test(normNoPunct)) {
+          let nextIdx = i + 1;
+          while (nextIdx < blocks.length && !normalizeSpaces_(blocks[nextIdx]?.text)) nextIdx++;
+          const nextTxt = nextIdx < blocks.length ? normalizeSpaces_(blocks[nextIdx]?.text) : '';
+
+          if (/на\s+светата\s+и\s+велика\s+недела\s+на\s+пасха/i.test(nextTxt)) {
+            headings.push({ blockIndex: i, anchorId: `sec-${i}`, label: 'Друга молитва на Пасха', level: role });
+            prevRole = classifyBlockRole(blocks[nextIdx], role);
+            i = nextIdx;
+            continue;
+          }
+          if (/што\s+се\s+кажува\s+во\s+неделите/i.test(nextTxt)) {
+            headings.push({ blockIndex: i, anchorId: `sec-${i}`, label: 'Друга молитва за недела', level: role });
+            prevRole = classifyBlockRole(blocks[nextIdx], role);
+            i = nextIdx;
+            continue;
+          }
+        }
 
         const isPureCue = /^(?:Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Певците|Ликот|Потоа|Слава\s+и\s+сега|Слава|И\s+сега|Амин|Апостол|Евангелие|Прокимен|Алилуја|Алилуијариј|Причесен)\s*[:.]?$/i.test(txt);
 
@@ -1928,7 +1905,7 @@
           const { feast_class, sign_color } = extractBlockTypikonSign(b);
           const svg = renderTypikonSignSvg(feast_class, sign_color);
           if (svg) {
-            const lbl = FEAST_LABELS[feast_class] || '';
+            const lbl = HORO_FEAST_LABELS[feast_class] || '';
             prefixHtml = `<button type="button" class="typikon-sign-trigger mr-1.5 align-middle" data-typikon-info="${escapeHtml(feast_class)}" data-typikon-color="${escapeHtml(sign_color)}" title="${escapeHtml(lbl)}">${svg}</button>`;
           }
         }
@@ -2359,9 +2336,6 @@
           await Promise.all(names.map(n => caches.delete(n)));
         } catch (_) {}
       }
-      if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_CACHE' });
-      }
 
       const reloadCurrent = state.currentView.type === 'month'
         ? loadMonthView(state.currentView.monthNum)
@@ -2435,8 +2409,14 @@
       }
     });
 
+    el.backToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     window.addEventListener('scroll', () => {
-      if (el.appHeader) el.appHeader.classList.toggle('is-scrolled', window.scrollY > 40);
+      const y = window.scrollY;
+      if (el.appHeader) el.appHeader.classList.toggle('is-scrolled', y > 40);
+      if (el.backToTopBtn) el.backToTopBtn.classList.toggle('is-visible', y > 320);
     }, { passive: true });
 
     /* ========================================================================
