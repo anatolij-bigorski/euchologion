@@ -449,7 +449,7 @@
     .horo-inline-meta { font-family: var(--font-rubric); font-size: 0.85em; color: var(--ink-muted); margin-left: 0.4rem; display: inline-block; }
 
     /* ========================================================================
-       Typikon Signs & Menologion View (Horologion 1:1 + Book Reader Size)
+       Typikon Signs (1:1 Horologion) & Return to Top Button
        ======================================================================== */
     .typikon-svg { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
     .typikon-legend-btn { display: flex; align-items: center; gap: 0.45rem; text-align: left; padding: 0.35rem 0.5rem; border-radius: 0.65rem; border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease; cursor: pointer; }
@@ -457,88 +457,6 @@
     .typikon-sign-trigger { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.35rem; padding: 1px; cursor: pointer; transition: background-color 0.15s ease; }
     .typikon-sign-trigger:hover { background-color: var(--rubric-soft); }
 
-    .menologion-legend-title {
-      font-family: var(--font-rubric);
-      font-size: 1.02rem;
-      font-weight: 600;
-      font-variant: small-caps;
-      font-variant-caps: small-caps;
-      font-feature-settings: "smcp" 1, "onum" 1, "liga" 1, "kern" 1;
-      letter-spacing: 0.055em;
-      color: var(--rubric);
-    }
-    .menologion-legend-hint {
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-    }
-    .menologion-legend-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.35rem 0.5rem;
-      font-size: 1.08rem;
-      line-height: 1.3;
-    }
-    @media (min-width: 640px) {
-      .menologion-legend-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-    .menologion-legend-grid .typikon-svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .menologion-list {
-      font-family: var(--font-body);
-      font-variant-numeric: oldstyle-nums;
-      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
-      font-size: var(--reader-font-size);
-      line-height: 1.24;
-    }
-    .menologion-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.55em;
-      padding: 0.44em 0;
-    }
-    .menologion-row.is-today {
-      background-color: var(--rubric-soft);
-      margin: 0 -0.65rem;
-      padding: 0.48em 0.65rem;
-      border-radius: 0.65rem;
-    }
-    .menologion-day-num {
-      min-width: 1.7em;
-      text-align: right;
-      font-family: var(--font-rubric);
-      font-weight: 600;
-      font-size: 0.82em;
-      line-height: 1.48;
-      color: var(--rubric);
-      flex-shrink: 0;
-    }
-    .menologion-sign-col {
-      width: 1.15em;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0.14em;
-    }
-    .menologion-sign-col .typikon-svg {
-      width: 0.92em;
-      height: 0.92em;
-    }
-    .menologion-sundays-item {
-      font-family: var(--font-body);
-      font-variant-numeric: oldstyle-nums;
-      font-feature-settings: "onum" 1, "liga" 1, "kern" 1;
-      font-size: var(--reader-font-size);
-      line-height: 1.24;
-      color: var(--ink-secondary);
-    }
-
-/* Return to top button (bottom-right, safe-area aware) */
     #backToTopBtn {
       position: fixed;
       right: calc(1.15rem + env(safe-area-inset-right));
@@ -571,7 +489,6 @@
       background-color: var(--bg-hover);
       border-color: var(--rubric-border);
     }
-
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -828,7 +745,7 @@
     const STORAGE_KEYS = {
       PREFS: 'molitvoslov_prefs_v1',
       LAST_VIEW: 'molitvoslov_last_view_v1',
-      CHAPTER_PREFIX: 'molitvoslov_ch_v4_'
+      CHAPTER_PREFIX: 'molitvoslov_ch_v5_'
     };
 
     const SafeLS = {
@@ -927,7 +844,7 @@
       {
         id: 'hieratikon',
         title: 'Служебник',
-        subtitle: 'Божествени Литургии и свештенички чинови',
+        subtitle: 'Божествени Литургии и чинови',
         available: true
       }
     ];
@@ -938,7 +855,7 @@
         title: 'Дневен круг',
         collapsible: false,
         items: [
-          { id: 'ch-1',  num: 1,  title: 'Поредok на свештеноѓаконството', file: '1. Поредok на свештеноѓаконството_export.json' },
+          { id: 'ch-1',  num: 1,  title: 'Поредок на свештеноѓаконството', file: '1. Поредок на свештеноѓаконството_export.json' },
           { id: 'ch-2',  num: 2,  title: 'Молитви и ѓаконства на вечерната', file: '2. Молитви и ѓаконства на вечерната_export.json' },
           { id: 'ch-3',  num: 3,  title: 'Молитви на литијата', file: '3. Молитви на литијата_export.json' },
           { id: 'ch-4',  num: 4,  title: 'Ектенија на полуноќницата', file: '4. Ектенија на полуноќницата_export.json' },
@@ -1155,7 +1072,8 @@
       fontSizeValue: $('fontSizeValue'),
       darkModeToggle: $('darkModeToggle'),
       refreshAppBtn: $('refreshAppBtn'),
-      syncStatusMsg: $('syncStatusMsg')
+      syncStatusMsg: $('syncStatusMsg'),
+      backToTopBtn: $('backToTopBtn')
     };
 
     /* ========================================================================
@@ -1275,9 +1193,7 @@
        6. Typikon Signs SVG & Modal Helpers (1:1 Horologion)
        ======================================================================== */
     function renderTypikonSignSvg(feastClass, colorHint) {
-      const cinn = '#e44134';
-      const ceru = 'var(--cerulean, #017ba8)';
-      const dark = 'currentColor';
+      const cinn = '#e44134', ceru = '#017ba8', dark = 'currentColor';
       const buddedCross = fill => `<path fill="${fill}" d="M11.1 6.7 H12.9 V17.3 H11.1 Z M6.7 11.1 H17.3 V12.9 H6.7 Z M12 3.1 C12.9 4.3 13.7 5.2 14.5 6.4 L13.1 7.0 H10.9 L9.5 6.4 C10.3 5.2 11.1 4.3 12 3.1 Z M12 20.9 C11.1 19.7 10.3 18.8 9.5 17.6 L10.9 17.0 H13.1 L14.5 17.6 C13.7 18.8 12.9 19.7 12 20.9 Z M3.1 12 C4.3 11.1 5.2 10.3 6.4 9.5 L7.0 10.9 V13.1 L6.4 14.5 C5.2 13.7 4.3 12.9 3.1 12 Z M20.9 12 C19.7 12.9 18.8 13.7 17.6 14.5 L17.0 13.1 V10.9 L17.6 9.5 C18.8 10.3 19.7 11.1 20.9 12 Z"/>`;
       if (feastClass === 'great_feast') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Голем празник"><circle cx="12" cy="12" r="9.7" fill="none" stroke="${cinn}" stroke-width="1.6"/><g transform="translate(12 12) scale(0.75) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
       if (feastClass === 'vigil') return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Бдение"><path d="M3.1 11.9 A8.9 8.9 0 0 0 20.9 11.9" fill="none" stroke="${cinn}" stroke-width="1.65" stroke-linecap="round"/><g transform="translate(12 11.2) scale(0.77) translate(-12 -12)">${buddedCross(cinn)}</g></svg>`;
@@ -1340,7 +1256,6 @@
         let data = null;
         let lastStatus = '';
 
-        // Network-first (matches Horologion sw.js): always picks up updated GitHub Pages JSONs immediately
         for (const name of candidates) {
           const url = `./chapters/hieratikon/${encodeURIComponent(name)}${forceRefresh ? `?t=${Date.now()}` : ''}`;
           try {
@@ -1361,7 +1276,6 @@
           return data;
         }
 
-        // Offline fallback to IndexedDB
         const cached = await BigCache.get(cacheKey);
         if (cached?.data) {
           state.chaptersCache[chapterId] = cached.data;
@@ -1382,7 +1296,7 @@
     }
 
     /* ========================================================================
-       8. Exact Horologion Menologion Parser & View (26. Месецослов_export.json)
+       8. Exact Horologion Menologion Parser & Calendar View (1:1 index_3.html)
        ======================================================================== */
     function parseMesecoslovCalendar_(jsonObj) {
       if (jsonObj?.calendar?.days) return jsonObj.calendar;
@@ -1487,9 +1401,13 @@
         days[key] = entry;
       }
 
+      const dayValues = Object.values(days);
+      const signedCount = dayValues.filter(d => d.feast_class && d.feast_class !== 'simple').length;
+
       return {
         exporter_version: (jsonObj && jsonObj.meta && jsonObj.meta.exporter_version) ? jsonObj.meta.exporter_version : '',
-        total_days: Object.keys(days).length,
+        total_days: dayValues.length,
+        signed_days: signedCount,
         moveable_sundays: moveableSundays,
         days: days
       };
@@ -1510,6 +1428,13 @@
       try {
         const data = await fetchChapterJson('ch-26', forceRefresh);
         state.menologionData = parseMesecoslovCalendar_(data);
+        if (el.syncStatusMsg && state.menologionData) {
+          const total = state.menologionData.total_days || Object.keys(state.menologionData.days || {}).length;
+          const signed = typeof state.menologionData.signed_days === 'number'
+            ? state.menologionData.signed_days
+            : Object.values(state.menologionData.days || {}).filter(d => d.feast_class && d.feast_class !== 'simple').length;
+          el.syncStatusMsg.textContent = `Месецослов: ${total} дена · ${signed} знаменија`;
+        }
       } catch (_) {
         state.menologionData = null;
       }
@@ -1555,14 +1480,14 @@
 
       if (feast) {
         const signSvg = renderTypikonSignSvg(feast.feast_class, feast.sign_color);
-        const rankLabel = HORO_FEAST_LABELS[feast.feast_class] || 'Без знак';
+        const rankLabel = HORO_FEAST_LABELS[feast.feast_class] || 'Обичен ден';
         el.dailyMenologionContainer.innerHTML = `
           <div class="flex items-start gap-2">
             ${signSvg
               ? `<button type="button" class="typikon-sign-trigger mt-0.5 shrink-0" data-typikon-info="${escapeHtml(feast.feast_class)}" data-typikon-color="${escapeHtml(feast.sign_color || '')}" title="Типиконска диатаксис: ${escapeHtml(rankLabel)}">${signSvg}</button>`
               : ''}
             <div class="min-w-0">
-              <div class="text-xs font-serif-liturgical font-semibold leading-snug" style="color: ${feast.feast_class === 'great_feast' ? 'var(--rubric)' : 'var(--ink-primary)'};">${escapeHtml(feast.text)}</div>
+              <div class="text-xs font-serif-liturgical font-semibold leading-snug" style="color: var(--ink-primary);">${escapeHtml(feast.text)}</div>
               <div class="text-[10px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(rankLabel)} · ${escapeHtml(toneLabel)}</div>
               ${feast.moveableSunday ? `<div class="text-[10px] font-semibold text-rubric mt-0.5">${escapeHtml(feast.moveableSunday.title)}</div>` : ''}
               ${feast.compline ? `<div class="text-[10px] mt-0.5" style="color: var(--ink-secondary);">На повечерие: ${escapeHtml(feast.compline)}</div>` : ''}
@@ -1603,6 +1528,7 @@
         return;
       }
 
+      /* Exact Horologion Calendar markup (1:1 from index_3.html) */
       const legendItems = [
         { cls: 'great_feast', label: 'Голем празник' },
         { cls: 'vigil', label: 'Бдение' },
@@ -1612,46 +1538,37 @@
         { cls: 'alleluia', label: 'Алилуја' },
         { cls: 'simple', label: 'Без знак' }
       ];
-
       const legendHtml = `
-        <div class="rounded-2xl border p-4 mb-6 space-y-2.5" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
-          <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
-            <span class="menologion-legend-title">Знаменија на празниците</span>
-            <span class="menologion-legend-hint">Кликнете за типиконска диатаксис</span>
+        <div class="rounded-2xl border p-3.5 mb-6 space-y-2" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-rubric">Знаменија на празниците</span>
+            <span class="text-[10px]" style="color: var(--ink-muted);">Кликнете за типиконска диатаксис</span>
           </div>
-          <div class="menologion-legend-grid">
-            ${legendItems.map(it => `<button type="button" class="typikon-legend-btn" data-typikon-info="${it.cls}" data-typikon-color="${it.col || ''}">${it.cls === 'simple' ? '<span class="w-4 h-4 inline-flex items-center justify-center font-serif-liturgical" style="color: var(--ink-muted);">—</span>' : renderTypikonSignSvg(it.cls, it.col)}<span class="border-b border-dotted" style="border-color: var(--rubric-border); color: var(--ink-primary);">${it.label}</span></button>`).join('')}
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+            ${legendItems.map(it => `<button type="button" class="typikon-legend-btn" data-typikon-info="${it.cls}" data-typikon-color="${it.col || ''}">${it.cls === 'simple' ? '<span class="w-4 h-4 inline-flex items-center justify-center text-[11px] font-serif-liturgical" style="color: var(--ink-muted);">—</span>' : renderTypikonSignSvg(it.cls, it.col)}<span class="border-b border-dotted" style="border-color: var(--rubric-border); color: var(--ink-primary);">${it.label}</span></button>`).join('')}
           </div>
         </div>`;
 
       const todayRef = getActiveLiturgicalCalendarDate(state.selectedDate);
       const todayKey = `${String(todayRef.getMonth() + 1).padStart(2, '0')}-${String(todayRef.getDate()).padStart(2, '0')}`;
       let rowsHtml = '';
-
       for (let day = 1; day <= 31; day++) {
         const key = `${String(mSpec.m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         const entry = cal.days[key];
         if (!entry) continue;
         const isToday = key === todayKey;
         const svg = renderTypikonSignSvg(entry.feast_class, entry.sign_color);
+        const todayStyle = isToday ? ' style="background-color: var(--rubric-soft); margin: 0 -0.65rem; padding: 0.6rem 0.65rem; border-radius: 0.65rem;"' : '';
         rowsHtml += `
-          <div class="menologion-row${isToday ? ' is-today' : ''}">
-            <span class="menologion-day-num">${day}.</span>
-            <span class="menologion-sign-col">${svg ? `<button type="button" class="typikon-sign-trigger" data-typikon-info="${escapeHtml(entry.feast_class)}" data-typikon-color="${escapeHtml(entry.sign_color || '')}" title="${escapeHtml(HORO_FEAST_LABELS[entry.feast_class] || '')}">${svg}</button>` : ''}</span>
-            <div class="flex-1 min-w-0">
+          <div class="py-2.5 flex items-start gap-2.5 text-sm"${todayStyle}>
+            <span class="w-6 text-right font-semibold text-xs pt-0.5 shrink-0 text-rubric">${day}.</span>
+            <span class="w-5 pt-0.5 shrink-0 flex justify-center">${svg ? `<button type="button" class="typikon-sign-trigger" data-typikon-info="${escapeHtml(entry.feast_class)}" data-typikon-color="${escapeHtml(entry.sign_color || '')}" title="${escapeHtml(HORO_FEAST_LABELS[entry.feast_class] || '')}">${svg}</button>` : ''}</span>
+            <div class="flex-1 min-w-0 font-serif-liturgical leading-snug">
               <div style="color: ${entry.feast_class === 'great_feast' ? 'var(--rubric)' : 'var(--ink-primary)'}; font-weight: ${entry.feast_class === 'great_feast' ? '600' : '400'};">${escapeHtml(entry.text)}</div>
             </div>
           </div>`;
       }
-
-      const monthSundays = (cal.moveable_sundays || []).filter(s => s.month === mSpec.m);
-      const sundaysHtml = monthSundays.length > 0 ? `
-        <div class="rounded-2xl border p-4 mt-5 space-y-2" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
-          <div class="menologion-legend-title px-1">Подвижни недели</div>
-          ${monthSundays.map(s => `<div class="menologion-sundays-item px-1"><strong class="text-rubric">${s.from_day}.–${s.to_day}.</strong> ${escapeHtml(s.title)}</div>`).join('')}
-        </div>` : '';
-
-      el.readerContainer.innerHTML = `${legendHtml}<div class="menologion-list rounded-2xl border px-4 py-2 divide-y" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">${rowsHtml || `<div class="py-6 text-center text-sm" style="color: var(--ink-muted);">Нема записи за ${escapeHtml(mSpec.name)}.</div>`}</div>${sundaysHtml}`;
+      el.readerContainer.innerHTML = `${legendHtml}<div class="rounded-2xl border px-4 py-2 divide-y" style="border-color: var(--border-subtle); background-color: var(--bg-surface);">${rowsHtml}</div>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2342,7 +2259,6 @@
         : loadChapter(state.currentView.chapterId, true);
 
       await Promise.all([ensureMenologionLoaded(true), reloadCurrent]);
-      if (el.syncStatusMsg) el.syncStatusMsg.textContent = 'Податоците се успешно освежени.';
     });
 
     el.sidebar?.addEventListener('click', e => {
@@ -2400,6 +2316,10 @@
     el.prevSectionBtn?.addEventListener('click', () => prevFn?.());
     el.nextSectionBtn?.addEventListener('click', () => nextFn?.());
 
+    el.backToTopBtn?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeBookSwitcherMenu();
@@ -2407,10 +2327,6 @@
         setModalOpen(el.footnoteModal, false);
         closeMobileSidebar();
       }
-    });
-
-    el.backToTopBtn?.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     window.addEventListener('scroll', () => {
