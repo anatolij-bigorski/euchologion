@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "exporter_version": "2.3",
+    "source_file": "0. Насловна и содржина.indd",
+    "exported_at": "Thu Dec 17 2026 00:06:35 GMT+0100",
+    "detected_body_pt": 14,
+    "rubric_colors": {
+      "cinnabar": "#e44134",
+      "cerulean": "#017ba8"
+    },
+    "stats": {
+      "pages": 7,
+      "blocks": 41,
+      "rubricsCinnabar": 13,
+      "rubricsCerulean": 0,
+      "trisagia": 0,
+      "hemistichAsterisks": 0,
+      "repeatCues": 0,
+      "sourceRefs": 0,
+      "canonStichoi": 0,
+      "prosomoia": 0,
+      "typikonSigns": 0,
+      "marginOptions": 0,
+      "marginNotes": 1,
+      "footnotes": 0
+    }
+  },
+  "blocks": [
+    {
+      "type": "subheading",
+      "page": "2",
+      "text": "Со благослов на Неговото Преосвештенство Епископот Антаниски г. Партениј",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "2",
+      "text": "Игумен на Бигорскиот манастир",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "chapter_title",
+      "page": "3",
+      "text": "Служебник",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "односно прв дел од книгата",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "Mолитвослoв",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "кој ги содржи молитвите на вечерната, утрената и бдението, трите свети и божествени Литургии на Источната Христова Црква,",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "како и други корисни прилози",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "Бигорски",
+      "rubric_color": "cinnabar"
+    },
+    {
+      "type": "subheading",
+      "page": "3",
+      "text": "2026",
+      "rubric_color": "cinnabar"
