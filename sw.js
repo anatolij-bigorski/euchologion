@@ -1,7 +1,7 @@
 'use strict';
 
-const SHELL_CACHE = 'sluzebnik-shell-v4';
-const DATA_CACHE = 'sluzebnik-data-v1';
+const SHELL_CACHE = 'molitvoslov-shell-v1';
+const DATA_CACHE = 'molitvoslov-data-v1';
 
 const SHELL_ASSETS = [
   './',
@@ -45,7 +45,6 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // Navigation requests: network-first, fallback to cached index.html
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -59,7 +58,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Chapters JSON & local fonts: stale-while-revalidate for instant offline speed
   if (url.origin === self.location.origin && (url.pathname.includes('/chapters/') || url.pathname.includes('/fonts/'))) {
     event.respondWith(
       caches.open(DATA_CACHE).then(async cache => {
@@ -76,7 +74,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // External typography/CSS (Typekit, Google Fonts, Tailwind CDN) & local icons: cache-first with background refresh
   event.respondWith(
     caches.open(SHELL_CACHE).then(async cache => {
       const cached = await cache.match(req);
