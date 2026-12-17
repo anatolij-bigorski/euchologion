@@ -1,4 +1,4 @@
-const CACHE_NAME = 'molitvoslov-pwa-v1';
+const CACHE_NAME = 'molitvoslov-pwa-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -28,12 +28,9 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
 
-  // Only cache same-origin app files (HTML, JSON chapters, local fonts, icons);
-  // let Adobe Fonts, Google Fonts, and Tailwind pass straight through
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first so GitHub Pages updates appear immediately when online, with offline cache fallback
   event.respondWith(
     fetch(req)
       .then(res => {
