@@ -489,6 +489,45 @@
       background-color: var(--bg-hover);
       border-color: var(--rubric-border);
     }
+  
+    /* Universal DD/MM/YYYY date pill with native picker overlay */
+    .date-picker-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      padding: 0.25rem 0.55rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .date-picker-wrap:hover {
+      background-color: var(--bg-hover);
+    }
+    .date-picker-wrap:focus-within {
+      border-color: var(--rubric-border);
+    }
+    .date-picker-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      font-size: 16px !important; /* prevents iOS Safari auto-zoom on tap */
+    }
+    .date-picker-native::-webkit-calendar-picker-indicator {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -567,9 +606,10 @@
                 <div id="formattedDateLabel" class="text-xs font-semibold truncate">Денес</div>
                 <div id="altDateSub" class="text-[10px] truncate" style="color: var(--ink-muted);"></div>
               </div>
-              <input id="datePicker" type="date" aria-label="Избери датум"
-                     class="text-[11px] px-2 py-1 rounded-lg border bg-transparent shrink-0"
-                     style="border-color: var(--border-subtle); color: var(--ink-primary);" />
+              <label class="date-picker-wrap shrink-0" aria-label="Избери датум">
+                <span id="datePickerDisplay" class="text-[11px] tabular-nums-off select-none" style="color: var(--ink-primary);">17/12/2026</span>
+                <input id="datePicker" type="date" aria-label="Избери датум" class="date-picker-native" />
+              </label>
             </div>
             <div id="dailyMenologionContainer" class="space-y-1.5 pt-0.5"></div>
           </div>
@@ -1073,7 +1113,8 @@
       darkModeToggle: $('darkModeToggle'),
       refreshAppBtn: $('refreshAppBtn'),
       syncStatusMsg: $('syncStatusMsg'),
-      backToTopBtn: $('backToTopBtn')
+      backToTopBtn: $('backToTopBtn'),
+      datePickerDisplay: $('datePickerDisplay'),
     };
 
     /* ========================================================================
@@ -1151,6 +1192,10 @@
 
     function formatDateInputValue(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDisplayDate(d) {
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
     }
 
     /* ========================================================================
@@ -1467,6 +1512,7 @@
       const mkMonths = ['јануари', 'февруари', 'март', 'април', 'мај', 'јуни', 'јули', 'август', 'септември', 'октомври', 'ноември', 'декември'];
 
       if (el.toneBadge) el.toneBadge.textContent = toneLabel;
+      if (el.datePickerDisplay) el.datePickerDisplay.textContent = formatDisplayDate(d);
       if (state.calendar === 'julian') {
         if (el.formattedDateLabel) el.formattedDateLabel.textContent = `${mkDays[d.getDay()]}, ${julianDate.getDate()} ${mkMonths[julianDate.getMonth()]}`;
         if (el.altDateSub) el.altDateSub.textContent = `Новојулијански: ${d.getDate()} ${mkMonths[d.getMonth()]}`;
@@ -1484,7 +1530,7 @@
         el.dailyMenologionContainer.innerHTML = `
           <div class="flex items-start gap-2">
             ${signSvg
-              ? `<button type="button" class="typikon-sign-trigger mt-0.5 shrink-0" data-typikon-info="${escapeHtml(feast.feast_class)}" data-typikon-color="${escapeHtml(feast.sign_color || '')}" title="Типиконска диатаксис: ${escapeHtml(rankLabel)}">${signSvg}</button>`
+              ? `<button type="button" class="typikon-sign-trigger mt-0.5 shrink-0" data-typikon-info="${escapeHtml(feast.feast_class)}" data-typikon-color="${escapeHtml(feast.sign_color || '')}" title="Уредби на типикот: ${escapeHtml(rankLabel)}">${signSvg}</button>`
               : ''}
             <div class="min-w-0">
               <div class="text-xs font-serif-liturgical font-semibold leading-snug" style="color: var(--ink-primary);">${escapeHtml(feast.text)}</div>
@@ -1542,7 +1588,7 @@
         <div class="rounded-2xl border p-3.5 mb-6 space-y-2" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
           <div class="flex items-center justify-between px-1">
             <span class="text-[10px] font-semibold uppercase tracking-wider text-rubric">Знаменија на празниците</span>
-            <span class="text-[10px]" style="color: var(--ink-muted);">Кликнете за типиконска диатаксис</span>
+            <span class="text-[10px]" style="color: var(--ink-muted);">Кликнете за уредбите на типикот</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
             ${legendItems.map(it => `<button type="button" class="typikon-legend-btn" data-typikon-info="${it.cls}" data-typikon-color="${it.col || ''}">${it.cls === 'simple' ? '<span class="w-4 h-4 inline-flex items-center justify-center text-[11px] font-serif-liturgical" style="color: var(--ink-muted);">—</span>' : renderTypikonSignSvg(it.cls, it.col)}<span class="border-b border-dotted" style="border-color: var(--rubric-border); color: var(--ink-primary);">${it.label}</span></button>`).join('')}
@@ -2228,6 +2274,12 @@
     el.darkModeToggle?.addEventListener('change', e => {
       state.theme = e.target.checked ? 'dark' : 'light';
       applyPreferences();
+    });
+
+    el.datePicker?.addEventListener('click', () => {
+      if (window.matchMedia?.('(pointer: fine)').matches) {
+        try { el.datePicker.showPicker?.(); } catch (_) {}
+      }
     });
 
     el.datePicker?.addEventListener('change', e => {
