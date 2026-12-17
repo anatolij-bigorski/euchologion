@@ -1,6 +1,6 @@
 'use strict';
 
-const SHELL_CACHE = 'sluzebnik-shell-v1';
+const SHELL_CACHE = 'sluzebnik-shell-v2';
 const DATA_CACHE = 'sluzebnik-data-v1';
 
 const SHELL_ASSETS = [
