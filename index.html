@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Служебник" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <title>Служебник — Македонска Православна Црква</title>
+  <title>Служебник — Бигорски манастир</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,6 +29,18 @@
        ======================================================================== */
     #appHeader {
       padding-top: env(safe-area-inset-top);
+    }
+
+    #sidebarScroll {
+      -webkit-overflow-scrolling: touch;
+      padding-top: calc(0.875rem + env(safe-area-inset-top));
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 1024px) {
+      #sidebarScroll {
+        padding-top: 0.875rem;
+        padding-bottom: 1.5rem;
+      }
     }
 
     @font-face {
@@ -432,9 +444,9 @@
     <div id="mobileBackdrop" class="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px] hidden lg:hidden"></div>
 
     <aside id="sidebar"
-           class="fixed lg:static left-0 z-40 lg:z-20 lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
+           class="fixed lg:static inset-y-0 lg:inset-y-auto left-0 z-50 lg:z-20 h-[100dvh] lg:h-auto lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
            style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-      <div class="flex-1 overflow-y-auto lg:overflow-visible p-3.5 space-y-4">
+      <div id="sidebarScroll" class="flex-1 min-h-0 overflow-y-auto lg:overflow-visible overscroll-contain p-3.5 space-y-4">
 
         <!-- Compact Liturgical Day Card (Menologion + Octoechos Mode) -->
         <section class="space-y-2">
@@ -1225,12 +1237,12 @@
 
       if (block.type === 'rubric_block') {
         if (Array.isArray(block.runs) && block.runs.some(r => !r.rubric && /[а-шѓќљњџѕА-ШЃЌЉЊЏЅ]{2,}/.test(r.t || ''))) return 'prayer';
-        if (/^(?:Слава\s+и\s+сега|Слава,\s*И\s+сега|Слава|И\s+сега|Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Певците|Ликот)\s*[:.]?$/i.test(txt)) return 'cue';
+        if (/^(?:Слава\s+и\s+сега|Слава,\s*И\s+сега|Слава|И\s+сега|Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Псалтите)\s*[:.]?$/i.test(txt)) return 'cue';
         return 'rubric';
       }
       if (block.type !== 'subheading') return 'prayer';
 
-      if (/^(?:Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Певците|Ликот|Потоа|Слава\s+и\s+сега|Слава,\s*И\s+сега|Слава|И\s+сега|Амин)\s*[:.]?$/i.test(txt)) return 'cue';
+      if (/^(?:Свештеникот|Ѓаконот|Читачот|Претстојателот|Народот|Хорот|Псалтите|Потоа|Слава\s+и\s+сега|Слава,\s*И\s+сега|Слава|И\s+сега|Амин)\s*[:.]?$/i.test(txt)) return 'cue';
       if (block.has_trisagion || txt.length > 64) return 'rubric';
       if (/^(?:Ако\s+|Потоа[,.\s]|Тогаш[,.\s]|И\s+веднаш|Веднаш\s+|Свештеникот\s+(?:ја|го|ги)\s+|Ѓаконот\s+(?:ја|го|ги)\s+|Читачот\s+(?:го|ја|ги)\s+|Потоа\s+се\s+пее|Да\s+се\s+знае|Забележи)/i.test(txt)) return 'rubric';
       if (/^(?:Молитва\s+|молитвата\s+|Молитвата\s+|Прв\s+антифон|Втор\s+антифон|Трет\s+антифон|Глас\s+\d|Во\s+(?:понеделник|вторник|среда|четврток|петок|сабота|недела)|Кондак|Икос|Тропар|Прокимен|Алилуијариј|Причесен|Отпуст)/i.test(txt)) return 'h2';
