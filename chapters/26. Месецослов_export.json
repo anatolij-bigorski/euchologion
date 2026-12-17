@@ -1,17 +1,17 @@
 {
   "meta": {
     "exporter_version": "2.3",
-    "source_file": "26. Месецослов.indd",
-    "exported_at": "Thu Dec 17 2026 00:06:45 GMT+0100",
-    "detected_body_pt": 12,
+    "source_file": "Месецослов.indd",
+    "exported_at": "Tue Dec 15 2026 15:12:52 GMT+0100",
+    "detected_body_pt": 15,
     "rubric_colors": {
       "cinnabar": "#e44134",
       "cerulean": "#017ba8"
     },
     "stats": {
-      "pages": 23,
-      "blocks": 391,
-      "rubricsCinnabar": 24,
+      "pages": 18,
+      "blocks": 388,
+      "rubricsCinnabar": 25,
       "rubricsCerulean": 0,
       "trisagia": 0,
       "hemistichAsterisks": 0,
@@ -19,16 +19,16 @@
       "sourceRefs": 0,
       "canonStichoi": 0,
       "prosomoia": 0,
-      "typikonSigns": 6,
+      "typikonSigns": 218,
       "marginOptions": 0,
-      "marginNotes": 17,
+      "marginNotes": 0,
       "footnotes": 0
     }
   },
   "blocks": [
     {
       "type": "subheading",
-      "page": "374",
+      "page": "2",
       "text": "Сказание за знаменијата на празниците",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -43,7 +43,7 @@
     },
     {
       "type": "prayer",
-      "page": "374",
+      "page": "2",
       "text": "Големите празници Христови и Богородични и два Претечеви – Рождество и Усекновение; и на врховните апостоли Петар и Павле, имаат сеноќно бдение со полна служба.",
       "runs": [
         {
@@ -63,7 +63,7 @@
     },
     {
       "type": "prayer",
-      "page": "374",
+      "page": "2",
       "text": "Средни празници на светиите што имаат бдение и канон на Богородица на утрената.",
       "runs": [
         {
@@ -83,7 +83,7 @@
     },
     {
       "type": "prayer",
-      "page": "374",
+      "page": "2",
       "text": "Средни празници на светиите што немаат бдение, но имаат Блажен е човекот, на Господи, повикав стихири на 8, три читања и стиховни. На утрената имаат полиелеј, евангелие, канон на 8 и велико славословие.",
       "runs": [
         {
@@ -117,7 +117,7 @@
     },
     {
       "type": "prayer",
-      "page": "374",
+      "page": "2",
       "text": "Мали празници со обична катизма, на Господи, повикав стихири на 6 и вход. На утрената канон на 6 и велико славословие.",
       "runs": [
         {
@@ -144,7 +144,7 @@
     },
     {
       "type": "prayer",
-      "page": "374",
+      "page": "2",
       "text": "Мали празници со стихири на 6, без вход. На утрената канон на 6.",
       "runs": [
         {
@@ -164,8 +164,8 @@
     },
     {
       "type": "prayer",
-      "page": "374",
-      "text": "Деновите без знак се со стихири на 3. Утрото канон на 4.",
+      "page": "2",
+      "text": "Деновите без знак се со стихири на 3. На утрената канон на 4.",
       "runs": [
         {
           "t": "Д",
@@ -173,13 +173,13 @@
           "color": "cinnabar"
         },
         {
-          "t": "еновите без знак се со стихири на 3. Утрото канон на 4."
+          "t": "еновите без знак се со стихири на 3. На утрената канон на 4."
         }
       ]
     },
     {
       "type": "prayer",
-      "page": "374",
+      "page": "2",
       "text": "Деновите со син знак немаат Бог е Господ, туку Алилуја.",
       "runs": [
         {
@@ -198,8 +198,11 @@
           "t": " туку "
         },
         {
-          "t": "Алилуја.",
+          "t": "Алилуја",
           "italic": true
+        },
+        {
+          "t": "."
         }
       ],
       "feast_class": "alleluia",
@@ -209,14 +212,29 @@
       }
     },
     {
-      "type": "chapter_title",
-      "page": "375",
-      "text": "месецослов",
+      "type": "rubric_block",
+      "page": "2",
+      "text": "Забележи дека во месецословот се запишани само оние светии чија што служба се пее, а за нив има и тропар и кондак. Во синаксарот, пак, се запишани светиите што се споменуваат во одредениот ден.",
       "rubric_color": "cinnabar"
     },
     {
+      "type": "chapter_title",
+      "page": "3",
+      "text": "Месецослов",
+      "rubric_color": "cinnabar",
+      "has_small_caps": true,
+      "runs": [
+        {
+          "t": "Месецослов",
+          "rubric": true,
+          "color": "cinnabar",
+          "small_caps": true
+        }
+      ]
+    },
+    {
       "type": "subheading",
-      "page": "375",
+      "page": "3",
       "text": "Септември",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -231,172 +249,244 @@
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Почеток на Индиктот; преп. Симеон Столпник"
+      "page": "3",
+      "text": "Почеток на Индиктот; преп. Симеон Столпник",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "375",
+      "page": "3",
       "text": "Мч. Мамант; св. Јован Посник, архиеп. Кон-полски"
     },
     {
       "type": "prayer",
-      "page": "375",
+      "page": "3",
       "text": "Свмч. Антим Никомидиски; преп. Теоктист"
     },
     {
       "type": "prayer",
-      "page": "375",
+      "page": "3",
       "text": "Свмч. Вавила; пророк Мојсеј"
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Праведни Захарија и Елисавета"
+      "page": "3",
+      "text": "Праведни Захарија и Елисавета",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Чудо на арх. Михаил во Колоси; (мч. Евдоксиј на пвч.)"
+      "page": "3",
+      "text": "Чудо на арх. Михаил во Колоси; (мч. Евдоксиј на повеч.)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Претпразненство на Рождество; мч. Созонт"
+      "page": "3",
+      "text": "Претпразненство на Рождество; мч. Созонт",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "rubric_block",
-      "page": "375",
+      "page": "3",
       "text": "Рождество на Пресвета Богородица",
-      "margin_notes": [
-        {
-          "text": "Ӱ ӳ ӳ ӳ ӱ ӳ ӳ ӱ",
-          "line_hint": "Рождество на Пресвета Богородица",
-          "color": "cinnabar"
-        }
-      ],
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Праведни Јоаким и Ана; (мч. Северијан на повеч.)"
+      "page": "3",
+      "text": "Праведни Јоаким и Ана; (мч. Северијан на повечерие)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "375",
+      "page": "3",
       "text": "Мчч. Минодора, Митродора и Нимфодора"
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Преп. Теодора; Силуан Атонит; (мч. Автоном на пвч.)"
+      "page": "3",
+      "text": "Преп. Теодора; Силуан Атонит; (мч. Автоном на повеч.)"
     },
     {
       "type": "prayer",
-      "page": "375",
+      "page": "3",
       "text": "Оддание на Рождеството на Пресвета Богородица"
     },
     {
       "type": "prayer",
-      "page": "375",
-      "text": "Осветување на храмот на Воскресението Христово во Ерусалим; претпразненство на чесниот Крст; мч. Корнилиј Стотник"
+      "page": "3",
+      "text": "Осветување на храмот на Воскресението Христово во Ерусалим; претпразненство на чесниот Крст; мч. Корнилиј Стотник",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "rubric_block",
-      "page": "375",
+      "page": "3",
       "text": "Воздвижение на чесниот Крст",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Вмч. Никита"
+      "page": "3",
+      "text": "Вмч. Никита",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Вмч. Ефимија"
+      "page": "3",
+      "text": "Вмч. Ефимија",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Мчч. Софија, Вера, Надеж и Љубов"
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Св. Евмениј Гортински"
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Мчч. Трофим, Саватиј и Доримедонт"
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Вмч. Евстатиј Плакида и др."
+      "page": "4",
+      "text": "Вмч. Евстатиј Плакида и др.",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Оддание на чесниот Крст"
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Ап. Кодрат; мч. Фока; (пр. Јона и преп. Јона на повеч.)"
+      "page": "4",
+      "text": "Ап. Кодрат; мч. Фока; (пр. Јона и преп. Јона на повечерие)"
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Зачатие на чесниот Претеча"
+      "page": "4",
+      "text": "Зачатие на чесниот Претеча",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Првмч. Текла"
+      "page": "4",
+      "text": "Првмч. Текла",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Преп. Ефросинија; преп. Сергиј од Радоњеж"
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Претставување на ап. Јован Богослов"
+      "page": "4",
+      "text": "Претставување на ап. Јован Богослов",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Мч. Калистрат и др.",
-      "margin_notes": [
-        {
-          "text": "ӳ ӳ ӳ ӳ ӳ Ӳ Ӱ ӳ ӳ Ӳ ӳ ӳ Ӱ ӳ",
-          "line_hint": "Мч. Калистрат и др."
-        }
-      ]
+      "page": "4",
+      "text": "Мч. Калистрат и др."
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Преп. Харитон Исповедник"
+      "page": "4",
+      "text": "Преп. Харитон Исповедник",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Преп. Киријак Отшелник"
+      "page": "4",
+      "text": "Преп. Киријак Отшелник",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Св. Григориј Ерменски"
+      "page": "4",
+      "text": "Св. Григориј Ерменски",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "subheading",
-      "page": "376",
+      "page": "4",
       "text": "Октомври",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -411,64 +501,94 @@
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Покров на Прсв. Богородица; преп. Јован Кукузел"
+      "page": "4",
+      "text": "Покров на Пресвета Богородица; преп. Јован Кукузел",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Мчч. Кипријан и Јустина; (преп. Андреј на повечерие)"
+      "page": "4",
+      "text": "Мчч. Кипријан и Јустина; (преп. Андреј на повечерие)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Свмч. Дионисиј Ареопагит"
+      "page": "4",
+      "text": "Свмч. Дионисиј Ареопагит",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Свмч. Јеротеј Атински"
     },
     {
       "type": "prayer",
-      "page": "376",
+      "page": "4",
       "text": "Мч. Харитина"
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Ап. Тома"
+      "page": "4",
+      "text": "Ап. Тома",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "376",
-      "text": "Мчч. Сергиј и Вакх"
+      "page": "4",
+      "text": "Мчч. Сергиј и Вакх",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "4",
       "text": "Преп. Пелагија од Антиохија"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Ап. Јаков Алфеев"
+      "page": "4",
+      "text": "Ап. Јаков Алфеев (преп. Андроник на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Мчч. Евлампиј и Евлампија; преп. Теофил од Стр-ца"
+      "page": "4",
+      "text": "Мчч. Евлампиј и Евлампија; преп. Теофил од Струмица"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Ап. Филип Благовестник; св. Теофан Никејски11.–19. Недела на свв. Отци од Седмиот Вселенски собор",
+      "page": "4",
+      "text": "Ап. Филип Благовесник; св. Теофан Никејски11.–17. Недела на свв. Отци од Седмиот Вселенски собор",
       "runs": [
         {
-          "t": "Ап. Филип Благовестник; св. Теофан Никејски"
+          "t": "Ап. Филип Благовесник; св. Теофан Никејски"
         },
         {
-          "t": "11.–19. ",
+          "t": "11.–17. ",
           "rubric": true,
           "color": "cinnabar"
         },
@@ -480,114 +600,152 @@
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мчч. Пров, Тарах и Андроник; св. Козма Мајумски"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Мч. Злата Мегленска; (мчч. Карп и Папила на повеч.)"
+      "page": "5",
+      "text": "Мч. Злата Мегленска; (мчч. Карп и Папила на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Преп. Параскева; (мчч. Назариј и др. на повечерие)"
+      "page": "5",
+      "text": "Преп. Параскева; (мчч. Назариј и др. на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Препмч. 40 Битолски (преп. Евтимиј на повеч.)"
+      "page": "5",
+      "text": "Препмч. 40 Битолски (преп. Евтимиј Нови на повеч.)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мч. Лонгин Стотник"
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Пророк Осија; препмч. Андреј од Крит"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Ап. Лука"
+      "page": "5",
+      "text": "Ап. Лука",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Преп. Прохор од Пчиња",
-      "margin_notes": [
-        {
-          "text": "Ӱ • Ӱ Ӱ Ӱ Ӱ Ӱ ӳ Ӱ ӳ Ӳ",
-          "line_hint": "Преп. Прохор од Пчиња",
-          "color": "cinnabar"
-        }
-      ]
+      "page": "5",
+      "text": "Преп. Прохор од Пчиња (пр. Јоил и мч. Уар на повеч.)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Вмч. Артемиј"
+      "page": "5",
+      "text": "Вмч. Артемиј",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Св. Иларион Мегленски; преп. Иларион Велики"
+      "page": "5",
+      "text": "Св. Иларион Мегленски; преп. Иларион Велики",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Св. Аверкиј Јераполски; Седум отроци во Ефес"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Ап. Јаков брат Божји"
+      "page": "5",
+      "text": "Ап. Јаков брат Божји",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мчч. Арета и др."
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мчч. Маркијан и Мартириј, нотари"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Вмч. Димитриј Мироточив"
+      "page": "5",
+      "text": "Вмч. Димитриј Мироточив",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мч. Нестор"
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мчч. Терентиј и Неонила; преп. Стефан Саваит"
     },
     {
       "type": "prayer",
-      "page": "377",
-      "text": "Прпмч. Анастасија Римјанка; преп. Аврамиј Затв."
+      "page": "5",
+      "text": "Прпмч. Анастасија Римјанка; преп. Аврамиј Затворник"
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Мчч. Зиновиј и Зиновија"
     },
     {
       "type": "prayer",
-      "page": "377",
+      "page": "5",
       "text": "Апп. Стахиј, Амплиј и др.; мч. Епимах"
     },
     {
       "type": "subheading",
-      "page": "378",
+      "page": "5",
       "text": "Ноември",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -602,84 +760,112 @@
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Мчч. Козма и Дамјан"
+      "page": "5",
+      "text": "Мчч. Козма и Дамјан",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "5",
       "text": "Мчч. Акиндин и др."
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Осветување храм на вмч. Георгиј; мч. Акепсима"
+      "page": "5",
+      "text": "Осветување храм на вмч. Георгиј; мч. Акепсима",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "5",
       "text": "Преп. Јоаникиј Велики; свмч. Никандар Мирски"
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "5",
       "text": "Мчч. Галактион и Епистима"
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Св. Павле исп. архиеп. Константинополски"
+      "page": "5",
+      "text": "Св. Павле исп. архиеп. Константинополски",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "6",
       "text": "Мчч. 33 Мелитински; преп. Лазар од Галисија"
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Собор на св. арх. Михаил и сите небесни сили"
+      "page": "6",
+      "text": "Собор на св. арх. Михаил и сите небесни сили",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "6",
       "text": "Св. Нектариј Пентаполски, во Егина; (мчч. Онисифор и Порфириј; препп. Матрона и Теоктиста на повечерие)"
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Препп. Арсениј Кападокиец и Паисиј Светогорец; (апп. Ераст, Олимп, Родион и др. на повечерие)",
-      "margin_notes": [
-        {
-          "text": "Ӱ Ӱ ӳ Ӳ ӳ Ӳ Ӱ Ӗ Ӱ ӳ ӳ",
-          "line_hint": "Препп. Арсениј Кападокиец и Паисиј Светогорец;",
-          "color": "cinnabar"
-        }
-      ]
+      "page": "6",
+      "text": "Препп. Арсениј Кападокиец и Паисиј Светогорец; (апп. Ераст, Олимп, Родион и др. на повечерие)"
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "6",
       "text": "Мчч. Мина, Виктор и Викентиј; преп. Теодор Студит"
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Св. Јован Милостив Александриски; преп. Нил"
+      "page": "6",
+      "text": "Св. Јован Милостив, архиеп. Александриски; преп. Нил",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Св. Јован Златоуст, архиеп. Константинополски"
+      "page": "6",
+      "text": "Св. Јован Златоуст, архиеп. Константинополски",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Ап. Филип; св. Григориј Палама, архиеп. Солунски"
+      "page": "6",
+      "text": "Ап. Филип; св. Григориј Палама, архиеп. Солунски",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "6",
       "text": "Мчч. Гурија, Самон и Авив [почеток на постот]",
       "has_cerulean_inline": true,
       "runs": [
@@ -691,94 +877,147 @@
           "rubric": true,
           "color": "cerulean"
         }
-      ]
+      ],
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Ап. Матеј"
+      "page": "6",
+      "text": "Ап. Матеј",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Св. Григориј Неокесариски"
+      "page": "6",
+      "text": "Св. Григориј Неокесариски",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
+      "page": "6",
       "text": "Мчч. Платон и Роман"
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Преп. Порфириј Кавсокаливит; (пр. Авдиј и мч. Варлаам на повечерие)"
+      "page": "6",
+      "text": "Преп. Порфириј Кавсокаливит; (пр. Авдиј и мч. Варлаам на повечерие)",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "378",
-      "text": "Претпразн. на Воведение; св. Григориј Декаполит; св. Прокло Константинополски"
+      "page": "6",
+      "text": "Претпразненство на Воведение; св. Григориј Декаполит; св. Прокло Константинополски"
     },
     {
       "type": "rubric_block",
-      "page": "379",
+      "page": "6",
       "text": "Воведение на Пресвета Богородица во храмот",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
+      "page": "6",
       "text": "Ап. Филимон и др."
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Св. Амфилохиј Икониски; св. Григ. Акрагантиски"
+      "page": "6",
+      "text": "Св. Амфилохиј Икониски; св. Григориј Акрагантиски"
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Вмч. Екатерина; оддание; (мч. Меркуриј на повеч.)"
+      "page": "6",
+      "text": "Вмч. Екатерина; оддание; (мч. Меркуриј на повечерие)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Св. Климент Охридски; (свв. Климент Римски и Петар Александриски на повечерие)"
+      "page": "6",
+      "text": "Св. Климент Охридски; (свв. Климент Римски и Петар Александриски на повечерие)",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Преп. Алипиј Столпник"
+      "page": "6",
+      "text": "Преп. Алипиј Столпник",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Мч. Јаков Персиец; (преп. Паладиј на повечерие)"
+      "page": "6",
+      "text": "Мч. Јаков Персиец; (преп. Паладиј на повечерие)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Свмч. 15 Тивериополски (мчч. Стефан Нови и Иринарх на повечерие)"
+      "page": "6",
+      "text": "Свмч. 15 Тивериополски (мчч. Стефан Нови и Иринарх на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
+      "page": "7",
       "text": "Мч. Парамон; мч. Филумен; (преп. Акакиј од Лествицата на повечерие)",
-      "margin_notes": [
-        {
-          "text": "ӱ ӳ Ӳ Ӗ ӳ Ӱ Ӗ Ӱ Ӗ Ӗ Ӗ ӳ Ӱ Ӳ Ӗ Ӗ ӳ",
-          "line_hint": "цата на повечерие)",
-          "color": "cinnabar"
-        }
-      ]
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Ап. Андреј Првоповикан"
+      "page": "7",
+      "text": "Ап. Андреј Првоповикан",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "subheading",
-      "page": "379",
+      "page": "7",
       "text": "Декември",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -793,57 +1032,102 @@
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Пророк Наум"
+      "page": "7",
+      "text": "Пророк Наум",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Пророк Авакум"
+      "page": "7",
+      "text": "Пророк Авакум",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Пророк Софонија"
+      "page": "7",
+      "text": "Пророк Софонија",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Вмч. Варвара; преп. Јован Дамаскин"
+      "page": "7",
+      "text": "Вмч. Варвара; преп. Јован Дамаскин",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Преп. Сава Освештен; преп. Нектариј од Битола"
+      "page": "7",
+      "text": "Преп. Сава Освештен; преп. Нектариј од Битола",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Св. Николај Мирликиски"
+      "page": "7",
+      "text": "Св. Николај Мирликиски",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Св. Амвросиј Медиолански"
+      "page": "7",
+      "text": "Св. Амвросиј Медиолански",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Преп. Патапиј"
+      "page": "7",
+      "text": "Преп. Патапиј",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "379",
-      "text": "Зачатие на св. Ана"
+      "page": "7",
+      "text": "Зачатие на св. Ана",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "7",
       "text": "Мчч. Мина, Ермоген и Евграф"
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "7",
       "text": "Преп. Даниил Столпник11.–17. Недела на свв. Праотци",
       "runs": [
         {
@@ -858,41 +1142,76 @@
           "t": "Недела на свв. Праотци",
           "italic": true
         }
-      ]
+      ],
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Св. Спиридон Тримитунтски"
+      "page": "7",
+      "text": "Св. Спиридон Тримитунтски",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Мчч. Петозарни; мч. Лукија Девица"
+      "page": "7",
+      "text": "Мчч. Петозарни; мч. Лукија Девица",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Мчч. Тирс, Калиник, Левкиј и др."
+      "page": "7",
+      "text": "Мчч. Тирс, Калиник, Левкиј и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Св. Елевтериј Илирски; преп. Павле од Латрон"
+      "page": "7",
+      "text": "Св. Елевтериј Илирски; преп. Павле од Латрон",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Пророк Агеј"
+      "page": "7",
+      "text": "Пророк Агеј",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Пророк Даниил и трите отроци"
+      "page": "7",
+      "text": "Пророк Даниил и трите отроци",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "7",
       "text": "Мч. Севастијан и др.18.–24. Недела на свв. Отци",
       "runs": [
         {
@@ -910,84 +1229,112 @@
           "t": "Недела на свв. Отци",
           "italic": true
         }
-      ]
+      ],
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Преп. Јн. Кронштадски (од следниот); мч. Бонифациј"
+      "page": "7",
+      "text": "Преп. Јован Кронштадски (од следниот); мч. Бонифациј"
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Претпр. на Рождество; св. Игнатиј Богоносец",
-      "margin_notes": [
-        {
-          "text": "Ӗ • ӳ Ӱ Ӗ ӳ Ӗ ӳ Ӗ • ӳ Ӱ ӱ ӳ ӳ Ӱ",
-          "line_hint": "Претпр. на Рождество; св. Игнатиј Богоносец",
-          "color": "cerulean"
-        }
-      ]
+      "page": "7",
+      "text": "Претпразненство на Рождество; св. Игнатиј Богоносец",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "7",
       "text": "Мч. Јулијана од Никомидија"
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "8",
       "text": "Вмч. Анастасија Узорешителница"
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Преп. Наум Охридски; (мч. 10 Критски на повечерие)"
+      "page": "8",
+      "text": "Преп. Наум Охридски; (мч. 10 Критски на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "8",
       "text": "Мч. Евгенија"
     },
     {
       "type": "rubric_block",
-      "page": "380",
+      "page": "8",
       "text": "Рождество по плот на Господа Исуса Христа",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Собор на Пресв. Богородица; (свмч. Евтимиј Сардиски на повечерие)"
+      "page": "8",
+      "text": "Собор на Пресвета Богородица; (свмч. Евтимиј Сардиски на повечерие)",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Првмч. Стефан; препп. Теодор и Теофан"
+      "page": "8",
+      "text": "Првмч. Стефан; препп. Теодор и Теофан",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
+      "page": "8",
       "text": "Мчч. во Никомидија"
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Мчч. младенци во Витлеем; преп. Маркел Неусип."
+      "page": "8",
+      "text": "Мчч. младенци во Витлеем; преп. Маркел Неусипајушти"
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Св. Гавриил Велички; (преп. Зотик на повечерие)"
+      "page": "8",
+      "text": "Св. Гавриил Велички; (преп. Зотик на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "380",
-      "text": "Оддание; (мч. Анисија и преп. Меланија на повеч.)"
+      "page": "8",
+      "text": "Оддание; (мч. Анисија и преп. Меланија на повечерие)"
     },
     {
       "type": "subheading",
-      "page": "381",
+      "page": "8",
       "text": "Јануари",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -1002,7 +1349,7 @@
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "8",
       "text": "Обрезание Христово; св. Василиј Велики",
       "runs": [
         {
@@ -1013,177 +1360,253 @@
         {
           "t": " св. Василиј Велики"
         }
-      ]
+      ],
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Претпразненство на Просвештение; преп. Серафим Саровски; св. Силвестер папа Римски"
+      "page": "8",
+      "text": "Претпразненство на Просвештение; преп. Серафим Саровски; св. Силвестер папа Римски",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "8",
       "text": "Пророк Малахија; мч. Гордиј"
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Собор на св. 70 апп.; преп. Теоктист од Сицилија"
+      "page": "8",
+      "text": "Собор на св. 70 апостоли; преп. Теоктист од Сицилија"
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "8",
       "text": "Мчч. Теопемпт и Теона; преп. Синклитикија"
     },
     {
       "type": "rubric_block",
-      "page": "381",
+      "page": "8",
       "text": "Богојавление на Господа Исуса Христа",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Собор на св. Јован Крстител"
+      "page": "8",
+      "text": "Собор на св. Јован Крстител",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "8",
       "text": "Преп. Георгиј Хозевит; преп. Домника"
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "8",
       "text": "Мч. Полиевкт"
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Св. Григориј Ниски; св. Дометијан Мелитиски; (св. Маркијан на повечерие)",
-      "margin_notes": [
-        {
-          "text": "ӱ ӳ ӱ ӳ Ӱ Ӱ Ӱ ӳ Ӳ ӳ ӳ Ӳ",
-          "line_hint": "Маркијан на повечерие)",
-          "color": "cinnabar"
-        }
-      ]
+      "page": "8",
+      "text": "Св. Григориј Ниски; св. Дометијан Мелитиски; (св. Маркијан на повечерие)"
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Преп. Јоаникиј од Ракотинци"
+      "page": "8",
+      "text": "Преп. Јоаникиј од Ракотинци",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Преп. Теодосиј Велики (од претх.); (мч. Татјана пвч.)"
+      "page": "8",
+      "text": "Преп. Теодосиј Велики (од претходниот ден); (мч. Татјана на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "9",
       "text": "Мчч. Ермил и Стратоник; преп. Отци од Синај и Раита"
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "9",
       "text": "Оддание на Богојавление"
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Преп. Гаврил од Лесново; преп. Јован Каливит; (преп. Павле од Тива на повечерие)"
+      "page": "9",
+      "text": "Преп. Гаврил од Лесново; преп. Јован Колибар; (преп. Павле од Тива на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Чесни вериги на ап. Петар"
+      "page": "9",
+      "text": "Чесни вериги на ап. Петар",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Преп. Антониј Велики"
+      "page": "9",
+      "text": "Преп. Антониј Велики",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Свв. Атанасиј и Кирил Александриски"
+      "page": "9",
+      "text": "Свв. Атанасиј и Кирил Александриски",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Преп. Макариј Велики; св. Марко Ефески"
+      "page": "9",
+      "text": "Преп. Макариј Велики; св. Марко Ефески",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
-      "text": "Преп. Евтимиј Велики"
+      "page": "9",
+      "text": "Преп. Евтимиј Велики",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "381",
+      "page": "9",
       "text": "Преп. Максим Исповедник; мч. Неофит; (мчч. Евгениј и др. на повечерие)"
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "9",
       "text": "Ап. Тимотеј; препмч. Анастасиј Персиец"
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "9",
       "text": "Свмч. Климент Анкирски"
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "9",
       "text": "Преп. Ксенија; преп. Ксенија од Петроград"
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Св. Григориј Богослов, архиеп. Константинополски"
+      "page": "9",
+      "text": "Св. Григориј Богослов, архиеп. Константинополски",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "9",
       "text": "Преп. Ксенофонт и неговото семејство"
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Пренос на моштите на св. Јован Златоуст"
+      "page": "9",
+      "text": "Пренос на моштите на св. Јован Златоуст",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Преп. Ефрем Сирин"
+      "page": "9",
+      "text": "Преп. Ефрем Сирин",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Пренос на моштите на св. Игнатиј Богоносец"
+      "page": "9",
+      "text": "Пренос на моштите на св. Игнатиј Богоносец",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Св. Три Јерарси; (св. Иполит папа Римски на повеч.)"
+      "page": "9",
+      "text": "Св. Три Јерарси; (св. Иполит папа Римски на повечерие)",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Св. Кир и Јован"
+      "page": "9",
+      "text": "Св. Кир и Јован",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "subheading",
-      "page": "382",
+      "page": "9",
       "text": "Февруари",
-      "margin_notes": [
-        {
-          "text": "Ӳ Ӱ ӳ ӳ Ӳ ӳ ӳ ӱ ӳ ӳ ӳ",
-          "line_hint": "Февруари",
-          "color": "cinnabar"
-        }
-      ],
       "rubric_color": "cinnabar",
       "has_small_caps": true,
       "runs": [
@@ -1197,159 +1620,198 @@
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Претпразненство на Сретение; мч. Трифон"
+      "page": "9",
+      "text": "Претпразненство на Сретение; мч. Трифон",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "rubric_block",
-      "page": "382",
+      "page": "9",
       "text": "Сретение Господово",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Праведен Симеон Богопримец"
+      "page": "9",
+      "text": "Праведен Симеон Богопримец",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "9",
       "text": "Преп. Исидор Пилусиот"
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "9",
       "text": "Мч. Агатија"
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "10",
       "text": "Св. Вукол Смирнски"
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "10",
       "text": "Св. Партениј Лампсакиски; преп. Лука во Елада"
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Вмч. Теодор Стратилат; пророк Захарија Срповидец"
+      "page": "10",
+      "text": "Вмч. Теодор Стратилат; пророк Захарија Срповидец",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
+      "page": "10",
       "text": "[Оддание на Сретение]; мч. Никифор (ако има оддание, на повечерие)"
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Свмч. Харалампиј"
+      "page": "10",
+      "text": "Свмч. Харалампиј",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "382",
-      "text": "Мч. Георгиј од Кратово; (свмч. Власиј на повечерие)"
+      "page": "10",
+      "text": "Мч. Георгиј од Кратово; (свмч. Власиј на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Св. Мелетиј Антиохиски"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Преп. Мартинијан"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Преп. Авксентиј; рамноап. Кирил, учител Словенски"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Ап. Онисим"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Мч. Памфил и др."
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Вмч. Теодор Тирон"
+      "page": "10",
+      "text": "Вмч. Теодор Тирон",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Св. Леон папа Римски"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Ап. Архип"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Св. Леон Катански"
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Преп. Тимотеј од Символите; Св. Евстатиј Ант-ски"
+      "page": "10",
+      "text": "Преп. Тимотеј од Символите; Св. Евстатиј Антиохиски"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Мчч. во Евгенија"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Свмч. Поликарп Смирнски"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Прво и второ наоѓање на чесната глава Претечева",
-      "margin_notes": [
-        {
-          "text": "ӳ Ӱ Ӱ Ӗ Ӗ Ӗ Ӗ",
-          "line_hint": "Прво и второ наоѓање на чесната глава Претечева"
-        }
-      ]
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Св. Тарасиј патријарх Константинополски"
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Св. Порфириј на Газа"
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Мч. Агатангел во Битола; (преп. Прокопиј на повеч.)"
+      "page": "10",
+      "text": "Мч. Агатангел во Битола; (преп. Прокопиј на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "10",
       "text": "Преп. Василиј исповедник"
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Преп. Јован Касијан (ако не е престапна, на повеч.)"
+      "page": "10",
+      "text": "Преп. Јован Касијан (ако не е престапна, на повечерие)"
     },
     {
       "type": "subheading",
-      "page": "383",
+      "page": "10",
       "text": "Март",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -1364,170 +1826,278 @@
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Препмч. Евдокија"
+      "page": "10",
+      "text": "Препмч. Евдокија",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Свмч. Теодот Кириниски"
+      "page": "11",
+      "text": "Свмч. Теодот Кириниски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Мчч. Клеоник, Василиск и Евтропиј"
+      "page": "11",
+      "text": "Мчч. Клеоник, Василиск и Евтропиј",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "383",
+      "page": "11",
       "text": "Преп. Герасим на Јордан"
     },
     {
       "type": "prayer",
-      "page": "383",
-      "text": "Мч. Конон"
+      "page": "11",
+      "text": "Мч. Конон",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
+      "page": "11",
       "text": "Мчч. 42 во Амориј"
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Свмч. во Херсон"
+      "page": "11",
+      "text": "Свмч. во Херсон",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Св. Теофилакт Никомидиски"
+      "page": "11",
+      "text": "Св. Теофилакт Никомидиски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Мчч. 40 во Севастија"
+      "page": "11",
+      "text": "Мчч. 40 во Севастија",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Мч. Кодрат"
+      "page": "11",
+      "text": "Мч. Кодрат",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
+      "page": "11",
       "text": "Св. Софрониј Ерусалимски"
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Преп. Симеон Нов Богослов (преп. Теофан на пвч.)"
+      "page": "11",
+      "text": "Преп. Симеон Нов Богослов (преп. Теофан на повеч.)"
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Пренос на моштите на св. Никифор Кон-полски"
+      "page": "11",
+      "text": "Пренос на моштите на св. Никифор Константинополски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Преп. Бенедикт од Нурсија"
+      "page": "11",
+      "text": "Преп. Бенедикт од Нурсија",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Мч. Агапиј и др."
+      "page": "11",
+      "text": "Мч. Агапиј и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Мч. Савин од Египет"
+      "page": "11",
+      "text": "Мч. Савин од Египет",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
+      "page": "11",
       "text": "Преп. Алексиј човек Божји"
     },
     {
       "type": "prayer",
-      "page": "384",
+      "page": "11",
       "text": "Св. Кирил Ерусалимски",
-      "margin_notes": [
-        {
-          "text": "Ӗ Ӗ Ӱ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ ӳ ӱ Ӱ Ӗ Ӗ",
-          "line_hint": "Св. Кирил Ерусалимски",
-          "color": "cerulean"
-        }
-      ]
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Мчч. Хрисант и Дарија"
+      "page": "11",
+      "text": "Мчч. Хрисант и Дарија",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
+      "page": "11",
       "text": "Препмчч. од лаврата на св. Сава"
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Преп. Јаков исповедник"
+      "page": "11",
+      "text": "Преп. Јаков исповедник",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Свмч. Василиј од Анкира"
+      "page": "11",
+      "text": "Свмч. Василиј од Анкира",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Препмчч. Никон и др."
+      "page": "11",
+      "text": "Препмчч. Никон и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Претпразненство на Благовештение"
+      "page": "11",
+      "text": "Претпразненство на Благовештение",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "rubric_block",
-      "page": "384",
+      "page": "11",
       "text": "Благовештение на Пресвета Богородица",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
+      "page": "11",
       "text": "Собор на арх. Гавриил"
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Мчч. Паисиј, Евнувиј и Аверкиј во Пречиста; (преп. Матрона на повечерие)"
+      "page": "11",
+      "text": "Мчч. Пречистански; (преп. Матрона на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Преп. Иларион Нови; преп. Стефан Чудотворец"
+      "page": "11",
+      "text": "Преп. Иларион Нови; преп. Стефан Чудотворец",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "384",
-      "text": "Св. Марко Аретусиски, свмч. Кирил ѓакон и др."
+      "page": "11",
+      "text": "Св. Марко Аретусиски, свмч. Кирил ѓакон и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Преп. Јован Лествичник"
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Свмч. Ипатиј Гангрски"
+      "page": "12",
+      "text": "Свмч. Ипатиј Гангрски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "subheading",
-      "page": "385",
+      "page": "12",
       "text": "Април",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -1542,164 +2112,232 @@
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Преп. Марија Египќанка"
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Преп. Тит Чудотворец"
+      "page": "12",
+      "text": "Преп. Тит Чудотворец",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Преп. Никита исповедник, игумен Мидикиски"
+      "page": "12",
+      "text": "Преп. Никита исповедник, игумен Мидикиски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Преп. Јосиф Песнописец; преп. Георгиј Малеин"
+      "page": "12",
+      "text": "Преп. Јосиф Песнописец; преп. Георгиј Малеин",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Мчч. Теодул и Агатопод"
+      "page": "12",
+      "text": "Мчч. Теодул и Агатопод",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Св. Евтихиј Кон-полски; рамноап. Методиј Моравски"
+      "page": "12",
+      "text": "Св. Евтихиј Кон-полски; рамноап. Методиј Моравски",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Св. Георгиј Мелитински"
+      "page": "12",
+      "text": "Св. Георгиј Мелитински",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Апп. Иродион, Агав, Руф, Асинкрит, Флегонт и Ерма"
+      "page": "12",
+      "text": "Апп. Иродион, Агав, Руф, Асинкрит, Флегонт и Ерма",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Мч. Евпсихиј од Кесарија",
-      "margin_notes": [
-        {
-          "text": "Ӗ Ӗ Ӗ Ӗ Ӗ ӳ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ",
-          "line_hint": "Мч. Евпсихиј од Кесарија",
-          "color": "cerulean"
-        }
-      ]
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Мчч. Терентиј, Помпиј, Максим, Макариј, Африкан и др."
+      "page": "12",
+      "text": "Мчч. Терентиј, Помпиј, Максим, Макариј, Африкан и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Свмч. Антипа Пергамски"
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Св. Василиј Паријски"
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Свмч. Артемон презвитер од Лаодикија"
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Св. Мартин папа Римски"
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Апп. Аристарх, Пуд и Трофим"
+      "page": "12",
+      "text": "Апп. Аристарх, Пуд и Трофим",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Мчч. Агапија, Ирина и Хионија"
+      "page": "12",
+      "text": "Мчч. Агапија, Ирина и Хионија",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Свмч. Симеон во Персија и др.; св. Акакиј Мелитински"
     },
     {
       "type": "prayer",
-      "page": "385",
-      "text": "Преп. Јован, ученик на Григориј Декаполит"
+      "page": "12",
+      "text": "Преп. Јован, ученик на Григориј Декаполит",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Преп. Јован од Стара Лавра"
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Преп. Теодор Трихина"
     },
     {
       "type": "prayer",
-      "page": "385",
+      "page": "12",
       "text": "Свмч. Јануариј и др.; свмч. Теодор од Перга Памфилиска"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "12",
       "text": "Преп. Теодор Сикеот"
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Вмч. Георгиј Победоносец"
+      "page": "12",
+      "text": "Вмч. Георгиј Победоносец",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "12",
       "text": "Мч. Сава Стратилат"
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Ап. Марко"
+      "page": "13",
+      "text": "Ап. Марко",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Свмч. Василиј Амасиски"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Свмч. Симеон, роднина Господов"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Апп. Јасон и Сосипатор; мч. Дада, Максим и Квинтилијан"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Мчч. 9 во Кизик; св. Мемнон Чудотворец"
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Ап. Јаков Зеведеев, брат на Јован Богослов"
+      "page": "13",
+      "text": "Ап. Јаков Зеведеев, брат на Јован Богослов",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "subheading",
-      "page": "386",
+      "page": "13",
       "text": "Мај",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -1714,175 +2352,257 @@
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Пророк Јеремија",
-      "margin_notes": [
-        {
-          "text": "Ӳ Ӱ Ӱ ӳ ӳ Ӳ Ӱ Ӱ Ӳ",
-          "line_hint": "Пророк Јеремија",
-          "color": "cinnabar"
-        }
-      ]
+      "page": "13",
+      "text": "Пророк Јеремија"
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Св. Атанасиј Велики; преп. Борис Михаил"
+      "page": "13",
+      "text": "Св. Атанасиј Велики; преп. Борис Михаил",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Мчч. Тимотеј и Мавра"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Мч. Пелагија од Тарс"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Мч. Ирина"
     },
     {
       "type": "prayer",
-      "page": "386",
+      "page": "13",
       "text": "Праведен Јов Многустрадален"
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Спомен на јавувањето на чес. Крст; (мч. Акакиј пвч.)"
+      "page": "13",
+      "text": "Спомен на јавувањето на чесниот крст; (мч. Акакиј на пов.)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Ап. Јован Богослов; преп. Арсениј Велики"
+      "page": "13",
+      "text": "Ап. Јован Богослов; преп. Арсениј Велики",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Пренос на моштите на св. Николај; (пр. Исаија и мч. Христофор на повечерие)"
+      "page": "13",
+      "text": "Пренос на моштите на св. Николај; (пр. Исаија и мч. Христофор на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Ап. Симон Зилот"
+      "page": "13",
+      "text": "Ап. Симон Зилот",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Рамноапп. Кирил и Методиј; (свмч. Мокиј на повеч.)"
+      "page": "13",
+      "text": "Рамноапп. Кирил и Методиј; (свмч. Мокиј на повечерие)",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "386",
-      "text": "Св. Епифаниј Кипарски; св. Герман Кон-полски"
+      "page": "13",
+      "text": "Св. Епифаниј Кипарски; св. Герман Константинополски"
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "13",
       "text": "Мч. Гликерија"
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "13",
       "text": "Мч. Исидор од Хиос; св. Леонтиј Ерусалимски"
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Преп. Пахомиј Велики; св. Ахилиј Лариски"
+      "page": "13",
+      "text": "Преп. Пахомиј Велики",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "13",
       "text": "Преп. Теодор Освештен"
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "13",
       "text": "Ап. Андроник и рамноап. Јунија"
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Теодот од Анкира; мчч. Петар и Дионисиј и др."
+      "page": "13",
+      "text": "Мч. Теодот од Анкира; мчч. Петар и Дионисиј и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Свмч. Патрикиј Пруски и др."
+      "page": "13",
+      "text": "Свмч. Патрикиј Пруски и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "14",
       "text": "Мч. Талелеј"
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Свв. Константин и Елена"
+      "page": "14",
+      "text": "Свв. Константин и Елена",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Василиск; св. Јован Владимир"
+      "page": "14",
+      "text": "Мч. Василиск; св. Јован Владимир",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Св. Михаил Синадски"
+      "page": "14",
+      "text": "Св. Михаил Синадски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Преп. Симеон Дивногорец и чудотворец"
+      "page": "14",
+      "text": "Преп. Симеон Дивногорец и чудотворец",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "14",
       "text": "Трето наоѓање на чесната глава Претечева",
-      "margin_notes": [
-        {
-          "text": "ӳ Ӗ Ӗ Ӱ ӳ Ӗ ӳ Ӱ Ӗ Ӗ Ӗ Ӗ Ӗ Ӗ ӳ Ӗ Ӗ",
-          "line_hint": "Трето наоѓање на чесната глава Претечева"
-        }
-      ]
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
+      "page": "14",
       "text": "Ап. Карп"
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Терапонт"
+      "page": "14",
+      "text": "Мч. Терапонт",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Св. Никита Халкидонски"
+      "page": "14",
+      "text": "Св. Никита Халкидонски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Теодосија Дева од Константинопол"
+      "page": "14",
+      "text": "Мч. Теодосија Дева од Константинопол",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Преп. Исаакиј игумен Далматски"
+      "page": "14",
+      "text": "Преп. Исаакиј игумен Далматски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Ермиј"
+      "page": "14",
+      "text": "Мч. Ермиј",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "subheading",
-      "page": "387",
+      "page": "14",
       "text": "Јуни",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -1897,165 +2617,283 @@
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Јустин Философ и др."
+      "page": "14",
+      "text": "Мч. Јустин Философ и др.",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Св. Еразмо Охридски; св. Никифор Кон-полски"
+      "page": "14",
+      "text": "Св. Еразмо Охридски; св. Никифор Константинополски",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Мч. Лукилијан"
+      "page": "14",
+      "text": "Мч. Лукилијан",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "387",
-      "text": "Св. Митрофан Константинополски"
+      "page": "14",
+      "text": "Св. Митрофан Константинополски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Св. Доротеј Тирски"
+      "page": "14",
+      "text": "Св. Доротеј Тирски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Преп. Висарион; преп. Иларион Нови, иг. Далматски"
+      "page": "14",
+      "text": "Преп. Висарион; преп. Иларион Нови, игумен Далматски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Свмч. Теодот Анкирски"
+      "page": "14",
+      "text": "Свмч. Теодот Анкирски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Вмч. Теодор Стратилат"
+      "page": "14",
+      "text": "Вмч. Теодор Стратилат",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Св. Кирил Александриски"
+      "page": "14",
+      "text": "Св. Кирил Александриски",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
+      "page": "14",
       "text": "Св. Тимотеј Пруски"
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Апп. Вартоломеј и Варнава; чудото „Достојно е“"
+      "page": "14",
+      "text": "Апп. Вартоломеј и Варнава; спомен на чудото „Достојно е“",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
+      "page": "14",
       "text": "Преп. Онуфриј од Египет; преп. Петар Атонит"
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Мч. Акилина; св. Трифилиј Левкосиски"
+      "page": "14",
+      "text": "Мч. Акилина; св. Трифилиј Левкосиски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
+      "page": "14",
       "text": "Пр. Елисеј; св. Методиј Константинополски"
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Пр. Амос"
+      "page": "15",
+      "text": "Пр. Амос",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Св. Тихон Аматунтски"
+      "page": "15",
+      "text": "Св. Тихон Аматунтски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Мчч. Мануил, Савел и Исмаил",
-      "margin_notes": [
-        {
-          "text": "Ӗ Ӗ Ӗ ӳ ӳ Ӱ Ӗ Ӗ Ӗ Ӱ Ӱ Ӱ Ӗ Ӗ ӱ ӳ ӳ Ӗ ӳ Ӳ",
-          "line_hint": "Мчч. Мануил, Савел и Исмаил",
-          "color": "cerulean"
-        }
-      ]
+      "page": "15",
+      "text": "Мчч. Мануил, Савел и Исмаил"
     },
     {
       "type": "prayer",
-      "page": "388",
+      "page": "15",
       "text": "Мч. Леонтиј"
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Ап. Јуда, брат Господов"
+      "page": "15",
+      "text": "Ап. Јуда, брат Господов",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Преп. Наум Охридски (св. Методиј Патарски повеч.)"
+      "page": "15",
+      "text": "Преп. Наум Охридски (св. Методиј Патарски на повеч.)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Св. Јован Санфранциски (мч. Јулијан на повечерие)"
+      "page": "15",
+      "text": "Св. Јован Санфранциски (мч. Јулијан на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Св. Евсевиј Самосатски"
+      "page": "15",
+      "text": "Св. Евсевиј Самосатски",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Мч. Агрипина"
+      "page": "15",
+      "text": "Мч. Агрипина",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "rubric_block",
-      "page": "388",
+      "page": "15",
       "text": "Рождество на свети Јован Претеча и Крстител",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Попразненство; мч. Февронија"
+      "page": "15",
+      "text": "Попразненство; мч. Февронија",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Преп. Давид од Солун"
+      "page": "15",
+      "text": "Преп. Давид од Солун",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Преп. Сампсон Странопримец"
+      "page": "15",
+      "text": "Преп. Сампсон Странопримец",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Пренос на моштите на св. Кир и Јован"
+      "page": "15",
+      "text": "Пренос на моштите на св. Кир и Јован",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "388",
-      "text": "Првоврховни апп. Петар и Павле"
+      "page": "15",
+      "text": "Првоврховни апп. Петар и Павле",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Собор на свв. Дванаесет апостоли"
+      "page": "15",
+      "text": "Собор на свв. Дванаесет апостоли",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "subheading",
-      "page": "389",
+      "page": "15",
       "text": "Јули",
       "rubric_color": "cinnabar",
       "has_small_caps": true,
@@ -2070,75 +2908,98 @@
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "15",
       "text": "Св. Козма и Дамјан во Рим"
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Полагање на чесната риза на Богородица во Влахерна"
+      "page": "15",
+      "text": "Полагање на чесната риза на Богородица во Влахерна",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "15",
       "text": "Мч. Јакинт"
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Св. Андреј Критски, ерусалимјанин; преп. Марта"
+      "page": "15",
+      "text": "Св. Андреј Критски, ерусалимјанин; преп. Марта, мајка на Симеон Дивногорец",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Преп. Атанасиј Атонит"
+      "page": "15",
+      "text": "Преп. Атанасиј Атонит",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "15",
       "text": "Преп. Сисој Велики"
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Вмч. Киријакија; преп. Тома Малеин (Акакиј повеч.)"
+      "page": "15",
+      "text": "Вмч. Киријакија; преп. Тома Малеин (Акакиј на повеч.)",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Вмч. Прокопиј"
+      "page": "15",
+      "text": "Вмч. Прокопиј",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "15",
       "text": "Св. Панкратиј Тавромениски"
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Мчч. 45 во Никопол Ерменски",
-      "margin_notes": [
-        {
-          "text": "ӳ ӳ ӳ Ӱ ӳ ӳ ӳ ӳ • ӳ Ӳ",
-          "line_hint": "Мчч. 45 во Никопол Ерменски",
-          "color": "cinnabar"
-        }
-      ]
+      "page": "16",
+      "text": "Мчч. 45 во Никопол Ерменски"
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Вмч. Ефимија, односно оросот на Отците; св. Олга"
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Мчч. Прокло и Илариј; преп. Михаил Малеин"
+      "page": "16",
+      "text": "Мчч. Прокло и Илариј; преп. Михаил Малеин",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Собор на арх. Гавриил; преп. Стефан Саваит13.–19. Недела на свв. Отци од шесте Вселенски собори",
+      "page": "16",
+      "text": "Собор на арх. Гавриил; преп. Стефан Саваит13.–19. Недела на свв. Отци од првите шест Вселенски собори",
       "runs": [
         {
           "t": "Собор на арх. Гавриил; преп. Стефан Саваит"
@@ -2149,111 +3010,145 @@
           "color": "cinnabar"
         },
         {
-          "t": "Недела на свв. Отци од шесте Вселенски собори",
+          "t": "Недела на свв. Отци од првите шест Вселенски собори",
           "italic": true
         }
-      ]
+      ],
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Ап. Акила; преп. Никодим Светогорец"
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Мчч. Кирик и Јулита; св. Владимир Киевски"
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Мч. Атиноген и др."
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Мч. Марина"
+      "page": "16",
+      "text": "Мч. Марина",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Мч. Емилијан"
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Преп. Макрина; преп. Дија"
     },
     {
       "type": "prayer",
-      "page": "389",
-      "text": "Пр. Илија"
+      "page": "16",
+      "text": "Пр. Илија",
+      "feast_class": "vigil",
+      "typikon_sign": {
+        "glyph": "Ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "389",
+      "page": "16",
       "text": "Преп. Симеон јуродив и Јован; пр. Језекиил"
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Рамноап. Марија Магдалина; свмч. Фока"
+      "page": "16",
+      "text": "Рамноап. Марија Магдалина; свмч. Фока",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "16",
       "text": "Мчч. Трофим, Теофил и др."
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Вмч. Христина"
+      "page": "16",
+      "text": "Вмч. Христина",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Успение на прав. Ана, мајка на Богородица; (преп. Олимпијада и Евпраксија на повечерие)"
+      "page": "16",
+      "text": "Успение на прав. Ана, мајка на Богородица; (преп. Олимпијада и Евпраксија на повечерие)",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Св. Ермолај; мч. Параскева"
+      "page": "16",
+      "text": "Св. Ермолај; мч. Параскева",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Св. Пантелејмон; свв. Седмочисленици"
+      "page": "16",
+      "text": "Св. Пантелејмон; свв. Седмочисленици",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "16",
       "text": "Апп. Прохор, Никанор, Тимон и Пармен"
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "16",
       "text": "Мч. Калиник"
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "16",
       "text": "Апп. Сила, Силуан и др."
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "16",
       "text": "Прав. Евдоким; претпразненство на чесниот Крст"
     },
     {
       "type": "subheading",
-      "page": "390",
+      "page": "16",
       "text": "Август",
-      "margin_notes": [
-        {
-          "text": "ӳ ӳ ӳ ӳ Ӱ ӳ ӳ Ӗ Ӗ ӱ ӳ Ӱ",
-          "line_hint": "Август"
-        }
-      ],
       "rubric_color": "cinnabar",
       "has_small_caps": true,
       "runs": [
@@ -2267,192 +3162,236 @@
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Происход на чесниот Крст; мчч. Макавеи"
+      "page": "16",
+      "text": "Происход на чесниот Крст; мчч. Макавеи",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Пренос на моштите на св. Стефан архиѓакон"
+      "page": "16",
+      "text": "Пренос на моштите на св. Стефан архиѓакон",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Препп. Исаакиј, Далмат и Фауст"
+      "page": "17",
+      "text": "Препп. Исаакиј, Далмат и Фауст",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Свв. Седум отроци во Ефес"
+      "page": "17",
+      "text": "Свв. Седум отроци во Ефес",
+      "feast_class": "alleluia",
+      "typikon_sign": {
+        "glyph": "Ӗ",
+        "color": "cerulean"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "17",
       "text": "Претпразненство на Преображение; мч. Евсигниј"
     },
     {
       "type": "rubric_block",
-      "page": "390",
+      "page": "17",
       "text": "Преображение Господово",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "17",
       "text": "Попразненство; препмч. Дометиј"
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Мч. Спасо од Радовиш; св. Емилијан Кизички, исп."
+      "page": "17",
+      "text": "Мч. Спасо од Радовиш; св. Емилијан Кизички, исп.",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Ап. Матија"
+      "page": "17",
+      "text": "Ап. Матија",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "17",
       "text": "Мч. Лаврентиј архиѓакон"
     },
     {
       "type": "prayer",
-      "page": "390",
+      "page": "17",
       "text": "Мч. Евпл"
     },
     {
       "type": "prayer",
-      "page": "390",
-      "text": "Мчч. Фотиј и Аникит; св. Максим Исп. (од следниот)"
+      "page": "17",
+      "text": "Мчч. Фотиј и Аникит; св. Максим Исп. (од следниот ден)"
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Оддание на Преображение"
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Претпразненство на Успение; пр. Михеј"
     },
     {
       "type": "rubric_block",
-      "page": "391",
+      "page": "17",
       "text": "Успение на Пресвета Богородица",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Неракотворниот Образ; преп. Јоаким од Осогово"
+      "page": "17",
+      "text": "Неракотворниот Образ; преп. Јоаким од Осогово",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Мч. Мирон; (на повечерие мч. Диомид од претход.)"
+      "page": "17",
+      "text": "Мч. Мирон; (на повечерие мч. Диомид од претход. ден)"
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Преп. Јован од Рила (мчч. Флор и Лавр на повечерие)"
+      "page": "17",
+      "text": "Преп. Јован од Рила (мчч. Флор и Лавр на повечерие)",
+      "feast_class": "polyeleos",
+      "typikon_sign": {
+        "glyph": "Ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Мчч. Андреј Стратилат и 2593 др."
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Пр. Самуил"
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Ап. Тадеј; мч. Васа"
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Мч. Агатоник; мч. Луп (од следниот ден)"
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Оддание на Успение"
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Мч. Евтих"
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Враќање на моштите на ап. Вартоломеј; ап. Тит",
-      "margin_notes": [
-        {
-          "text": "ӱ Ӱ Ӱ ӳ ӳ ӱ ӳ ӳ",
-          "line_hint": "Враќање на моштите на ап. Вартоломеј; ап. Тит",
-          "color": "cinnabar"
-        }
-      ]
+      "page": "17",
+      "text": "Враќање на моштите на ап. Вартоломеј; ап. Тит"
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Мч. Адријан и Наталија"
+      "page": "17",
+      "text": "Мч. Адријан и Наталија",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Преп. Пимен Велики"
+      "page": "17",
+      "text": "Преп. Пимен Велики",
+      "feast_class": "six_stichera",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "black"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
+      "page": "17",
       "text": "Преп. Мојсеј Етиопјанин"
     },
     {
       "type": "rubric_block",
-      "page": "391",
+      "page": "17",
       "text": "Усекновение на свети Јован Претеча",
-      "rubric_color": "cinnabar"
+      "rubric_color": "cinnabar",
+      "feast_class": "great_feast",
+      "typikon_sign": {
+        "glyph": "ӱ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Попразненство; св. Јован Охридски, Бигорски"
+      "page": "17",
+      "text": "Попразненство; св. Јован Охридски, ктитор Бигорски",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     },
     {
       "type": "prayer",
-      "page": "391",
-      "text": "Полагање на чесниот појас на Богородица; (на повечерие свв. Александар, Јован и Павле Нови, патријарси Константинополски, од претходниот ден)"
-    },
-    {
-      "type": "chapter_title",
-      "page": "392",
-      "text": "Крај",
-      "rubric_color": "cinnabar"
-    },
-    {
-      "type": "chapter_title",
-      "page": "392",
-      "text": "и на Бога",
-      "rubric_color": "cinnabar"
-    },
-    {
-      "type": "chapter_title",
-      "page": "392",
-      "text": "слава",
-      "rubric_color": "cinnabar"
-    },
-    {
-      "type": "chapter_title",
-      "page": "392",
-      "text": "за сѐ",
-      "rubric_color": "cinnabar"
+      "page": "18",
+      "text": "Полагање на чесниот појас на Богородица; (на повечерие свв. Александар, Јован и Павле Нови, патријарси Константинополски, од претходниот ден)",
+      "feast_class": "doxology",
+      "typikon_sign": {
+        "glyph": "ӳ",
+        "color": "cinnabar"
+      }
     }
   ]
 }
