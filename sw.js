@@ -1,7 +1,7 @@
 'use strict';
 
-const SHELL_CACHE = 'molitvoslov-shell-v1';
-const DATA_CACHE = 'molitvoslov-data-v1';
+const SHELL_CACHE = 'molitvoslov-shell-v2';
+const DATA_CACHE = 'molitvoslov-data-v2';
 
 const SHELL_ASSETS = [
   './',
