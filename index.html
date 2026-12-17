@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Молитвослов" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-  <title>Молитвослов — Служебник</title>
+  <title>Молитвослов</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -30,6 +30,18 @@
       padding-top: env(safe-area-inset-top);
     }
 
+    #sidebarScroll {
+      -webkit-overflow-scrolling: touch;
+      padding-top: calc(0.875rem + env(safe-area-inset-top));
+      padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 1024px) {
+      #sidebarScroll {
+        padding-top: 0.875rem;
+        padding-bottom: 1.5rem;
+      }
+    }
+
     @font-face {
       font-family: 'MonasteryTitle';
       src:
@@ -47,13 +59,11 @@
     @font-face {
       font-family: 'IMFellCross';
       src:
-        local('IM FELL English PRO Roman'),
-        local('IM FELL English PRO'),
+        url('./fonts/IMFeENrm29C.otf') format('opentype'),
         url('./fonts/IM_FELL_English_PRO_Roman.otf') format('opentype');
-      font-weight: 400 700;
+      font-weight: normal;
       font-style: normal;
       font-display: swap;
-      unicode-range: U+E01C;
     }
 
     /* ========================================================================
@@ -126,18 +136,6 @@
     }
     #appHeader.is-scrolled #activeBookSubtitle {
       display: none;
-    }
-
-    /* Mobile drawer respects iPhone safe-area-inset-top */
-    #sidebar {
-      top: calc(3rem + env(safe-area-inset-top));
-      height: calc(100vh - 3rem - env(safe-area-inset-top));
-    }
-    @media (min-width: 1024px) {
-      #sidebar {
-        top: auto;
-        height: auto;
-      }
     }
 
     .font-sans, button, input, select, textarea {
@@ -240,10 +238,10 @@
 
     /* IM FELL English PRO Roman U+E01C blessing cross */
     .liturgical-cross {
-      font-family: 'IMFellCross', 'IM FELL English PRO Roman', 'IM FELL English PRO', serif;
-      font-style: normal;
-      font-weight: 400;
-      font-variant: normal;
+      font-family: 'IMFellCross', serif !important;
+      font-style: normal !important;
+      font-weight: 400 !important;
+      font-variant: normal !important;
       font-feature-settings: "liga" 0, "kern" 0;
       font-size: 1em;
       line-height: 1;
@@ -326,56 +324,6 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 9999px; }
-
-    /* ========================================================================
-       Liturgical Day Card (from Horologion)
-       ======================================================================== */
-    .liturgical-day-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.9rem;
-      padding: 0.75rem 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .liturgical-day-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.45rem;
-      font-size: 0.92rem;
-      color: var(--ink-muted);
-    }
-
-    .liturgical-tone-pill {
-      font-family: var(--font-rubric);
-      font-style: italic;
-      font-weight: 600;
-      font-size: 0.92rem;
-      line-height: 1.25;
-      color: var(--rubric);
-      background: color-mix(in srgb, var(--rubric) 10%, transparent);
-      border: 1px solid color-mix(in srgb, var(--rubric) 28%, transparent);
-      border-radius: 9999px;
-      padding: 0.08rem 0.6rem;
-      white-space: nowrap;
-      font-language-override: "SRB";
-      font-feature-settings: "locl" 1, "onum" 1;
-    }
-
-    .liturgical-day-feast {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      line-height: 1.35;
-      color: var(--ink-primary);
-      padding-top: 0.4rem;
-      border-top: 1px solid var(--border-subtle);
-    }
 
     /* ========================================================================
        Liturgical Content Blocks — Uniform 3-Tier Heading + Rubric Hierarchy
@@ -500,12 +448,46 @@
 
     .horo-inline-meta { font-family: var(--font-rubric); font-size: 0.85em; color: var(--ink-muted); margin-left: 0.4rem; display: inline-block; }
 
-    .typikon-svg { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: -0.2em; }
+    /* ========================================================================
+       Typikon Signs & Menologion View (Horologion 1:1 Layout + Reader Size)
+       ======================================================================== */
+    .typikon-svg { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
     .typikon-legend-btn { display: flex; align-items: center; gap: 0.45rem; text-align: left; padding: 0.35rem 0.5rem; border-radius: 0.65rem; border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease; cursor: pointer; }
     .typikon-legend-btn:hover { background-color: var(--bg-hover); border-color: var(--border-subtle); }
     .typikon-sign-trigger { display: inline-flex; align-items: center; justify-content: center; border-radius: 0.35rem; padding: 1px; cursor: pointer; transition: background-color 0.15s ease; }
     .typikon-sign-trigger:hover { background-color: var(--rubric-soft); }
-  /* Menologion reader list matches main book body size (--reader-font-size) */
+
+    .menologion-legend-title {
+      font-family: var(--font-rubric);
+      font-size: 1.02rem;
+      font-weight: 600;
+      font-variant: small-caps;
+      font-variant-caps: small-caps;
+      font-feature-settings: "smcp" 1, "onum" 1, "liga" 1, "kern" 1;
+      letter-spacing: 0.055em;
+      color: var(--rubric);
+    }
+    .menologion-legend-hint {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .menologion-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem 0.5rem;
+      font-size: 1.06rem;
+      line-height: 1.3;
+    }
+    @media (min-width: 640px) {
+      .menologion-legend-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .menologion-legend-grid .typikon-svg {
+      width: 18px;
+      height: 18px;
+    }
+
     .menologion-list {
       font-family: var(--font-body);
       font-variant-numeric: oldstyle-nums;
@@ -515,9 +497,9 @@
     }
     .menologion-row {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       gap: 0.55em;
-      padding: 0.42em 0;
+      padding: 0.44em 0;
     }
     .menologion-row.is-today {
       background-color: var(--rubric-soft);
@@ -526,11 +508,12 @@
       border-radius: 0.65rem;
     }
     .menologion-day-num {
-      min-width: 1.75em;
+      min-width: 1.7em;
       text-align: right;
       font-family: var(--font-rubric);
       font-weight: 600;
-      font-size: 0.92em;
+      font-size: 0.82em;
+      line-height: 1.48;
       color: var(--rubric);
       flex-shrink: 0;
     }
@@ -540,8 +523,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      align-self: flex-start;
-      margin-top: 0.16em;
+      margin-top: 0.14em;
     }
     .menologion-sign-col .typikon-svg {
       width: 0.92em;
@@ -555,7 +537,6 @@
       line-height: 1.24;
       color: var(--ink-secondary);
     }
-  
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -616,28 +597,29 @@
     <div id="mobileBackdrop" class="fixed inset-0 z-30 bg-black/40 backdrop-blur-[1px] hidden lg:hidden"></div>
 
     <aside id="sidebar"
-           class="fixed lg:static left-0 z-40 lg:z-20 lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
+           class="fixed lg:static inset-y-0 lg:inset-y-auto left-0 z-50 lg:z-20 h-[100dvh] lg:h-auto lg:self-stretch w-80 max-w-[88vw] border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0"
            style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
-      <div class="flex-1 overflow-y-auto lg:overflow-visible p-3.5 space-y-4">
+      <div id="sidebarScroll" class="flex-1 min-h-0 overflow-y-auto lg:overflow-visible overscroll-contain p-3.5 space-y-4">
 
-        <!-- Compact Liturgical Day Card (Menologion + Octoechos Mode) -->
-        <section class="space-y-2">
+        <!-- 1. Today's Date & Liturgical Context (Matches Horologion 1:1) -->
+        <section class="space-y-2.5">
           <div class="flex items-center justify-between gap-2 px-1">
             <h2 class="text-[11px] font-semibold uppercase tracking-wider text-rubric">Денес</h2>
-            <span id="toneBadge" class="liturgical-tone-pill">Глас 1</span>
+            <span id="toneBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full truncate max-w-[140px]"
+                  style="background-color: var(--rubric-soft); color: var(--rubric);">Глас 1</span>
           </div>
 
-          <div class="liturgical-day-card">
-            <div class="liturgical-day-meta">
+          <div class="p-2.5 rounded-xl border space-y-2" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+            <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div id="formattedDateLabel" class="text-xs font-semibold truncate" style="color: var(--ink-primary);">Денес</div>
+                <div id="formattedDateLabel" class="text-xs font-semibold truncate">Денес</div>
                 <div id="altDateSub" class="text-[10px] truncate" style="color: var(--ink-muted);"></div>
               </div>
               <input id="datePicker" type="date" aria-label="Избери датум"
                      class="text-[11px] px-2 py-1 rounded-lg border bg-transparent shrink-0"
                      style="border-color: var(--border-subtle); color: var(--ink-primary);" />
             </div>
-            <div id="dailyMenologionContainer"></div>
+            <div id="dailyMenologionContainer" class="space-y-1.5 pt-0.5"></div>
           </div>
         </section>
 
@@ -805,7 +787,7 @@
     const STORAGE_KEYS = {
       PREFS: 'molitvoslov_prefs_v1',
       LAST_VIEW: 'molitvoslov_last_view_v1',
-      CHAPTER_PREFIX: 'molitvoslov_ch_v1_'
+      CHAPTER_PREFIX: 'molitvoslov_ch_v3_'
     };
 
     const SafeLS = {
@@ -904,20 +886,8 @@
       {
         id: 'hieratikon',
         title: 'Служебник',
-        subtitle: 'Божествени Литургии и свештенички чинови',
+        subtitle: 'Божествени Литургии и чинови',
         available: true
-      },
-      {
-        id: 'hagiasmatarion',
-        title: 'Агиасматарион',
-        subtitle: 'Свети Тајни и осветувања (во подготовка)',
-        available: false
-      },
-      {
-        id: 'exodiastikon',
-        title: 'Ексодијастикон',
-        subtitle: 'Погребенија и парастоси (во подготовка)',
-        available: false
       }
     ];
 
@@ -1233,12 +1203,12 @@
     }
 
     /* ========================================================================
-       6. Typikon Signs SVG & Modal Helpers
+       6. Typikon Signs SVG & Modal Helpers (1:1 Horologion)
        ======================================================================== */
     function renderTypikonSignSvg(feastClass, colorHint) {
       const cinn = 'var(--rubric, #e44134)';
       const ceru = 'var(--cerulean, #017ba8)';
-      const dark = 'var(--ink-primary, currentColor)';
+      const dark = 'currentColor';
       const buddedCross = fill => `<path fill="${fill}" d="M11.1 6.7 H12.9 V17.3 H11.1 Z M6.7 11.1 H17.3 V12.9 H6.7 Z M12 3.1 C12.9 4.3 13.7 5.2 14.5 6.4 L13.1 7.0 H10.9 L9.5 6.4 C10.3 5.2 11.1 4.3 12 3.1 Z M12 20.9 C11.1 19.7 10.3 18.8 9.5 17.6 L10.9 17.0 H13.1 L14.5 17.6 C13.7 18.8 12.9 19.7 12 20.9 Z M3.1 12 C4.3 11.1 5.2 10.3 6.4 9.5 L7.0 10.9 V13.1 L6.4 14.5 C5.2 13.7 4.3 12.9 3.1 12 Z M20.9 12 C19.7 12.9 18.8 13.7 17.6 14.5 L17.0 13.1 V10.9 L17.6 9.5 C18.8 10.3 19.7 11.1 20.9 12 Z"/>`;
 
       if (feastClass === 'great_feast') {
@@ -1251,11 +1221,8 @@
         return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="Полиелеј" role="img">${buddedCross(cinn)}</svg>`;
       }
       if (feastClass === 'doxology' || feastClass === 'six_stichera' || feastClass === 'doxology_or_six') {
-        const col =
-          colorHint === 'cinnabar' ? cinn :
-          colorHint === 'cerulean' ? ceru :
-          (feastClass === 'doxology' && colorHint !== 'black' ? cinn : dark);
-        const lbl = feastClass === 'six_stichera' ? 'Шестеричен' : (feastClass === 'doxology' ? 'Вход' : 'Вход / Шестеричен');
+        const col = (feastClass === 'six_stichera' || colorHint === 'black') ? dark : cinn;
+        const lbl = (feastClass === 'six_stichera' || colorHint === 'black') ? 'Шестеричен' : 'Вход';
         return `<svg class="typikon-svg" viewBox="0 0 24 24" aria-label="${lbl}" role="img"><path d="M18.3 5.5 C18.1 6.8 17.2 7.2 15.8 7.1 C13.2 6.8 9.6 6.8 7.4 8.4 C5.4 9.8 4.9 11.9 5.4 14.0 C5.9 16.3 8.1 17.4 11.8 17.4 C14.7 17.4 16.5 17.0 17.8 17.5 C18.4 17.8 18.8 18.3 19.1 18.9" fill="none" stroke="${col}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.8" cy="10.0" r="1.25" fill="${col}"/><circle cx="10.8" cy="14.2" r="1.25" fill="${col}"/><circle cx="14.7" cy="12.1" r="1.25" fill="${col}"/></svg>`;
       }
       if (feastClass === 'alleluia') {
@@ -1363,26 +1330,48 @@
     }
 
     /* ========================================================================
-       8. Exact Horologion Menologion Parser (26. Месецослов_export.json)
+       8. Exact Horologion Menologion Parser & View (26. Месецослов_export.json)
        ======================================================================== */
+    const VALID_FEAST_CLASSES = new Set([
+      'great_feast', 'vigil', 'polyeleos', 'doxology', 'six_stichera', 'doxology_or_six', 'alleluia'
+    ]);
     const TYPIKON_GLYPH_RE = /[\u04F0\u04F1\u04F2\u04F3\u04D6]/;
 
+    function normalizeSignColor_(c) {
+      const s = String(c || '').toLowerCase().trim();
+      if (s === 'red' || s === 'cinnabar') return 'cinnabar';
+      if (s === 'blue' || s === 'cerulean') return 'cerulean';
+      if (s === 'black' || s === 'dark') return 'black';
+      return s;
+    }
+
     function mapTypikonGlyph_(glyph, colorHint = '') {
-      const m = String(glyph || '').match(TYPIKON_GLYPH_RE);
+      const m = String(glyph || '').normalize('NFC').match(TYPIKON_GLYPH_RE);
       if (!m) return null;
       const g = m[0];
-      if (g === '\u04F1') return { glyph: g, feastClass: 'great_feast', signColor: colorHint || 'cinnabar' };
-      if (g === '\u04F2') return { glyph: g, feastClass: 'vigil', signColor: colorHint || 'cinnabar' };
-      if (g === '\u04F0') return { glyph: g, feastClass: 'polyeleos', signColor: colorHint || 'cinnabar' };
+      const col = normalizeSignColor_(colorHint);
+      if (g === '\u04F1') return { glyph: g, feastClass: 'great_feast', signColor: col || 'cinnabar' };
+      if (g === '\u04F2') return { glyph: g, feastClass: 'vigil', signColor: col || 'cinnabar' };
+      if (g === '\u04F0') return { glyph: g, feastClass: 'polyeleos', signColor: col || 'cinnabar' };
       if (g === '\u04F3') {
-        const cls = colorHint === 'cinnabar' ? 'doxology' : (colorHint === 'black' ? 'six_stichera' : 'doxology_or_six');
-        return { glyph: g, feastClass: cls, signColor: colorHint || 'unknown' };
+        const cls = col === 'cinnabar' ? 'doxology' : (col === 'black' ? 'six_stichera' : 'doxology_or_six');
+        return { glyph: g, feastClass: cls, signColor: col || 'unknown' };
       }
-      if (g === '\u04D6') return { glyph: g, feastClass: 'alleluia', signColor: colorHint || 'cerulean' };
+      if (g === '\u04D6') return { glyph: g, feastClass: 'alleluia', signColor: col || 'cerulean' };
       return null;
     }
 
     function parseMesecoslovCalendar_(jsonObj) {
+      if (jsonObj?.calendar?.days) return jsonObj.calendar;
+      if (jsonObj?.days && typeof jsonObj.days === 'object') {
+        return {
+          exporter_version: jsonObj.exporter_version || '',
+          total_days: Object.keys(jsonObj.days).length,
+          moveable_sundays: Array.isArray(jsonObj.moveable_sundays) ? jsonObj.moveable_sundays : [],
+          days: jsonObj.days
+        };
+      }
+
       const MONTHS = {
         'септември': 9,
         'октомври': 10,
@@ -1398,7 +1387,7 @@
         'август': 8
       };
 
-      const blocks = (jsonObj && Array.isArray(jsonObj.blocks)) ? jsonObj.blocks : [];
+      const blocks = getBlocksFromPayload(jsonObj);
       const days = {};
       const moveableSundays = [];
 
@@ -1412,12 +1401,15 @@
         if (!txt) continue;
 
         const lower = txt.toLowerCase();
+        const isMonthHeading = (b.type === 'subheading' || b.type === 'chapter_title' || b.type === 'rubric_block') &&
+          Object.prototype.hasOwnProperty.call(MONTHS, lower);
+
         if (!inCalendar) {
           if (b.type === 'chapter_title' && /^Месецослов\b/i.test(txt)) {
             inCalendar = true;
             continue;
           }
-          if (b.type === 'subheading' && Object.prototype.hasOwnProperty.call(MONTHS, lower)) {
+          if (isMonthHeading) {
             inCalendar = true;
             currentMonth = MONTHS[lower];
             currentDay = 0;
@@ -1426,7 +1418,7 @@
           continue;
         }
 
-        if (b.type === 'subheading' && Object.prototype.hasOwnProperty.call(MONTHS, lower)) {
+        if (isMonthHeading) {
           currentMonth = MONTHS[lower];
           currentDay = 0;
           continue;
@@ -1457,9 +1449,10 @@
         }
 
         // 1. Direct feast_class / typikon_sign fields
-        let feastClass = b.feast_class || b.typikon_sign?.feast_class || b.typikon_sign?.class || b.typikon_sign?.type || '';
-        let signGlyph = typeof b.typikon_sign === 'string' ? b.typikon_sign : (b.typikon_sign?.glyph || '');
-        let signColor = b.typikon_sign?.color || b.typikon_sign?.sign_color || '';
+        const rawCandidate = b.feast_class || b.typikon_sign?.feast_class || b.typikon_sign?.class || b.typikon_sign?.type || '';
+        let feastClass = VALID_FEAST_CLASSES.has(rawCandidate) ? rawCandidate : '';
+        let signGlyph = typeof b.typikon_sign === 'string' ? b.typikon_sign : (b.typikon_sign?.glyph || b.typikon_sign?.text || '');
+        let signColor = normalizeSignColor_(b.typikon_sign?.color || b.typikon_sign?.sign_color || b.sign_color || '');
 
         if (!feastClass && signGlyph) {
           const mapped = mapTypikonGlyph_(signGlyph, signColor);
@@ -1470,7 +1463,7 @@
           }
         }
 
-        // 2. Scan all margin_notes entries (not just [0])
+        // 2. Scan all margin_notes entries
         if (!feastClass && Array.isArray(b.margin_notes)) {
           for (const note of b.margin_notes) {
             const noteColor = note?.color || (note?.rubric ? 'cinnabar' : '');
@@ -1497,7 +1490,7 @@
             }
           }
         }
-        if (!feastClass && TYPIKON_GLYPH_RE.test(mainText)) {
+        if (!feastClass) {
           const mapped = mapTypikonGlyph_(mainText);
           if (mapped) {
             signGlyph = mapped.glyph;
@@ -1506,8 +1499,8 @@
           }
         }
 
-        // Remove any inline typikon glyph from the displayed feast title
-        mainText = normalizeSpaces_(mainText.replace(/[\u04F0\u04F1\u04F2\u04F3\u04D6]/g, ''));
+        // Strip any inline typikon glyph from displayed text
+        mainText = normalizeSpaces_(mainText.normalize('NFC').replace(/[\u04F0\u04F1\u04F2\u04F3\u04D6]/g, ''));
 
         if (feastClass === 'doxology_or_six') {
           if (signColor === 'cinnabar') feastClass = 'doxology';
@@ -1536,26 +1529,16 @@
     }
 
     function extractBlockTypikonSign(block) {
-      if (block?.feast_class) {
-        return {
-          feast_class: block.feast_class,
-          sign_color: block.typikon_sign?.color || ''
-        };
+      const rawCandidate = block?.feast_class || block?.typikon_sign?.feast_class || '';
+      const col = normalizeSignColor_(block?.typikon_sign?.color || '');
+      if (VALID_FEAST_CLASSES.has(rawCandidate)) {
+        return { feast_class: rawCandidate, sign_color: col };
       }
       if (block?.typikon_sign) {
-        const g = normalizeSpaces_(typeof block.typikon_sign === 'string' ? block.typikon_sign : block.typikon_sign.glyph);
-        const mapped = mapTypikonGlyph_(g, block.typikon_sign.color || '');
+        const g = normalizeSpaces_(typeof block.typikon_sign === 'string' ? block.typikon_sign : (block.typikon_sign.glyph || block.typikon_sign.text || ''));
+        const mapped = mapTypikonGlyph_(g, col);
         if (mapped) {
-          return {
-            feast_class: mapped.feastClass,
-            sign_color: block.typikon_sign.color || mapped.signColor
-          };
-        }
-        if (block.typikon_sign.feast_class) {
-          return {
-            feast_class: block.typikon_sign.feast_class,
-            sign_color: block.typikon_sign.color || ''
-          };
+          return { feast_class: mapped.feastClass, sign_color: col || mapped.signColor };
         }
       }
       return { feast_class: 'simple', sign_color: '' };
@@ -1568,7 +1551,7 @@
       renderDailyLiturgicalCard();
       try {
         const data = await fetchChapterJson('ch-26', forceRefresh);
-        state.menologionData = (data?.calendar?.days) ? data.calendar : parseMesecoslovCalendar_(data);
+        state.menologionData = parseMesecoslovCalendar_(data);
       } catch (_) {
         state.menologionData = null;
       }
@@ -1616,26 +1599,22 @@
         const signSvg = renderTypikonSignSvg(feast.feast_class, feast.sign_color);
         const rankLabel = FEAST_LABELS[feast.feast_class] || 'Обичен ден';
         el.dailyMenologionContainer.innerHTML = `
-          <div class="liturgical-day-feast">
+          <div class="flex items-start gap-2">
             ${signSvg
               ? `<button type="button" class="typikon-sign-trigger mt-0.5 shrink-0" data-typikon-info="${escapeHtml(feast.feast_class)}" data-typikon-color="${escapeHtml(feast.sign_color || '')}" title="Типиконска диатаксис: ${escapeHtml(rankLabel)}">${signSvg}</button>`
               : ''}
-            <div class="min-w-0 flex-1">
+            <div class="min-w-0">
               <div class="text-xs font-serif-liturgical font-semibold leading-snug" style="color: ${feast.feast_class === 'great_feast' ? 'var(--rubric)' : 'var(--ink-primary)'};">${escapeHtml(feast.text)}</div>
-              <div class="flex items-center gap-1.5 text-[10px] mt-0.5" style="color: var(--ink-muted);">
-                <span>${escapeHtml(rankLabel)}</span>
-                <span>·</span>
-                <span>${escapeHtml(toneLabel)}</span>
-              </div>
+              <div class="text-[10px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(rankLabel)} · ${escapeHtml(toneLabel)}</div>
               ${feast.moveableSunday ? `<div class="text-[10px] font-semibold text-rubric mt-0.5">${escapeHtml(feast.moveableSunday.title)}</div>` : ''}
               ${feast.compline ? `<div class="text-[10px] mt-0.5" style="color: var(--ink-secondary);">На повечерие: ${escapeHtml(feast.compline)}</div>` : ''}
             </div>
           </div>`;
       } else if (state.menologionLoading) {
-        el.dailyMenologionContainer.innerHTML = `<div class="text-[11px] pt-1.5 border-t" style="border-color: var(--border-subtle); color: var(--ink-muted);">Се вчитува Месецословот…</div>`;
+        el.dailyMenologionContainer.innerHTML = `<div class="text-[11px]" style="color: var(--ink-muted);">Се вчитува Месецословот…</div>`;
       } else {
         const curM = getActiveLiturgicalCalendarDate(d).getMonth() + 1;
-        el.dailyMenologionContainer.innerHTML = `<div class="text-[11px] pt-1.5 border-t" style="border-color: var(--border-subtle); color: var(--ink-muted);">${escapeHtml(toneLabel)} · <button type="button" data-action="month" data-id="${curM}" class="underline text-rubric">Отвори Месецослов</button></div>`;
+        el.dailyMenologionContainer.innerHTML = `<div class="text-[11px]" style="color: var(--ink-muted);">${escapeHtml(toneLabel)} · <button type="button" data-action="month" data-id="${curM}" class="underline text-rubric">Отвори Месецослов</button></div>`;
       }
     }
 
@@ -1677,13 +1656,13 @@
       ];
 
       const legendHtml = `
-        <div class="rounded-2xl border p-3.5 mb-6 space-y-2" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-rubric">Знаменија на празниците</span>
-            <span class="text-[10px]" style="color: var(--ink-muted);">Кликнете за типиконска диатаксис</span>
+        <div class="rounded-2xl border p-4 mb-6 space-y-2.5" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 px-1">
+            <span class="menologion-legend-title">Знаменија на празниците</span>
+            <span class="menologion-legend-hint">Кликнете за типиконска диатаксис</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
-            ${legendItems.map(it => `<button type="button" class="typikon-legend-btn" data-typikon-info="${it.cls}" data-typikon-color="${it.col || ''}">${it.cls === 'simple' ? '<span class="w-4 h-4 inline-flex items-center justify-center text-[11px] font-serif-liturgical" style="color: var(--ink-muted);">—</span>' : renderTypikonSignSvg(it.cls, it.col)}<span class="border-b border-dotted" style="border-color: var(--rubric-border); color: var(--ink-primary);">${it.label}</span></button>`).join('')}
+          <div class="menologion-legend-grid">
+            ${legendItems.map(it => `<button type="button" class="typikon-legend-btn" data-typikon-info="${it.cls}" data-typikon-color="${it.col || ''}">${it.cls === 'simple' ? '<span class="w-4 h-4 inline-flex items-center justify-center font-serif-liturgical" style="color: var(--ink-muted);">—</span>' : renderTypikonSignSvg(it.cls, it.col)}<span class="border-b border-dotted" style="border-color: var(--rubric-border); color: var(--ink-primary);">${it.label}</span></button>`).join('')}
           </div>
         </div>`;
 
@@ -1710,7 +1689,7 @@
       const monthSundays = (cal.moveable_sundays || []).filter(s => s.month === mSpec.m);
       const sundaysHtml = monthSundays.length > 0 ? `
         <div class="rounded-2xl border p-4 mt-5 space-y-2" style="border-color: var(--border-subtle); background-color: var(--bg-elevated);">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-rubric px-1">Подвижни недели</div>
+          <div class="menologion-legend-title px-1">Подвижни недели</div>
           ${monthSundays.map(s => `<div class="menologion-sundays-item px-1"><strong class="text-rubric">${s.from_day}.–${s.to_day}.</strong> ${escapeHtml(s.title)}</div>`).join('')}
         </div>` : '';
 
@@ -1746,7 +1725,6 @@
     function extractChapterHeadings(blocks, chapterId) {
       const headings = [];
 
-      // Curated 12-item TOC with renamed labels and right-hand pills for ch-12
       if (chapterId === 'ch-12') {
         const matchedSpec = new Set();
         let prevRole = '';
@@ -1786,7 +1764,6 @@
         const role = classifyBlockRole(b, prevRole);
         const normNoPunct = txt.replace(/[.:]+$/, '').toLowerCase();
 
-        // Skip repeated chapter titles in TOC (especially ch-6 and ch-13)
         if (normNoPunct === chapterTitleNorm) { prevRole = role; continue; }
         if (chapterId === 'ch-6' && (
           /^утрени\s+воскресни\s+евангелија$/i.test(normNoPunct) ||
@@ -2373,7 +2350,7 @@
       state.chaptersCache = {};
       state.tocCache = {};
       state.menologionData = null;
-      await BigCache.removeByPrefix(STORAGE_KEYS.CHAPTER_PREFIX);
+      await BigCache.removeByPrefix('molitvoslov_ch_');
 
       if ('caches' in window) {
         try {
